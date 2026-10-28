@@ -1,11 +1,12 @@
 import * as React from 'react'
 import {
-  Activity, ChevronRight, CreditCard, LayoutDashboard, Menu, Rocket, Settings, Users,
+  Activity, ChevronRight, CreditCard, LayoutDashboard, LogOut, Menu, Rocket, Settings, Star, User, Users,
 } from 'lucide-react'
 import { cn } from '@/lib/cn'
 import { NavItem } from '@/ui/Navigation'
 import { Avatar } from '@/ui/Display'
-import { Cell, Knob, KnobSelect, KnobToggle, PreviewStage, Stack, defineDoc } from '../framework/kit'
+import { Sidebar } from '@/ui/Sidebar'
+import { Cell, CodeBlock, Knob, KnobSelect, KnobToggle, PreviewStage, Stack, defineDoc } from '../framework/kit'
 
 /* ===========================================================================
    SIDEBAR
@@ -312,6 +313,79 @@ function Variants() {
 }
 
 /* ===========================================================================
+   COLLAPSING TO A RAIL
+
+   The component itself (ui/Sidebar.tsx), as a product wears it: open or
+   folded to its icons, a folded rail opening over the content while it is
+   pointed at, and the toggle and the account menu doing what they do there.
+   ======================================================================== */
+
+const ACCOUNT_MENU = [
+  { label: 'Profile', icon: <User size={14} /> },
+  { label: 'Settings', icon: <Settings size={14} /> },
+  'separator' as const,
+  { label: 'Log out', icon: <LogOut size={14} /> },
+]
+
+function BrandMark() {
+  return (
+    <span className="grid h-7 w-7 place-items-center rounded-[var(--radius-sm)] bg-gradient-to-br from-[var(--p-brand-400)] to-[var(--p-brand-700)] text-label-sm font-bold text-white">
+      A
+    </span>
+  )
+}
+
+function Collapsible() {
+  const [collapsed, setCollapsed] = React.useState(true)
+  const [hover, setHover] = React.useState(true)
+  const [current, setCurrent] = React.useState('deploys')
+
+  return (
+    <PreviewStage
+      center={false}
+      minHeight={0}
+      padded={false}
+      allowResize={false}
+      controls={
+        <div className="flex flex-wrap items-center gap-2.5">
+          <KnobToggle checked={collapsed} onChange={setCollapsed} label="Collapsed" />
+          <KnobToggle checked={hover} onChange={setHover} label="Open on hover" />
+        </div>
+      }
+    >
+      <div className="flex h-[30rem] w-full overflow-hidden">
+        <Sidebar
+          groups={GROUPS}
+          current={current}
+          onNavigate={(item) => setCurrent(item.id)}
+          collapsed={collapsed}
+          onCollapsedChange={setCollapsed}
+          openOnHover={hover}
+          brand={{ mark: <BrandMark />, name: 'Acme' }}
+          action={{ label: 'Upgrade plan', icon: <Star size={16} /> }}
+          account={{ name: 'Ada Lovelace', detail: 'Maintainer', menu: ACCOUNT_MENU }}
+        />
+        <Content lines={10} />
+      </div>
+    </PreviewStage>
+  )
+}
+
+const COLLAPSIBLE_USAGE = `<div className="flex h-dvh">
+  <Sidebar
+    groups={groups}                     // { title, items: [{ id, label, icon, href, count }] }
+    current={currentId}                 // aria-current="page"
+    collapsed={collapsed}               // persist it per user
+    onCollapsedChange={setCollapsed}
+    brand={{ mark: <Logo />, name: 'Acme', href: '/' }}
+    action={{ label: 'Upgrade plan', icon: <Star size={16} />, onClick: openUpgrade }}
+    account={{ name: user.name, detail: user.email, menu: accountMenu }}
+  />
+  {/* A flex row: the rail opens over this, never pushing it. */}
+  <main className="min-w-0 flex-1">…</main>
+</div>`
+
+/* ===========================================================================
    RESPONSIVE
 
    Side by side rather than described, because the point is the swap: the same
@@ -350,18 +424,37 @@ export default defineDoc({
       'Persistent navigation beside the content: a product’s top-level destinations, always visible and always in the same place. It is a large-screen layout — where the column will not fit, the same destinations move into a Drawer or another mobile pattern.',
     keywords: [
       'side nav', 'sidebar', 'navigation rail', 'rail', 'side navigation', 'left nav',
-      'groups', 'collapse', 'resize', 'active indicator', 'persistent', 'shell',
+      'groups', 'collapse', 'collapsible', 'expand on hover', 'peek', 'resize', 'active indicator', 'persistent', 'shell',
     ],
   },
 
   preview: {
     render: <Playground />,
     contents: [
+      { id: 'collapsible', title: 'Collapsing to a rail' },
       { id: 'variants', title: 'Variants' },
       { id: 'small-screens', title: 'Small screens' },
       { id: 'resizing', title: 'Resizing (optional)' },
     ],
     examples: [
+      {
+        id: 'collapsible',
+        title: 'Collapsing to a rail',
+        description:
+          'The column a product wears every day: open with its labels, or collapsed to a rail of icons by its toggle. A collapsed rail opens while it is pointed at, or entered from the keyboard, and folds when the pointer leaves — over the content, not beside it: its width and its margin move on one curve, so the page next to it never reflows. Pressed while a hover has it open, the toggle keeps it open. The account menu holds it open until the menu closes.',
+        render: (
+          <Stack gap="md" className="w-full">
+            <Collapsible />
+            <p className="max-w-[72ch] text-body-sm leading-relaxed text-[var(--ds-fg-muted)]">
+              Nothing moves under the pointer as it opens: the icons keep their rows (a group’s
+              heading keeps its height in the rail, its words faded), slide a few pixels to their
+              open places, and the labels fade in beside them. Touch never opens it — a tap goes
+              where it points.
+            </p>
+            <CodeBlock code={COLLAPSIBLE_USAGE} lang="tsx" />
+          </Stack>
+        ),
+      },
       {
         id: 'variants',
         title: 'Variants',
@@ -665,6 +758,7 @@ export default defineDoc({
       { keys: '↑ / ↓', does: 'Optional: with roving focus, moves between destinations while the nav holds one tab stop. Useful once the list is long; not required.' },
       { keys: '← / →', does: 'Collapses and expands a group when focus is on its header, matching the disclosure pattern.' },
       { keys: 'Arrows on the handle', does: 'Where resizing exists, the handle takes focus and resizes in steps. Home returns to the default.' },
+      { keys: 'Tab into a rail', does: 'A collapsed rail opens over the content while focus is in it, as it does under the pointer, and folds when focus leaves. Its toggle is reachable once it is open.' },
       { keys: 'Skip link', does: 'The first tab stop on the page jumps past the navigation. Without it, every keyboard user crosses the whole list to reach the content.' },
     ],
     aria: [
@@ -806,6 +900,23 @@ useEffect(() => {
     },
     api: [
       {
+        name: 'Sidebar',
+        props: [
+          { name: 'groups', type: 'SidebarGroup[]', required: true, description: '{ title?, items: { id, label, icon, href?, count? }[] }. Give items an href: destinations are links.' },
+          { name: 'current', type: 'string', description: 'The current destination’s id. Sets aria-current="page" on its row.' },
+          { name: 'collapsed', type: 'boolean', description: 'Controlled. Collapsed, the column is a rail of icons. Persist it per user.' },
+          { name: 'defaultCollapsed', type: 'boolean', default: 'false', description: 'Uncontrolled starting state.' },
+          { name: 'onCollapsedChange', type: '(collapsed: boolean) => void', description: 'From the toggle — including pressing it while a hover has the rail open, which keeps it open.' },
+          { name: 'openOnHover', type: 'boolean', default: 'true', description: 'A collapsed rail opens over the content while pointed at or focused, and folds when left. Off, the toggle takes the mark’s place under the pointer.' },
+          { name: 'brand', type: '{ mark, name, href? }', description: 'The brand row. The mark stays in the rail; the name fades.' },
+          { name: 'action', type: '{ label, icon, onClick? }', description: 'The column’s one call to action, above the account row. Its icon alone in the rail.' },
+          { name: 'account', type: '{ name, detail?, src?, menu? }', description: 'The account row and its menu (MenuItemSpec[]). The menu holds a hover-opened rail open.' },
+          { name: 'width', type: 'number', default: '268', description: 'Open width, px.' },
+          { name: 'railWidth', type: 'number', default: '72', description: 'Collapsed width, px. 56–80 is the useful range.' },
+          { name: 'label', type: 'string', default: "'Main'", description: 'The navigation landmark’s name.' },
+        ],
+      },
+      {
         name: 'NavItem',
         props: [
           { name: 'label', type: 'ReactNode', required: true, description: 'Truncates with an ellipsis. Pass a title so the full name is available on hover.' },
@@ -815,6 +926,7 @@ useEffect(() => {
           { name: 'count', type: 'number', description: 'Trailing count. Use it when the number is actionable rather than merely large.' },
           { name: 'depth', type: 'number', default: '0', description: 'Indent level, 14px each. Prefer shallow structures; for genuinely deep hierarchies use Tree View.' },
           { name: 'compact', type: 'boolean', default: 'false', description: '28px rows with a 14px label, for the compact density.' },
+          { name: 'collapsed', type: 'boolean', default: 'false', description: 'In a rail: the icon centered, the label faded but still the accessible name (and the tooltip), a count become a dot.' },
         ],
       },
     ],

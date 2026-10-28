@@ -406,6 +406,7 @@ export function NavItem({
   href,
   className,
   compact,
+  collapsed,
 }: {
   icon?: React.ReactNode
   label: React.ReactNode
@@ -417,6 +418,8 @@ export function NavItem({
   href?: string
   className?: string
   compact?: boolean
+  /** In a rail: the icon alone, centered, the label still its accessible name. */
+  collapsed?: boolean
 }) {
   const Comp = (href ? 'a' : 'button') as React.ElementType
   return (
@@ -425,10 +428,14 @@ export function NavItem({
       type={href ? undefined : 'button'}
       onClick={onClick}
       aria-current={active ? 'page' : undefined}
-      style={{ paddingInlineStart: `${10 + depth * 14}px` }}
+      title={collapsed && typeof label === 'string' ? label : undefined}
+      // Collapsed, the icon sits in the middle of the row; the padding moves rather
+      // than the label leaving, so a rail opening slides the icon over and fades the
+      // label in, and nothing in the column jumps.
+      style={{ paddingInlineStart: collapsed ? 'calc(50% - 8px)' : `${10 + depth * 14}px` }}
       className={cn(
         'group relative flex w-full items-center gap-2.5 rounded-[var(--radius-md)] pe-2 text-start',
-        'transition-[background-color,color] duration-[120ms] ease-[cubic-bezier(0.2,0,0,1)]',
+        'transition-[background-color,color,padding] duration-[120ms] ease-[cubic-bezier(0.2,0,0,1)]',
         'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-[var(--ds-focus-ring)]',
         // Navigation text is 15px (--text-ui) — a destination is read at a
         // glance, from across a column, by someone who is not looking directly
@@ -454,16 +461,21 @@ export function NavItem({
       {icon && (
         <span
           className={cn(
-            'shrink-0 transition-colors',
+            'relative shrink-0 transition-colors',
             active ? 'text-[var(--ds-accent-text)]' : 'text-[var(--ds-fg-muted)] group-hover:text-[var(--ds-fg-secondary)]',
           )}
           aria-hidden
         >
           {icon}
+          {/* No room for a number in a rail: a dot on the icon's corner, the number
+              still read out from the badge beside it. */}
+          {collapsed && count !== undefined && count > 0 && (
+            <span className="absolute -end-1 -top-0.5 h-2 w-2 rounded-full bg-[var(--ds-fg)] ring-2 ring-[var(--ds-surface)]" />
+          )}
         </span>
       )}
-      <span className="min-w-0 flex-1 truncate">{label}</span>
-      {count !== undefined && <CountBadge count={count} tone="neutral" />}
+      <span className={cn('min-w-0 flex-1 truncate transition-opacity duration-[120ms]', collapsed && 'opacity-0')}>{label}</span>
+      {count !== undefined && (collapsed ? count > 0 && <span className="sr-only">{count}</span> : <CountBadge count={count} tone="neutral" />)}
       {trailing}
     </Comp>
   )
