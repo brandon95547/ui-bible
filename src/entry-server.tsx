@@ -80,5 +80,5 @@ export function render(path: string, initialSpec: DocSpec | null | undefined) {
   )
 }
 
-/** Exposed so the prerenderer can label pages without re-reading nav.ts. */
-export { PAGE_BY_ID }
+/** Exposed so the prerenderer can label pages and the rules without re-reading nav.ts. */
+export { NAV, PAGE_BY_ID }
