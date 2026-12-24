@@ -345,7 +345,7 @@ export default defineDoc({
       title: 'Keep focus in the input',
       why: 'The user must be able to keep typing while the highlight moves. Move DOM focus into the list and the next keystroke goes to an option instead of the query.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           role="combobox" aria-activedescendant="opt-3"
         </code>
       ),
@@ -363,7 +363,7 @@ export default defineDoc({
       title: 'Restore the last valid value on blur',
       why: 'In a closed combobox, half-typed text that stays in the field looks like a selection. Restore the previous value, or clear it and say so.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           onBlur → matched ? commit() : restore(lastValid)
         </code>
       ),

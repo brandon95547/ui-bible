@@ -103,6 +103,26 @@ export interface SizeRow {
   use: string
 }
 
+/* -- Decision tables ------------------------------------------------------ */
+/**
+ * A choice set out as rows: the situation on the left, the answer beside it.
+ * Data rather than JSX, so the same rows can be read outside the site.
+ */
+export interface DecisionTable {
+  id: string
+  title: string
+  description?: string
+  columns: string[]
+  /** One string per column. The first column is the row's heading. */
+  rows: string[][]
+}
+
+/** Where a page's rules were checked. Only pages that were actually read. */
+export interface SourceLink {
+  name: string
+  url: string
+}
+
 /* -- 5 & 6. Do / Don't ---------------------------------------------------- */
 export interface Guidance {
   title: string
@@ -180,11 +200,15 @@ export interface DocSpec {
   palette?: boolean
   tokens?: TokenUse[]
   sizes?: SizeRow[]
+  /** Choices set out as tables, each a section of its own, before Do. */
+  tables?: DecisionTable[]
   do?: Guidance[]
   dont?: Guidance[]
   a11y?: A11ySpec
   code?: CodeSpec
   notes?: NotesSpec
+  /** The professional references behind the page's rules. Always last. */
+  sources?: SourceLink[]
   /** Free-form sections appended after Notes. Used by Foundations pages. */
   appendix?: { id: string; title: string; description?: string; render: ReactNode }[]
 }

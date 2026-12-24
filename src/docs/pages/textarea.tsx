@@ -463,7 +463,7 @@ export default defineDoc({
       render: (
         <div className="w-full max-w-xs overflow-hidden rounded-[var(--radius-md)] border border-[var(--ds-danger-border)]">
           <div className="h-28 bg-[var(--ds-surface-inset)] p-2">
-            <span className="text-[10px] leading-tight text-[var(--ds-fg-disabled)]">
+            <span className="text-[13px] leading-tight text-[var(--ds-fg-disabled)]">
               {Array.from({ length: 9 }, () => 'pasted log line…').join('\n')}
             </span>
           </div>

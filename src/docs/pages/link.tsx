@@ -369,7 +369,7 @@ export default defineDoc({
   sizes: [
     { name: 'Inline', height: 'Line height', type: 'Inherits', use: 'Inside prose. Always underlined — color alone is not a signal.' },
     { name: 'Standalone', height: '20px', type: '13–15px', touch: '44px with padding', use: 'On its own line, usually with a trailing arrow. Underline appears on hover.' },
-    { name: 'Quiet', height: 'Line height', type: '12px', use: 'Dense metadata rows, where accent color on every value would be noise.' },
+    { name: 'Quiet', height: 'Line height', type: '13px', use: 'Dense metadata rows, where accent color on every value would be noise.' },
     { name: 'External icon', icon: '12px', gap: '4px', use: 'Sized to the surrounding text so it does not disturb the line.' },
     { name: 'Touch target', touch: '44px', use: 'Standalone links get padding. Inline links inside prose cannot, which is why link-dense paragraphs are hard on a phone.' },
   ],
@@ -398,7 +398,7 @@ export default defineDoc({
       title: 'Announce a new tab, do not just draw it',
       why: 'The icon is aria-hidden and conveys nothing. Visually hidden text is what tells a screen-reader user the context is about to change.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;svg aria-hidden /&gt;
           <br />
           &lt;span class="sr-only"&gt; (opens in a new tab)&lt;/span&gt;
@@ -409,7 +409,7 @@ export default defineDoc({
       title: 'Always pair target="_blank" with rel',
       why: 'Without noopener, the opened page gets a handle on yours through window.opener. noreferrer also stops the referrer leaking.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           rel="noopener noreferrer"
         </code>
       ),
@@ -421,7 +421,7 @@ export default defineDoc({
       title: 'Do not use a div or a button to navigate',
       why: 'It loses middle-click, ⌘-click, "copy link address", browser history and the status bar — and it is invisible to assistive tech.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           &lt;div onClick={'{'}() =&gt; router.push('/x'){'}'}&gt;
         </code>
       ),

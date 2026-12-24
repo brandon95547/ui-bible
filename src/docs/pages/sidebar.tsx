@@ -505,7 +505,7 @@ export default defineDoc({
         render: (
           <PreviewStage center={false} minHeight={0} allowResize={false}>
             <Stack gap="sm" className="w-full">
-              <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
+              <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
                 <table className="w-full border-collapse text-body-sm">
                   <tbody>
                     {[
@@ -592,7 +592,7 @@ export default defineDoc({
         label: 'Group heading',
         value: '12px / 500, uppercase',
         kind: 'type',
-        note: 'Visually secondary to the destinations under it, but still readable text: 12px is the floor of the scale, and the muted foreground it uses clears 4.5:1.',
+        note: 'Visually secondary to the destinations under it, but still readable text: 13px is the floor of the scale, and the muted foreground it uses clears 4.5:1.',
       },
       {
         n: 6,
@@ -623,7 +623,7 @@ export default defineDoc({
     { category: 'color', group: 'Foreground', token: '--ds-fg-muted', usedFor: 'Icons, group headings, footer metadata' },
     { category: 'typography', group: 'Foreground', token: '--text-ui', value: '15px / 21px / 400', usedFor: 'Destination labels' },
     { category: 'typography', group: 'Foreground', token: '--text-body-sm', value: '14px / 400', usedFor: 'Labels in the compact density' },
-    { category: 'typography', group: 'Foreground', token: '--text-overline', value: '12px / 500', usedFor: 'Group headings' },
+    { category: 'typography', group: 'Foreground', token: '--text-overline', value: '13px / 500', usedFor: 'Group headings' },
     { category: 'spacing', group: 'Layout', token: 'width', value: '268px default', usedFor: '208–400px is the useful range' },
     { category: 'spacing', group: 'Layout', token: 'row height', value: '32 / 28px', usedFor: 'Default and compact; 44px on coarse pointers' },
     { category: 'spacing', group: 'Layout', token: 'indent', value: '14px per level', usedFor: 'Nesting' },
@@ -688,6 +688,10 @@ export default defineDoc({
         </div>
       ),
     },
+    {
+      title: 'Fold to a labeled rail before you hide it',
+      why: 'From 640 to 1023px the sidebar becomes a rail, about 80px wide, with a short label under each icon. The same destinations in the same order.',
+    },
   ],
 
   dont: [
@@ -729,8 +733,8 @@ export default defineDoc({
       why: 'Density is bought with row height and grouping, not with type size. Navigation labels are read from the corner of the eye by someone deciding where to go, which is the worst possible place to save a pixel.',
       render: (
         <div className="w-44">
-          <span className="flex h-6 items-center px-2.5 text-[11px] text-[var(--ds-fg-muted)]">Deployments</span>
-          <span className="flex h-6 items-center px-2.5 text-[11px] text-[var(--ds-fg-muted)]">Monitoring</span>
+          <span className="flex h-6 items-center px-2.5 text-[13px] text-[var(--ds-fg-muted)]">Deployments</span>
+          <span className="flex h-6 items-center px-2.5 text-[13px] text-[var(--ds-fg-muted)]">Monitoring</span>
           <span className="mt-1 block px-2.5 text-body-sm text-[var(--ds-fg-secondary)]">11px — see Readable Type</span>
         </div>
       ),

@@ -66,8 +66,8 @@ Six sections. Only **Components** is subdivided, and only one level deep.
 | **Components**  | 65 components in seven groups — see below                                                                                                     |
 | **Color**       | Color we did not draw — the Sonora theme sheet                                                                                                |
 | **Design Sheets** | A finished product on one board — Phansora, second edition: the dashboard and the website                                                  |
-| **Patterns**    | Dashboards, desktop, mobile, and the empty / error / loading states                                                                            |
-| **Principles**  | The UX laws every rule in here derives from                                                                                                    |
+| **Patterns**    | Building a page, front page, choosing a component, overflow, onboarding, dashboards, desktop, mobile, and the empty / error / loading states |
+| **Principles**  | Design review, writing, readable type, visual hierarchy, and the UX laws every rule in here derives from                                     |
 
 **Foundations owns our color; Color owns everyone else's.** The ramps, the semantic
 roles and the contrast contract are a foundation and stay there. Color holds one page,
@@ -143,6 +143,10 @@ Every page is the same nine sections in the same order:
 7. Accessibility — contrast, keyboard, ARIA, focus, screen readers, touch
 8. Code — usage, framework-free HTML, CSS, and the component API
 9. Notes — tips, performance, common mistakes, real-world recommendations
+
+Two optional sections: decision tables (`DocSpec.tables`), which come before Do and hold a choice as
+rows of plain text, and Sources (`DocSpec.sources`), always last. Pages about a choice rather than a
+component, such as Choosing a Component, open on their tables.
 
 This is not decoration. Once a reader learns where "don't" lives, they know it for every
 page, and looking something up stops costing attention.
@@ -221,3 +225,10 @@ the DOM; intent has to come from the component.
 | <kbd>⌘I</kbd>  | Toggle Inspector Mode         |
 | <kbd>↑ ↓</kbd> | Move through the sidebar tree |
 | <kbd>Esc</kbd> | Dismiss the topmost layer     |
+
+## The rules as text
+
+`rules/` holds every page's rules as plain Markdown, for an AI or an editor to read without opening the
+site. Start at `rules/README.md`: the core rules, then an index of the pages. `npm run build` writes it
+from the same specs the pages render, so commit it with the change that altered a page, and never edit
+it by hand. Phansora's design sheets are left out, being one product's theme.

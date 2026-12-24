@@ -39,7 +39,7 @@ function Calendar({
   const [view, setView] = React.useState({ y: value?.y ?? TODAY.y, m: value?.m ?? TODAY.m })
   const total = daysInMonth(view.y, view.m)
   const offset = startOffset(view.y, view.m)
-  const cell = compact ? 'h-7 w-7 text-[11px]' : 'h-8 w-8 text-caption'
+  const cell = compact ? 'h-7 w-7 text-[13px]' : 'h-8 w-8 text-caption'
 
   return (
     <div
@@ -78,7 +78,7 @@ function Calendar({
               key={d}
               role="columnheader"
               aria-label={d}
-              className={cn('grid place-items-center text-[10px] text-[var(--ds-fg-muted)]', cell)}
+              className={cn('grid place-items-center text-[13px] text-[var(--ds-fg-muted)]', cell)}
             >
               {d}
             </span>
@@ -495,7 +495,7 @@ export default defineDoc({
       title: 'Name the full date on every cell',
       why: '"14" read aloud is meaningless. "14 July 2026" is the value, and it costs one template string.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           aria-label="14 July 2026"
         </code>
       ),

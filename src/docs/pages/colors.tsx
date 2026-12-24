@@ -22,7 +22,7 @@ function Ramp({ name, label, steps }: (typeof RAMPS)[number]) {
     <div className="flex flex-col gap-1.5">
       <div className="flex items-baseline gap-2">
         <h4 className="text-label text-[var(--ds-fg)]">{label}</h4>
-        <code className="font-mono text-[10px] text-[var(--ds-fg-muted)]">--p-{name}-*</code>
+        <code className="font-mono text-[13px] text-[var(--ds-fg-muted)]">--p-{name}-*</code>
       </div>
       <div className="flex overflow-hidden rounded-[var(--radius-md)] border border-[var(--ds-border-subtle)]">
         {steps.map((s) => (
@@ -108,7 +108,7 @@ function ContrastMatrix() {
   }, [])
 
   return (
-    <div ref={ref} className="w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)]">
+    <div ref={ref} className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)]">
       <table className="w-full border-collapse text-body-sm">
         <thead>
           <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
@@ -134,7 +134,7 @@ function ContrastMatrix() {
                     Aa 15px
                   </span>
                 </td>
-                <td className="px-3 py-2 text-right font-mono text-[11.5px] tabular-nums text-[var(--ds-fg-secondary)]">
+                <td className="px-3 py-2 text-right font-mono text-[13px] tabular-nums text-[var(--ds-fg-secondary)]">
                   {r ? `${r.toFixed(2)}:1` : '—'}
                 </td>
                 <td className="px-3 py-2">
@@ -388,7 +388,7 @@ export default defineDoc({
             </div>
           </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 text-[11px] sm:grid-cols-4">
+        <div className="grid grid-cols-2 gap-2 text-[13px] sm:grid-cols-4">
           {[
             ['1 · fill', '--ds-danger-subtle'],
             ['2 · border', '--ds-danger-border'],
@@ -397,7 +397,7 @@ export default defineDoc({
           ].map(([k, v]) => (
             <div key={k} className="rounded-[var(--radius-sm)] bg-[var(--ds-surface-inset)] p-2">
               <p className="text-[var(--ds-fg-secondary)]">{k}</p>
-              <code className="font-mono text-[10px] text-[var(--ds-accent-text)]">{v}</code>
+              <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">{v}</code>
             </div>
           ))}
         </div>
@@ -604,7 +604,7 @@ export default defineDoc({
       { id: '1.4.11', name: 'Non-text Contrast', level: 'AA' },
     ],
     contrast: [
-      'Body text (under 18.66px regular / 14px bold) needs 4.5:1. Large text needs 3:1. UI boundaries and meaningful graphics need 3:1.',
+      'Body text (under 24px regular / 18.66px bold) needs 4.5:1. Large text needs 3:1. UI boundaries and meaningful graphics need 3:1.',
       'Alpha fills must be composited against their actual background before measuring — a 14% tint measured against transparent is meaningless.',
       'Disabled controls are formally exempt, which is why "just disable it" is a way of hiding an accessibility problem rather than solving one.',
       'AAA (7:1) is the target for long-form reading surfaces. Our body text hits 13.8:1 in dark and 15.9:1 in light.',
@@ -727,7 +727,7 @@ const SERIES = [1, 2, 3, 4, 5, 6, 7, 8].map(
       title: 'Choosing a role',
       description: 'A decision table for the question that comes up most often.',
       render: (
-        <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
+        <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
           <table className="w-full border-collapse text-body-sm">
             <thead>
               <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
@@ -748,7 +748,7 @@ const SERIES = [1, 2, 3, 4, 5, 6, 7, 8].map(
                 <tr key={sit} className="border-b border-[var(--ds-border-subtle)] last:border-0">
                   <td className="px-3 py-2 text-[var(--ds-fg-secondary)]">{sit}</td>
                   <td className="px-3 py-2">
-                    <code className="font-mono text-[11.5px] text-[var(--ds-accent-text)]">{role}</code>
+                    <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">{role}</code>
                   </td>
                   <td className="px-3 py-2 text-[var(--ds-fg-muted)]">{why}</td>
                 </tr>

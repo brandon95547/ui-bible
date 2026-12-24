@@ -479,7 +479,7 @@ export default defineDoc({
       title: 'Open the list at the current value',
       why: 'A list that starts at 00:00 when the value is 17:30 hides the user’s own selection thirty-five rows down.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           selected?.scrollIntoView({'{'} block: 'center' {'}'})
         </code>
       ),
@@ -555,7 +555,7 @@ export default defineDoc({
       'The selected slot must be distinguishable from the hover state, or the user cannot tell what is chosen while the pointer is in the list.',
       'Disabled slots may use the disabled tone, and must also carry the disabled attribute so the unavailability is exposed rather than merely dimmed.',
       'The zone note is content and owes 4.5:1 — it is part of the value.',
-      'Monospace times at 12px still owe 4.5:1; small tabular figures are easy to under-contrast.',
+      'Monospace times at 13px still owe 4.5:1; small tabular figures are easy to under-contrast.',
     ],
     keyboard: [
       { keys: '↓', does: 'Opens the list and highlights the current value. Focus stays in the field.' },

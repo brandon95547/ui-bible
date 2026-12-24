@@ -197,7 +197,7 @@ function DiagonalDiagram({ safe }: { safe?: boolean }) {
         {['Products', 'Solutions', 'Developers'].map((l, i) => (
           <span
             key={l}
-            className={`rounded-[var(--radius-sm)] px-2 py-1 text-[10px] ${
+            className={`rounded-[var(--radius-sm)] px-2 py-1 text-[13px] ${
               i === 0
                 ? 'bg-[var(--ds-layer-hover)] text-[var(--ds-fg)]'
                 : 'text-[var(--ds-fg-muted)]'
@@ -227,7 +227,7 @@ function DiagonalDiagram({ safe }: { safe?: boolean }) {
         <circle cx="190" cy="96" r="3.5" fill={safe ? 'var(--ds-success-text)' : 'var(--ds-danger-text)'} />
       </svg>
       <span
-        className={`absolute bottom-1.5 left-2.5 text-[10px] ${
+        className={`absolute bottom-1.5 left-2.5 text-[13px] ${
           safe ? 'text-[var(--ds-success-text)]' : 'text-[var(--ds-danger-text)]'
         }`}
       >
@@ -634,7 +634,7 @@ export default defineDoc({
     { category: 'radius', token: '--radius-xl', usedFor: 'Panel corners' },
     { category: 'spacing', token: 'padding', value: '20px', usedFor: 'Panel inset' },
     { category: 'spacing', token: 'column gap', value: '32px', usedFor: 'Between columns' },
-    { category: 'typography', token: '--text-overline', value: '12px', usedFor: 'Column headings' },
+    { category: 'typography', token: '--text-overline', value: '13px', usedFor: 'Column headings' },
     { category: 'motion', token: 'openDelay', value: '120ms', usedFor: 'Hover intent in' },
     { category: 'motion', token: 'closeDelay', value: '240ms', usedFor: 'Grace period out' },
   ],
@@ -686,7 +686,7 @@ export default defineDoc({
       title: 'Keep the grace period asymmetric',
       why: 'Opening is a commitment and should cost a moment; closing is recoverable and should be forgiving. Equal delays make one of the two feel wrong.',
       render: (
-        <span className="font-mono text-[11px] text-[var(--ds-fg-muted)]">
+        <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">
           in 120ms · out 240ms · switch 0ms
         </span>
       ),
@@ -767,7 +767,7 @@ export default defineDoc({
       { id: '4.1.2', name: 'Name, Role, Value', level: 'A' },
     ],
     contrast: [
-      'Column headings are 12px muted text and still need 4.5:1. They are the most important text in the panel — being small is not an exemption.',
+      'Column headings are 13px muted text and still need 4.5:1. They are the most important text in the panel — being small is not an exemption.',
       'The panel must reach 3:1 against the page behind it. Its own border does that job in dark themes, where the shadow does almost nothing.',
       'The open trigger must be distinguishable from its siblings by more than the chevron rotation, which is invisible to anyone not watching for it.',
     ],

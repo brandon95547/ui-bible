@@ -239,7 +239,7 @@ export function Chip({
    ======================================================================== */
 
 const avatarSizes = {
-  // Initials are read, so they hold the 12px floor even in the smallest circle.
+  // Initials are read, so they hold the 13px floor even in the smallest circle.
   xs: 'h-5 w-5 text-label-xs',
   sm: 'h-6 w-6 text-label-xs',
   md: 'h-8 w-8 text-label-xs',

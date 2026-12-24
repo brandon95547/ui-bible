@@ -372,7 +372,7 @@ function StripToggle({
       onClick={onChange}
       className={cn(
         'inline-flex h-7 flex-1 items-center justify-center gap-1.5 rounded-[var(--radius-xs)]',
-        'border text-[10px] font-semibold uppercase tracking-wide transition-colors',
+        'border text-[13px] font-semibold uppercase tracking-wide transition-colors',
         'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]',
         on
           ? tone === 'danger'
@@ -452,7 +452,7 @@ function ChannelStrip({
         <div className="flex items-center gap-2">
           <span
             aria-hidden
-            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-[11px] font-semibold text-black"
+            className="flex h-5 w-5 shrink-0 items-center justify-center rounded-[var(--radius-xs)] text-[13px] font-semibold text-black"
             style={{ background: color }}
           >
             {index + 1}
@@ -470,7 +470,7 @@ function ChannelStrip({
           <span className="text-overline uppercase text-[var(--ds-fg-muted)]">Gain</span>
           {/* The readout is text, so it takes the lifted lightness — the fill
               value is two points under AA on the violet channel. */}
-          <span className="font-mono text-[11px] tabular-nums" style={{ color: hueText(index) }}>
+          <span className="font-mono text-[13px] tabular-nums" style={{ color: hueText(index) }}>
             {fmtDb(channel.db)}
           </span>
         </div>
@@ -556,7 +556,7 @@ function MasterStrip({
             it is the one indicator that changes text and not just color. */}
         <p
           className={cn(
-            'flex items-center justify-center gap-1.5 rounded-[var(--radius-xs)] py-1 text-[10px] font-semibold uppercase tracking-wide',
+            'flex items-center justify-center gap-1.5 rounded-[var(--radius-xs)] py-1 text-[13px] font-semibold uppercase tracking-wide',
             clipping
               ? 'bg-[var(--ds-danger-subtle)] text-[var(--ds-danger-text)]'
               : 'text-[var(--ds-fg-muted)]',
@@ -815,7 +815,7 @@ function RotaryKnob({
           />
         </span>
       </div>
-      <span className="font-mono text-[11px] tabular-nums text-[var(--ds-fg)]">{format(value)}</span>
+      <span className="font-mono text-[13px] tabular-nums text-[var(--ds-fg)]">{format(value)}</span>
     </div>
   )
 }
@@ -1121,7 +1121,7 @@ function Param({
         <label htmlFor={id} className="truncate text-caption text-[var(--ds-fg-secondary)]">
           {label}
         </label>
-        <span className="shrink-0 font-mono text-[11px] tabular-nums text-[var(--ds-fg)]">
+        <span className="shrink-0 font-mono text-[13px] tabular-nums text-[var(--ds-fg)]">
           {format(value)}
         </span>
       </div>
@@ -1155,7 +1155,7 @@ function Param({
         />
       </div>
       {hint && (
-        <p id={`${id}-hint`} className="mt-1 text-[10px] leading-snug text-[var(--ds-fg-muted)]">
+        <p id={`${id}-hint`} className="mt-1 text-[13px] leading-snug text-[var(--ds-fg-muted)]">
           {hint}
         </p>
       )}
@@ -1495,7 +1495,7 @@ function EqPanel({
             >
               <span className="flex w-full items-center gap-1.5">
                 <span aria-hidden
-                  className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[10px] font-bold text-black"
+                  className="flex h-4 w-4 shrink-0 items-center justify-center rounded-full text-[13px] font-bold text-black"
                   style={{ background: color }}>{b.n}</span>
                 <span className="truncate text-caption text-[var(--ds-fg)]">{b.label}</span>
               </span>
@@ -1510,7 +1510,7 @@ function EqPanel({
                 onChange={(v) => patchBand(b.id, isCut ? { freq: v } : { gain: v })}
               />
 
-              <span className="text-center font-mono text-[10px] leading-tight tabular-nums text-[var(--ds-fg)]">
+              <span className="text-center font-mono text-[13px] leading-tight tabular-nums text-[var(--ds-fg)]">
                 {fmtHz(b.freq)}
                 <br />
                 <span className="text-[var(--ds-fg-muted)]">
@@ -1523,7 +1523,7 @@ function EqPanel({
       </div>
 
       {/* The curve as text. Same fact, for anyone who cannot read a shape. */}
-      <p className="rounded-[var(--radius-sm)] border border-[var(--ds-border-subtle)] px-2 py-1.5 text-[11px] text-[var(--ds-fg-secondary)]">
+      <p className="rounded-[var(--radius-sm)] border border-[var(--ds-border-subtle)] px-2 py-1.5 text-[13px] text-[var(--ds-fg-secondary)]">
         {eqSummary(eq)}
       </p>
 
@@ -1622,7 +1622,7 @@ function DynStage({
         <span aria-hidden className="mt-0.5 shrink-0 text-[var(--ds-accent)]">{icon}</span>
         <div className="min-w-0">
           <p className="text-body-sm font-medium text-[var(--ds-fg)]">{title}</p>
-          <p className="text-[10px] leading-snug text-[var(--ds-fg-muted)]">{blurb}</p>
+          <p className="text-[13px] leading-snug text-[var(--ds-fg-muted)]">{blurb}</p>
         </div>
       </div>
       {children}
@@ -1667,7 +1667,7 @@ function DynamicsPanel({
           ['Output (after)', 'var(--ds-success)'],
           ['Gate threshold', 'var(--ds-warning)'],
         ].map(([l, c]) => (
-          <span key={l} className="flex items-center gap-1.5 text-[10px] text-[var(--ds-fg-secondary)]">
+          <span key={l} className="flex items-center gap-1.5 text-[13px] text-[var(--ds-fg-secondary)]">
             <span aria-hidden className="h-0.5 w-4 rounded-full" style={{ background: c }} />
             {l}
           </span>
@@ -1697,7 +1697,7 @@ function DynamicsPanel({
             <MiniKnob label="Voice leveler amount" color="var(--ds-accent)" value={dyn.leveler}
               min={0} max={100} step={1} onChange={(leveler) => onChange({ leveler })} />
             <label className="min-w-0 flex-1">
-              <span className="text-[10px] text-[var(--ds-fg-muted)]">Target</span>
+              <span className="text-[13px] text-[var(--ds-fg-muted)]">Target</span>
               <NativeSelect
                 size="sm" aria-label="Leveler target" value={dyn.target}
                 onChange={(e) => onChange({ target: e.target.value as Dyn['target'] })}
@@ -1721,8 +1721,8 @@ function DynamicsPanel({
                   is doing anything at all. Without it, an amount dial has no
                   visible consequence and gets tuned by superstition. */}
               <div className="flex items-baseline justify-between">
-                <span className="text-[10px] text-[var(--ds-fg-muted)]">Gain reduction</span>
-                <span className="font-mono text-[10px] tabular-nums text-[var(--ds-fg)]">
+                <span className="text-[13px] text-[var(--ds-fg-muted)]">Gain reduction</span>
+                <span className="font-mono text-[13px] tabular-nums text-[var(--ds-fg)]">
                   -{reduction.toFixed(1)} dB
                 </span>
               </div>
@@ -1736,7 +1736,7 @@ function DynamicsPanel({
           <div className="flex items-center gap-3">
             <MiniKnob label="De-esser amount" color="var(--ds-info)" value={dyn.deess}
               min={0} max={100} step={1} onChange={(deess) => onChange({ deess })} />
-            <p className="text-[11px] text-[var(--ds-fg-secondary)]">
+            <p className="text-[13px] text-[var(--ds-fg-secondary)]">
               {dyn.deess < 2 ? 'Off' : `Reducing harsh S sounds by ${Math.round(dyn.deess)}%`}
             </p>
           </div>
@@ -1913,7 +1913,7 @@ function AutoAction({
         <span aria-hidden className="mt-0.5 shrink-0 text-[var(--ds-accent)]">{icon}</span>
         <div className="min-w-0">
           <p className="text-body-sm font-medium text-[var(--ds-fg)]">{title}</p>
-          <p className="text-[10px] leading-snug text-[var(--ds-fg-muted)]">{detail}</p>
+          <p className="text-[13px] leading-snug text-[var(--ds-fg-muted)]">{detail}</p>
         </div>
       </div>
       {children}
@@ -1993,7 +1993,7 @@ function AutomationPanel({
         <span className="ml-auto flex items-center gap-1">
           <IconButton size="xs" label="Zoom out"
             onClick={() => onChange({ zoom: Math.max(50, auto.zoom - 25) })} icon={<Minus size={13} />} />
-          <span className="w-11 text-center font-mono text-[11px] tabular-nums text-[var(--ds-fg)]">
+          <span className="w-11 text-center font-mono text-[13px] tabular-nums text-[var(--ds-fg)]">
             {auto.zoom}%
           </span>
           <IconButton size="xs" label="Zoom in"
@@ -2056,14 +2056,14 @@ function AutomationPanel({
         <div className="flex items-center justify-between">
           <p className="text-caption text-[var(--ds-fg-secondary)]">Music auto-duck</p>
           <label className="flex items-center gap-2">
-            <span className="text-[10px] text-[var(--ds-fg-muted)]">Amount</span>
+            <span className="text-[13px] text-[var(--ds-fg-muted)]">Amount</span>
             <input
               type="range" aria-label="Duck amount" aria-valuetext={`${auto.duck} percent`}
               min={0} max={100} value={auto.duck}
               onChange={(e) => onChange({ duck: Number(e.target.value) })}
               className="w-24 accent-[var(--ds-accent)]"
             />
-            <span className="w-9 text-right font-mono text-[11px] tabular-nums text-[var(--ds-fg)]">
+            <span className="w-9 text-right font-mono text-[13px] tabular-nums text-[var(--ds-fg)]">
               {auto.duck}%
             </span>
           </label>
@@ -2086,7 +2086,7 @@ function AutomationPanel({
           })}
         >
           <label className="flex items-center gap-2">
-            <span className="text-[10px] text-[var(--ds-fg-muted)]">Duration</span>
+            <span className="text-[13px] text-[var(--ds-fg-muted)]">Duration</span>
             <NativeSelect size="sm" aria-label="Fade in duration" value={String(auto.fadeIn)}
               onChange={(e) => onChange({ fadeIn: Number(e.target.value) })}
               options={[{ value: '0.5', label: '0.5s' }, { value: '1.5', label: '1.5s' }, { value: '3', label: '3s' }]} />
@@ -2104,7 +2104,7 @@ function AutomationPanel({
           })}
         >
           <label className="flex items-center gap-2">
-            <span className="text-[10px] text-[var(--ds-fg-muted)]">Duration</span>
+            <span className="text-[13px] text-[var(--ds-fg-muted)]">Duration</span>
             <NativeSelect size="sm" aria-label="Fade out duration" value={String(auto.fadeOut)}
               onChange={(e) => onChange({ fadeOut: Number(e.target.value) })}
               options={[{ value: '1', label: '1s' }, { value: '2', label: '2s' }, { value: '4', label: '4s' }]} />
@@ -2350,7 +2350,7 @@ function StudioMixer({ running = true }: { running?: boolean }) {
                 <div className="flex items-center justify-between">
                   <p className="text-caption text-[var(--ds-fg-secondary)]">Auto mix</p>
                   <label className="flex items-center gap-2">
-                    <span className="text-[10px] text-[var(--ds-fg-muted)]">Duck amount</span>
+                    <span className="text-[13px] text-[var(--ds-fg-muted)]">Duck amount</span>
                     <input
                       type="range"
                       aria-label="Duck amount"
@@ -2361,7 +2361,7 @@ function StudioMixer({ running = true }: { running?: boolean }) {
                       onChange={(e) => setDuck(Number(e.target.value))}
                       className="w-24 accent-[var(--ds-accent)]"
                     />
-                    <span className="w-9 text-right font-mono text-[11px] tabular-nums text-[var(--ds-fg)]">
+                    <span className="w-9 text-right font-mono text-[13px] tabular-nums text-[var(--ds-fg)]">
                       {duck}%
                     </span>
                   </label>
@@ -2369,7 +2369,7 @@ function StudioMixer({ running = true }: { running?: boolean }) {
                 <div className="mt-1 flex gap-3">
                   <div className="flex flex-col gap-1.5 pt-1">
                     {[['Voice', 'var(--ds-accent)'], ['Music', 'var(--ds-warning)']].map(([l, c]) => (
-                      <span key={l} className="flex items-center gap-1.5 text-[10px] text-[var(--ds-fg-secondary)]">
+                      <span key={l} className="flex items-center gap-1.5 text-[13px] text-[var(--ds-fg-secondary)]">
                         <span aria-hidden className="h-0.5 w-4 rounded-full" style={{ background: c }} />
                         {l}
                       </span>
@@ -2439,13 +2439,13 @@ function StudioMixer({ running = true }: { running?: boolean }) {
             <p className="font-mono text-title-sm tabular-nums text-[var(--ds-fg)]">
               {lufs.toFixed(1)} <span className="text-caption text-[var(--ds-fg-muted)]">LUFS</span>
             </p>
-            <p className="text-[10px] text-[var(--ds-fg-muted)]">
+            <p className="text-[13px] text-[var(--ds-fg-muted)]">
               Target -14 · {Math.abs(lufs + 14) < 0.6 ? 'on target' : lufs < -14 ? 'quiet' : 'loud'}
             </p>
           </div>
 
           <Switch checked={limiter} onCheckedChange={setLimiter} label="Limiter" size="sm" />
-          <p className="text-center text-[10px] text-[var(--ds-fg-muted)]">
+          <p className="text-center text-[13px] text-[var(--ds-fg-muted)]">
             True peak <span className="font-mono tabular-nums">-1.0 dBTP</span>
           </p>
         </div>
@@ -2875,7 +2875,7 @@ export default defineDoc({
       title: 'Build every control on a native input',
       why: 'The fader and the pan knob are input[type=range] with a painted face. That is the whole keyboard model, the value semantics and forced-colors support for free — and it is the difference between a mixer a keyboard user can operate and a wall of undraggable divs.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;input type="range" style="writing-mode: vertical-rl; direction: rtl" /&gt;
         </code>
       ),
@@ -2886,7 +2886,7 @@ export default defineDoc({
       render: (
         <div className="flex w-32 items-baseline justify-between rounded-[var(--radius-xs)] border border-[var(--ds-success-border)] px-2 py-1">
           <span className="text-overline uppercase text-[var(--ds-fg-muted)]">Gain</span>
-          <span className="font-mono text-[11px] tabular-nums text-[var(--ds-fg)]">-4.2 dB</span>
+          <span className="font-mono text-[13px] tabular-nums text-[var(--ds-fg)]">-4.2 dB</span>
         </div>
       ),
     },
@@ -2914,7 +2914,7 @@ export default defineDoc({
       render: (
         <div className="w-52 rounded-[var(--radius-xs)] border border-[var(--ds-success-border)] p-2">
           <p className="text-caption text-[var(--ds-fg-secondary)]">Rumble filter</p>
-          <p className="mt-0.5 text-[10px] leading-snug text-[var(--ds-fg-muted)]">
+          <p className="mt-0.5 text-[13px] leading-snug text-[var(--ds-fg-muted)]">
             Everything below this is removed: traffic, air conditioning, desk bumps.
           </p>
         </div>
@@ -2924,7 +2924,7 @@ export default defineDoc({
       title: 'Derive the curve from the controls',
       why: 'The EQ curve, the compression transfer curve and the automation lane are all pictures of values that live elsewhere. Let a user edit the picture independently and you have two sources of truth for one filter, which drift the first time either is set another way.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           curve = f(bands) — one direction only
         </code>
       ),
@@ -2935,7 +2935,7 @@ export default defineDoc({
       render: (
         <div className="w-32 rounded-[var(--radius-xs)] border border-[var(--ds-success-border)] p-2 text-center">
           <p className="font-mono text-body-sm tabular-nums text-[var(--ds-fg)]">-14.0 LUFS</p>
-          <p className="text-[10px] text-[var(--ds-fg-muted)]">Target -14 · on target</p>
+          <p className="text-[13px] text-[var(--ds-fg-muted)]">Target -14 · on target</p>
         </div>
       ),
     },

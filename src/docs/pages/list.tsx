@@ -451,7 +451,7 @@ export default defineDoc({
       title: 'Use real list markup',
       why: 'A screen reader announces "list, 12 items" from ul and li alone. No amount of styling on a stack of divs provides that.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;ul&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ul&gt;
           <br />
           &lt;dl&gt; for term / definition pairs
@@ -688,7 +688,7 @@ export default defineDoc({
 
 /* One step down in size, two in color. Equal weight makes the row read as
    two titles. */
-.ds-list__meta  { color: var(--ds-fg-muted); font-size: 12px; }
+.ds-list__meta  { color: var(--ds-fg-muted); font-size: 13px; }
 .ds-list__title,
 .ds-list__meta { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 

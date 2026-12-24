@@ -358,7 +358,7 @@ export default defineDoc({
       title: 'Make the page behind inert',
       why: 'The scrim is visual only. Without inert or aria-hidden, a keyboard user tabs straight into the dimmed page and cannot tell where they are.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           appRoot.inert = true
           <br />
           <span className="text-[var(--ds-fg-muted)]">// not just opacity</span>
@@ -369,7 +369,7 @@ export default defineDoc({
       title: 'Compensate for the scrollbar when locking scroll',
       why: 'Setting overflow: hidden removes the scrollbar and the page jumps sideways by its width. Pad the body by exactly that amount.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           const w = innerWidth − documentElement.clientWidth
           <br />
           body.style.paddingRight = `${'{'}w{'}'}px`
@@ -390,7 +390,7 @@ export default defineDoc({
       title: 'Keep the scrim and its overlay in one stacking context',
       why: 'Split across two, and a z-index anywhere else in the app can slide between them — producing a dialog rendered behind its own backdrop.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;Portal&gt;
           <br />
           &nbsp;&nbsp;&lt;Scrim /&gt; &lt;Dialog /&gt;
@@ -414,7 +414,7 @@ export default defineDoc({
         <span className="relative block h-16 w-32 overflow-hidden rounded-[var(--radius-md)] bg-[var(--ds-surface-inset)]">
           <span className="absolute inset-0 bg-black/72" />
           <span className="absolute inset-0 bg-black/72" />
-          <span className="absolute inset-x-3 bottom-2 rounded-[var(--radius-sm)] bg-[var(--ds-surface-overlay)] px-2 py-1 text-[10px] text-[var(--ds-fg)]">
+          <span className="absolute inset-x-3 bottom-2 rounded-[var(--radius-sm)] bg-[var(--ds-surface-overlay)] px-2 py-1 text-[13px] text-[var(--ds-fg)]">
             Dialog
           </span>
         </span>

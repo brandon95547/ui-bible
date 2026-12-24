@@ -330,7 +330,7 @@ export default defineDoc({
       title: 'Delay by 200ms',
       why: 'Most requests finish faster. Without the delay, every fast response produces a flash of gray that users read as a bug rather than as speed.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           const t = setTimeout(() =&gt; setShow(true), 200)
           <br />
           return () =&gt; clearTimeout(t)
@@ -352,7 +352,7 @@ export default defineDoc({
       title: 'Put aria-busy on the region, not each block',
       why: 'One announcement — "loading" — then the content. Twelve aria-labeled rectangles is noise that tells the user nothing they can act on.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;section aria-busy={'{'}loading{'}'}&gt;
           <br />
           &nbsp;&nbsp;&lt;span aria-hidden className="skeleton" /&gt;

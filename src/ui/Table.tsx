@@ -21,9 +21,15 @@ export interface Column<T> {
   sortBy?: (row: T) => string | number
   align?: Align
   width?: string
-  /** Hidden below this breakpoint. Drop the least decision-relevant first. */
+  /**
+   * Hidden while the TABLE is narrower than this: sm 512, md 672, lg 896px. It
+   * answers to the table's own width, not the window's, because a sidebar takes
+   * its space first. Drop the least decision-relevant column first, and keep its
+   * value reachable in the row's detail.
+   */
   hideBelow?: 'sm' | 'md' | 'lg'
-  sticky?: boolean
+  /** Pins the column. true for the identifier, 'end' for the row's actions. */
+  sticky?: boolean | 'end'
   /** Renders in tabular figures. Use for every numeric column. */
   numeric?: boolean
 }
@@ -100,17 +106,17 @@ export function DataTable<T>({
 
   const hideCls = (c: Column<T>) =>
     c.hideBelow === 'sm'
-      ? 'hidden sm:table-cell'
+      ? 'hidden @lg:table-cell'
       : c.hideBelow === 'md'
-        ? 'hidden md:table-cell'
+        ? 'hidden @2xl:table-cell'
         : c.hideBelow === 'lg'
-          ? 'hidden lg:table-cell'
+          ? 'hidden @4xl:table-cell'
           : ''
 
   return (
     <div
       className={cn(
-        'relative overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)]',
+        '@container relative w-full overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)]',
         className,
       )}
       {...inspect(`DataTable · ${density}`, {
@@ -155,7 +161,8 @@ export function DataTable<T>({
                     c.align === 'right' && 'text-right',
                     c.align === 'center' && 'text-center',
                     !c.align && 'text-left',
-                    c.sticky && 'sticky left-0 z-10 bg-[var(--ds-surface-inset)]',
+                    c.sticky && 'sticky z-10 bg-[var(--ds-surface-inset)]',
+                    c.sticky && (c.sticky === 'end' ? 'right-0' : 'left-0'),
                     hideCls(c),
                   )}
                 >
@@ -246,7 +253,8 @@ export function DataTable<T>({
                       c.align === 'right' && 'text-right',
                       c.align === 'center' && 'text-center',
                       c.numeric && 'tabular-nums',
-                      c.sticky && 'sticky left-0 bg-[var(--ds-surface)]',
+                      c.sticky && 'sticky bg-[var(--ds-surface)]',
+                      c.sticky && (c.sticky === 'end' ? 'right-0 w-px whitespace-nowrap' : 'left-0'),
                       hideCls(c),
                     )}
                   >

@@ -26,7 +26,7 @@ function SurfaceLadder({ theme }: { theme: 'dark' | 'light' }) {
             style={{ background: `var(${v})` }}
           >
             <span className="text-caption text-[var(--ds-fg-secondary)]">{label}</span>
-            <code className="font-mono text-[10px] text-[var(--ds-fg-muted)]">{v}</code>
+            <code className="font-mono text-[13px] text-[var(--ds-fg-muted)]">{v}</code>
           </div>
         ))}
       </Stack>
@@ -40,11 +40,11 @@ function SurfaceLadder({ theme }: { theme: 'dark' | 'light' }) {
 function SurfaceStack({ correct }: { correct: boolean }) {
   return (
     <div className="rounded-[var(--radius-lg)] bg-[var(--ds-canvas)] p-3">
-      <p className="mb-2 text-[10px] uppercase tracking-wide text-[var(--ds-fg-muted)]">
+      <p className="mb-2 text-[13px] uppercase tracking-wide text-[var(--ds-fg-muted)]">
         canvas · #101010
       </p>
       <div className="rounded-[var(--radius-md)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)] p-3">
-        <p className="mb-2 text-[10px] uppercase tracking-wide text-[var(--ds-fg-muted)]">
+        <p className="mb-2 text-[13px] uppercase tracking-wide text-[var(--ds-fg-muted)]">
           panel · #1F1F1F
         </p>
         <div
@@ -55,7 +55,7 @@ function SurfaceStack({ correct }: { correct: boolean }) {
             control · {correct ? '#383838' : '#181818'}
           </span>
         </div>
-        <p className="mt-2 text-[10px] leading-relaxed text-[var(--ds-fg-muted)]">
+        <p className="mt-2 text-[13px] leading-relaxed text-[var(--ds-fg-muted)]">
           {correct
             ? 'Two steps, both upward. The control is the lightest thing in the stack, so it is unmistakably the part you touch.'
             : 'The control is darker than the panel AND darker than the page behind it. It has fallen through both.'}
@@ -80,7 +80,7 @@ function FieldSample({ token, hoverToken }: { token: string; hoverToken?: string
       >
         <span className="text-body text-[var(--ds-fg-muted)]">Enter a working title</span>
       </div>
-      <p className="mt-2 text-[10px] leading-relaxed text-[var(--ds-fg-muted)]">
+      <p className="mt-2 text-[13px] leading-relaxed text-[var(--ds-fg-muted)]">
         {hoverToken
           ? 'Sits above the card and lifts again on hover — it answers the pointer.'
           : 'Sits below the card it is inside. On a near-black page there is nowhere darker left to go, so it stops reading as a field at all.'}
@@ -288,7 +288,7 @@ export default defineDoc({
                   <div className="rounded-[var(--radius-md)] bg-[var(--ds-surface-inset)] px-3 py-2">
                     <p className="text-caption text-[var(--ds-fg-secondary)]">{label}</p>
                   </div>
-                  <p className="mt-2 text-[10px] text-[var(--ds-fg-muted)]">{note}</p>
+                  <p className="mt-2 text-[13px] text-[var(--ds-fg-muted)]">{note}</p>
                 </div>
               ))}
             </div>
@@ -455,7 +455,7 @@ export default defineDoc({
       title: 'Set color-scheme',
       why: 'It tells the browser to render native scrollbars, the text caret, form controls and autofill backgrounds in dark. Without it you get white scrollbars and a blinding autofill.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           :root {'{'} color-scheme: dark; {'}'}
         </code>
       ),

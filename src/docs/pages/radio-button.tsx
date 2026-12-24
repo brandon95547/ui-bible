@@ -294,7 +294,7 @@ export default defineDoc({
   sizes: [
     { name: 'Small', height: '16px', gap: '10px', type: '14px', touch: '44px (row)', use: 'Dense filter panels and table toolbars.' },
     { name: 'Medium', height: '18px', gap: '10px', type: '14px', touch: '44px (row)', use: 'The default in every form.' },
-    { name: 'With description', height: '18px', gap: '10px', type: '14px / 12px', maxWidth: '60ch', use: 'When an option needs a sentence of explanation.' },
+    { name: 'With description', height: '18px', gap: '10px', type: '14px / 13px', maxWidth: '60ch', use: 'When an option needs a sentence of explanation.' },
     { name: 'Card', height: 'auto', padding: '14px', radius: '12px', minWidth: '200px', use: 'Plans, billing intervals, anything with a real trade-off.' },
     { name: 'Segmented', height: '32px', padding: '2px track', radius: '8px / 6px', use: '2–5 short labels where space is tight and the change is instant.' },
   ],
@@ -330,7 +330,7 @@ export default defineDoc({
       title: 'Give every group a real legend',
       why: 'Without it the options have no context. A screen reader announces "Automatic, radio button, 1 of 2" and the user has no idea what is automatic.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;fieldset&gt;&lt;legend&gt;Deployment&lt;/legend&gt;…
         </code>
       ),
@@ -378,7 +378,7 @@ export default defineDoc({
       title: 'Do not omit the shared name attribute',
       why: 'Without a shared name the browser treats each radio as its own group. Exclusivity stops working, arrow keys stop working, and both bugs are invisible in a visual review.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           &lt;input type="radio" /&gt; × 3 — three groups of one
         </code>
       ),

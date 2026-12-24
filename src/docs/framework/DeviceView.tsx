@@ -277,7 +277,7 @@ function DeviceBar({
 
           <span
             className={cn(
-              'flex items-baseline gap-1.5 rounded-full px-2 py-0.5 font-mono text-[11px] tabular-nums',
+              'flex items-baseline gap-1.5 rounded-full px-2 py-0.5 font-mono text-[13px] tabular-nums',
               matches ? 'text-[var(--ds-fg-secondary)]' : 'bg-[var(--ds-warning-subtle)] text-[var(--ds-warning-text)]',
             )}
             title={
@@ -287,7 +287,7 @@ function DeviceBar({
             }
           >
             {width} × {height}
-            <span className="text-[10px] uppercase text-[var(--ds-fg-muted)]">{bandFor(width)}</span>
+            <span className="text-[13px] uppercase text-[var(--ds-fg-muted)]">{bandFor(width)}</span>
           </span>
 
           <BarBtn label={theme === 'dark' ? 'Light theme' : 'Dark theme'} onClick={onTheme}>
@@ -310,7 +310,7 @@ function DeviceBar({
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="flex items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface-overlay)]/80 px-2.5 py-1 font-mono text-[11px] tabular-nums text-[var(--ds-fg-muted)] shadow-e2 backdrop-blur-xl hover:text-[var(--ds-fg)]"
+          className="flex items-center gap-1.5 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface-overlay)]/80 px-2.5 py-1 font-mono text-[13px] tabular-nums text-[var(--ds-fg-muted)] shadow-e2 backdrop-blur-xl hover:text-[var(--ds-fg)]"
         >
           {width} × {height}
           <ChevronUp size={12} />

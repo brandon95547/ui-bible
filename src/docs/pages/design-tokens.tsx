@@ -47,7 +47,7 @@ function TierDiagram() {
                   {t.prefix}
                 </Badge>
               </div>
-              <code className="font-mono text-[11.5px] text-[var(--ds-accent-text)]">
+              <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">
                 {t.example}
               </code>
               <p className="text-caption leading-relaxed text-[var(--ds-fg-muted)]">{t.rule}</p>
@@ -198,22 +198,22 @@ export default defineDoc({
       {
         label: 'Correct',
         note: 'Component → semantic',
-        render: <code className="font-mono text-[11px] text-[var(--ds-success-text)]">bg: var(--ds-accent)</code>,
+        render: <code className="font-mono text-[13px] text-[var(--ds-success-text)]">bg: var(--ds-accent)</code>,
       },
       {
         label: 'Wrong',
         note: 'Component → primitive',
-        render: <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">bg: var(--p-brand-500)</code>,
+        render: <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">bg: var(--p-brand-500)</code>,
       },
       {
         label: 'Wrong',
         note: 'Hard-coded literal',
-        render: <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">bg: #7c6cff</code>,
+        render: <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">bg: #7c6cff</code>,
       },
       {
         label: 'Acceptable',
         note: 'Derived with calc()',
-        render: <code className="font-mono text-[11px] text-[var(--ds-warning-text)]">calc(var(--radius-xl) - 8px)</code>,
+        render: <code className="font-mono text-[13px] text-[var(--ds-warning-text)]">calc(var(--radius-xl) - 8px)</code>,
       },
     ],
   },
@@ -317,7 +317,7 @@ export default defineDoc({
       title: 'Name by role, not by appearance',
       why: '--ds-danger survives a rebrand from red to orange. --ds-red becomes a lie the day the brand changes, and then someone adds --ds-red-but-actually-orange.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11.5px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">--ds-danger-subtle</span>
           <span className="text-[var(--ds-success-text)]">--ds-surface-raised</span>
           <span className="text-[var(--ds-success-text)]">--ds-fg-muted</span>
@@ -353,7 +353,7 @@ export default defineDoc({
       title: 'Keep the modifier vocabulary closed',
       why: 'Six suffixes cover every state we have ever needed: -hover, -active, -subtle, -border, -text, -fg. A closed vocabulary means you can guess a token name correctly without looking it up.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px] text-[var(--ds-fg-secondary)]">
+        <Stack gap="xs" className="font-mono text-[13px] text-[var(--ds-fg-secondary)]">
           <span>--ds-success</span>
           <span>--ds-success-subtle</span>
           <span>--ds-success-border</span>
@@ -368,7 +368,7 @@ export default defineDoc({
       title: 'Do not reference a primitive from a component',
       why: 'It bypasses the theme layer entirely. The component will look correct in whichever theme you developed it in and subtly wrong in the other, and the bug will be invisible in code review.',
       render: (
-        <code className="font-mono text-[11.5px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           .card {'{'} background: var(--p-neutral-900); {'}'}
         </code>
       ),
@@ -377,7 +377,7 @@ export default defineDoc({
       title: 'Do not create a token for a single usage',
       why: 'A token is a shared decision. One with a single call site is just a variable with extra ceremony, and it inflates the surface area everyone else has to learn.',
       render: (
-        <code className="font-mono text-[11.5px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           --ds-onboarding-step-3-icon-offset: 3px;
         </code>
       ),
@@ -386,7 +386,7 @@ export default defineDoc({
       title: 'Do not encode numbers into semantic names',
       why: '--ds-gray-4 tells you nothing about when to use it, so people pick by eye and the meaning drifts. Numbers belong in tier 1, where they describe position in a ramp and nothing more.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11.5px] text-[var(--ds-danger-text)]">
+        <Stack gap="xs" className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           <span>--ds-gray-4</span>
           <span>--ds-shadow-3-alt</span>
           <span>--ds-blue-secondary-2</span>
@@ -397,7 +397,7 @@ export default defineDoc({
       title: 'Do not resolve theme variables at build time',
       why: 'Tailwind’s @theme without `inline` bakes the value into the utility. Runtime theming stops working and nothing errors — the light-mode toggle just silently does nothing.',
       render: (
-        <code className="font-mono text-[11.5px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           @theme {'{'} --color-accent: var(--ds-accent); {'}'}
         </code>
       ),

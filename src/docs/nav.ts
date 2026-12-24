@@ -855,6 +855,41 @@ const DESIGN_SHEETS: NavPage[] = [
 
 const PATTERNS: NavPage[] = [
   {
+    id: 'building-a-page',
+    title: 'Building a Page',
+    blurb: 'The order to work in, which layout to pick, what the header holds, and where actions go.',
+    aliases: ['Page Layout', 'Page Template'],
+    keywords: ['layout', 'list detail', 'supporting pane', 'feed', 'index page', 'settings page', 'panes', 'title', 'lang'],
+  },
+  {
+    id: 'front-page',
+    title: 'Front Page',
+    blurb: 'What a client’s front page says, in what order, and what makes people trust it.',
+    aliases: ['Landing Page', 'Home Page', 'Marketing Page'],
+    keywords: ['website', 'client', 'trust', 'pricing', 'contact', 'footer', 'call to action', 'fold'],
+  },
+  {
+    id: 'choosing',
+    title: 'Choosing a Component',
+    blurb: 'Which overlay, which message, which navigation, and what each becomes on a smaller screen.',
+    aliases: ['Decision Tables'],
+    keywords: ['when to use', 'which', 'modal or drawer', 'toast or banner', 'action sheet', 'swap', 'read-only', 'disabled'],
+  },
+  {
+    id: 'overflow',
+    title: 'Overflow & Truncation',
+    blurb: 'What happens when the content is too long or the space is too small. Nothing gets cut off by accident.',
+    aliases: ['Truncation', 'Ellipsis'],
+    keywords: ['cut off', 'clip', 'wrap', 'long text', 'show more', 'scroll', 'narrow'],
+  },
+  {
+    id: 'onboarding',
+    title: 'Onboarding & Permissions',
+    blurb: 'Getting someone started, and asking for access only when it makes sense.',
+    aliases: ['Welcome Tour', 'First Run'],
+    keywords: ['tour', 'welcome', 'permission', 'notifications', 'rating', 'setup'],
+  },
+  {
     id: 'dashboards',
     title: 'Dashboard Layouts',
     blurb: 'Analytics, CRM, admin, kanban, chat and settings — six proven shells.',
@@ -895,10 +930,24 @@ const PATTERNS: NavPage[] = [
 
 const PRINCIPLES: NavPage[] = [
   {
+    id: 'design-review',
+    title: 'Design Review',
+    blurb: 'The checklist every screen passes before it ships, and the widths to look at it in.',
+    aliases: ['Ready to Ship', 'Launch Checklist'],
+    keywords: ['checklist', 'review', 'heuristics', 'qa', 'done', 'launch', 'test'],
+  },
+  {
+    id: 'writing',
+    title: 'Writing',
+    blurb: 'Button words, error messages, dates and numbers, and text people can scan.',
+    aliases: ['UI Writing', 'Microcopy', 'Copywriting'],
+    keywords: ['tone', 'labels', 'punctuation', 'sentence case', 'dates', 'numbers', 'cancel', 'delete', 'remove'],
+  },
+  {
     id: 'readable-type',
     title: 'Readable Type',
     blurb:
-      'The smallest a size is allowed to be, and what a breakpoint may change. 16 body, 15 UI, 12 floor — at every width.',
+      'The smallest a size is allowed to be, and what a breakpoint may change. 16 body, 15 UI, 13 floor — at every width.',
     aliases: ['Minimum Font Size', 'Legibility'],
     keywords: [
       'minimum font size',

@@ -129,8 +129,8 @@ export default defineDoc({
             >
               <Icon size={16} className="shrink-0 text-[var(--ds-fg-secondary)]" />
               <div className="min-w-0">
-                <p className="truncate font-mono text-[11px] text-[var(--ds-fg)]">{name}</p>
-                <p className="truncate text-[10px] text-[var(--ds-fg-muted)]">{means}</p>
+                <p className="truncate font-mono text-[13px] text-[var(--ds-fg)]">{name}</p>
+                <p className="truncate text-[13px] text-[var(--ds-fg-muted)]">{means}</p>
               </div>
             </div>
           ))}
@@ -149,10 +149,10 @@ export default defineDoc({
               {SIZES.map((s) => (
                 <Stack key={s.px} gap="xs" className="items-center">
                   <Settings size={s.px} className="text-[var(--ds-fg-secondary)]" />
-                  <span className="font-mono text-[10px] tabular-nums text-[var(--ds-fg-muted)]">
+                  <span className="font-mono text-[13px] tabular-nums text-[var(--ds-fg-muted)]">
                     {s.px}px
                   </span>
-                  <span className="max-w-[7rem] text-center text-[10px] leading-tight text-[var(--ds-fg-muted)]">
+                  <span className="max-w-[7rem] text-center text-[13px] leading-tight text-[var(--ds-fg-muted)]">
                     {s.ctx}
                   </span>
                 </Stack>
@@ -231,7 +231,7 @@ export default defineDoc({
           <span className="absolute inset-2 rounded-[var(--radius-md)] border border-dashed border-[var(--ds-accent-border)]" />
           <Settings size={64} strokeWidth={1.75} className="text-[var(--ds-accent)]" />
         </div>
-        <div className="mt-3 flex gap-3 font-mono text-[10px] text-[var(--ds-fg-muted)]">
+        <div className="mt-3 flex gap-3 font-mono text-[13px] text-[var(--ds-fg-muted)]">
           <span>24×24 viewBox</span>
           <span>·</span>
           <span>1.75 stroke</span>
@@ -344,7 +344,7 @@ export default defineDoc({
       title: 'Import icons by name',
       why: 'A namespace import of an icon library defeats tree-shaking and adds several hundred kilobytes of unused SVG to the entry bundle. This is the single most common bundle mistake in React apps.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">import {'{'} Save {'}'} from 'lucide-react'</span>
           <span className="text-[var(--ds-danger-text)]">import * as Icons from 'lucide-react'</span>
         </Stack>
@@ -387,7 +387,7 @@ export default defineDoc({
     },
     {
       title: 'Do not put an icon on every menu item',
-      why: 'When everything has an icon, the icons stop distinguishing anything and the column of glyphs becomes noise. Icon the top three actions, or none.',
+      why: 'When everything has an icon, the icons stop distinguishing anything and the column of glyphs becomes noise. Within a group, give every item an icon or none of them: some with and some without leaves a ragged edge.',
       render: (
         <Stack gap="xs" className="w-full text-caption text-[var(--ds-fg-secondary)]">
           {[Info, Bell, User, Settings, Archive].map((Icon, i) => (

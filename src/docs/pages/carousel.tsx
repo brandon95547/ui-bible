@@ -466,7 +466,7 @@ export default defineDoc({
       title: 'Build it on scroll-snap',
       why: 'The browser gives you momentum, touch physics, keyboard scrolling and reduced-motion handling. A transform-based carousel reimplements all of it and gets some wrong.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           overflow-x: auto
           <br />
           scroll-snap-type: x mandatory
@@ -514,13 +514,13 @@ export default defineDoc({
       why: 'The evidence is consistent: later frames are seen by a small fraction of visitors. If it matters, it does not belong in a carousel.',
       render: (
         <Row gap="sm" align="center">
-          <span className="grid h-12 w-16 place-items-center rounded-[var(--radius-md)] bg-[var(--ds-accent)] text-[10px] text-white">
+          <span className="grid h-12 w-16 place-items-center rounded-[var(--radius-md)] bg-[var(--ds-accent)] text-[13px] text-white">
             seen
           </span>
-          <span className="grid h-12 w-16 place-items-center rounded-[var(--radius-md)] bg-[var(--ds-layer-active)] text-[10px] text-[var(--ds-fg-disabled)]">
+          <span className="grid h-12 w-16 place-items-center rounded-[var(--radius-md)] bg-[var(--ds-layer-active)] text-[13px] text-[var(--ds-fg-disabled)]">
             rarely
           </span>
-          <span className="grid h-12 w-16 place-items-center rounded-[var(--radius-md)] bg-[var(--ds-layer-active)] text-[10px] text-[var(--ds-fg-disabled)]">
+          <span className="grid h-12 w-16 place-items-center rounded-[var(--radius-md)] bg-[var(--ds-layer-active)] text-[13px] text-[var(--ds-fg-disabled)]">
             never
           </span>
         </Row>

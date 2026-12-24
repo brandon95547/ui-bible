@@ -314,7 +314,7 @@ export function Pagination({
           <span className="text-[var(--ds-fg-secondary)]">{totalItems}</span>
         </p>
       )}
-      <div className="flex items-center gap-1">
+      <div className="flex flex-wrap items-center gap-1">
         <PageBtn
           disabled={page === 1}
           onClick={() => onPageChange(page - 1)}

@@ -73,7 +73,7 @@ export function SectionBlock({
               )}
               <div
                 className={cn(
-                  'grid sm:grid-cols-2 lg:grid-cols-3',
+                  'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3',
                   variant === 'preview' ? 'gap-4' : 'gap-2',
                 )}
               >
@@ -128,7 +128,7 @@ function PageCard({ page, onNavigate }: { page: NavPage; onNavigate: (id: string
         </span>
       )}
       {page.aliases && page.aliases.length > 0 && (
-        <span className="mt-0.5 truncate text-[11px] leading-relaxed text-[var(--ds-fg-muted)]">
+        <span className="mt-0.5 truncate text-[13px] leading-relaxed text-[var(--ds-fg-muted)]">
           Also called {page.aliases.join(', ')}
         </span>
       )}

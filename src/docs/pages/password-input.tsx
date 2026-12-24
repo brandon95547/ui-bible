@@ -343,7 +343,7 @@ export default defineDoc({
     { category: 'color', token: '--ds-fg-muted', usedFor: 'Reveal glyph and unmet rules' },
     { category: 'spacing', token: 'padding-right', value: '40px', usedFor: 'Room for the reveal toggle' },
     { category: 'radius', token: '--radius-md', value: '8px', usedFor: 'Field corners' },
-    { category: 'typography', token: '--text-caption', value: '12px', usedFor: 'Rule list' },
+    { category: 'typography', token: '--text-caption', value: '13px', usedFor: 'Rule list' },
     { category: 'motion', token: '--duration-fast', value: '120ms', usedFor: 'Meter fill transition' },
   ],
 
@@ -360,7 +360,7 @@ export default defineDoc({
       title: 'Allow paste',
       why: 'Users who cannot paste abandon password managers and fall back to passwords they can remember. Blocking paste measurably lowers the strength of the passwords you receive.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           <span className="text-[var(--ds-danger-text)]">✗ onPaste=&#123;(e) =&gt; e.preventDefault()&#125;</span>
           <br />
           ✓ nothing — paste is the default
@@ -371,7 +371,7 @@ export default defineDoc({
       title: 'Use the right autocomplete token',
       why: 'current-password fills the saved credential; new-password offers to generate one. The wrong token means the manager either does nothing or overwrites a good entry with a half-typed value.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <Stack gap="xs" className="font-mono text-[13px] text-[var(--ds-success-text)]">
           <span>sign in → autocomplete="current-password"</span>
           <span>sign up → autocomplete="new-password"</span>
         </Stack>

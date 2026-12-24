@@ -25,9 +25,11 @@ import type {
   A11ySpec,
   AnatomySpec,
   ApiProp,
+  DecisionTable,
   Guidance,
   NotesSpec,
   SizeRow,
+  SourceLink,
   TokenCategory,
   TokenUse,
 } from './types'
@@ -170,8 +172,8 @@ const kindColor: Record<NonNullable<AnatomySpec['parts'][number]['kind']>, strin
 export function AnatomyView({ spec }: { spec: AnatomySpec }) {
   return (
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_20rem]">
-      <div className="flex flex-col gap-3">
-        <div className="flex min-h-[13rem] items-center justify-center overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] p-8">
+      <div className="flex min-w-0 flex-col gap-3">
+        <div className="relative flex min-h-[13rem] items-center justify-center-safe overflow-x-auto rounded-[var(--radius-xl)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] p-4 sm:p-8">
           {spec.render}
         </div>
         {spec.caption && (
@@ -190,7 +192,7 @@ export function AnatomyView({ spec }: { spec: AnatomySpec }) {
           >
             <span
               aria-hidden
-              className="mt-0.5 grid h-[19px] w-[19px] shrink-0 place-items-center rounded-full text-[10px] font-bold text-[var(--ds-canvas)]"
+              className="mt-0.5 grid h-[19px] w-[19px] shrink-0 place-items-center rounded-full text-[13px] font-bold text-[var(--ds-canvas)]"
               style={{ background: kindColor[p.kind ?? 'space'] }}
             >
               {p.n}
@@ -199,7 +201,7 @@ export function AnatomyView({ spec }: { spec: AnatomySpec }) {
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="text-label text-[var(--ds-fg)]">{p.label}</span>
                 {p.value && (
-                  <span className="font-mono text-[11px] text-[var(--ds-accent-text)]">
+                  <span className="font-mono text-[13px] text-[var(--ds-accent-text)]">
                     {p.value}
                   </span>
                 )}
@@ -258,7 +260,7 @@ export function Dim({
       />
       <span
         className={cn(
-          'relative z-10 rounded-[3px] bg-[var(--ds-surface-inset)] px-1 font-mono text-[10px] text-[var(--ds-accent-text)]',
+          'relative z-10 rounded-[3px] bg-[var(--ds-surface-inset)] px-1 font-mono text-[13px] text-[var(--ds-accent-text)]',
           axis === 'y' && 'rotate-0',
         )}
       >
@@ -292,7 +294,7 @@ export function TokenValue({ value, isColor }: { value: string; isColor: boolean
   const { copied, copy } = useCopy()
 
   if (value === '—') {
-    return <span className="font-mono text-[11.5px] text-[var(--ds-fg-disabled)]">—</span>
+    return <span className="font-mono text-[13px] text-[var(--ds-fg-disabled)]">—</span>
   }
 
   return (
@@ -318,7 +320,7 @@ export function TokenValue({ value, isColor }: { value: string; isColor: boolean
           />
         </span>
       )}
-      <span className="font-mono text-[11.5px] text-[var(--ds-fg-secondary)]">{value}</span>
+      <span className="font-mono text-[13px] text-[var(--ds-fg-secondary)]">{value}</span>
       {copied ? (
         <Check size={11} className="shrink-0 text-[var(--ds-success-text)]" />
       ) : (
@@ -381,16 +383,16 @@ export function TokenTable({ tokens }: { tokens: TokenUse[] }) {
             <h3 className="text-overline uppercase">{catMeta[cat].label}</h3>
           </div>
           <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
-            <table className="w-full border-collapse text-body-sm">
+            <table className="w-full table-fixed border-collapse text-body-sm [overflow-wrap:anywhere] sm:table-auto">
               <thead>
                 <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
-                  <th scope="col" className="w-[16rem] px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
+                  <th scope="col" className="px-3 sm:w-[16rem] py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
                     Token
                   </th>
-                  <th scope="col" className="w-[13rem] px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
+                  <th scope="col" className="px-3 sm:w-[13rem] py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
                     Value
                   </th>
-                  <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
+                  <th scope="col" className="px-2 py-2 sm:px-3 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
                     Used for
                   </th>
                 </tr>
@@ -418,15 +420,15 @@ export function TokenTable({ tokens }: { tokens: TokenUse[] }) {
                       key={t.token + t.usedFor}
                       className="border-b border-[var(--ds-border-subtle)] last:border-0"
                     >
-                      <td className="px-3 py-2 align-top">
-                        <span className="font-mono text-[12px] text-[var(--ds-accent-text)]">
+                      <td className="px-2 py-2 sm:px-3 align-top">
+                        <span className="font-mono text-[13px] text-[var(--ds-accent-text)]">
                           {t.token}
                         </span>
                       </td>
-                      <td className="px-3 py-2 align-top">
+                      <td className="px-2 py-2 sm:px-3 align-top">
                         <TokenValue value={value} isColor={isColor} />
                       </td>
-                      <td className="px-3 py-2 align-top text-[var(--ds-fg-muted)]">{t.usedFor}</td>
+                      <td className="px-2 py-2 sm:px-3 align-top text-[var(--ds-fg-muted)]">{t.usedFor}</td>
                     </tr>
                   )
                     })}
@@ -460,7 +462,13 @@ const SIZE_COLS: { key: keyof SizeRow; label: string }[] = [
 export function SizeTable({ rows }: { rows: SizeRow[] }) {
   const cols = SIZE_COLS.filter((c) => rows.some((r) => r[c.key]))
   return (
-    <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
+    <div
+      // Scrolls inside its own box, so the keyboard has to be able to reach it.
+      tabIndex={0}
+      role="region"
+      aria-label="Table, scrolls sideways"
+      className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] focus-visible:outline-2 focus-visible:outline-[var(--ds-focus-ring)]"
+    >
       <table className="w-full border-collapse text-body-sm">
         <thead>
           <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
@@ -490,7 +498,7 @@ export function SizeTable({ rows }: { rows: SizeRow[] }) {
               {cols.map((c) => (
                 <td
                   key={c.key}
-                  className="whitespace-nowrap px-3 py-2 font-mono text-[11.5px] tabular-nums text-[var(--ds-fg-secondary)]"
+                  className="whitespace-nowrap px-3 py-2 font-mono text-[13px] tabular-nums text-[var(--ds-fg-secondary)]"
                 >
                   {r[c.key] ?? '—'}
                 </td>
@@ -574,7 +582,7 @@ export function A11yPanel({ spec }: { spec: A11ySpec }) {
               key={c.id}
               className="inline-flex items-center gap-2 rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface-inset)] py-1 pl-2.5 pr-1.5 text-caption text-[var(--ds-fg-secondary)]"
             >
-              <span className="font-mono text-[11px] text-[var(--ds-fg-muted)]">{c.id}</span>
+              <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">{c.id}</span>
               {c.name}
               <Badge tone={c.level === 'AAA' ? 'accent' : 'success'} size="sm">
                 {c.level}
@@ -599,7 +607,7 @@ export function A11yPanel({ spec }: { spec: A11ySpec }) {
               {spec.keyboard.map((k, i) => (
                 <tr key={`${k.keys}-${i}`} className="align-top">
                   <td className="py-1 pr-3 whitespace-nowrap">
-                    <kbd className="inline-block rounded-[5px] border border-b-2 border-[var(--ds-border)] bg-[var(--ds-surface-raised)] px-1.5 py-px font-sans text-[11px] font-medium text-[var(--ds-fg-secondary)]">
+                    <kbd className="inline-block rounded-[5px] border border-b-2 border-[var(--ds-border)] bg-[var(--ds-surface-raised)] px-1.5 py-px font-sans text-[13px] font-medium text-[var(--ds-fg-secondary)]">
                       {k.keys}
                     </kbd>
                   </td>
@@ -629,39 +637,14 @@ export function A11yPanel({ spec }: { spec: A11ySpec }) {
       </div>
 
       {spec.aria.length > 0 && (
-        <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
-          <table className="w-full border-collapse text-body-sm">
-            <thead>
-              <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
-                <th scope="col" className="w-56 px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
-                  Attribute
-                </th>
-                <th scope="col" className="w-44 px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
-                  Applied to
-                </th>
-                <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
-                  Notes
-                </th>
-              </tr>
-            </thead>
-            <tbody>
-              {spec.aria.map((a, i) => (
-                <tr
-                  key={`${a.attr}-${a.on}-${i}`}
-                  className="border-b border-[var(--ds-border-subtle)] last:border-0"
-                >
-                  <td className="px-3 py-2 align-top font-mono text-[12px] text-[var(--ds-accent-text)]">
-                    {a.attr}
-                  </td>
-                  <td className="px-3 py-2 align-top font-mono text-[11.5px] text-[var(--ds-fg-secondary)]">
-                    {a.on}
-                  </td>
-                  <td className="px-3 py-2 align-top text-[var(--ds-fg-muted)]">{a.note}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
+        <DecisionTableView
+          table={{
+            id: 'aria',
+            title: 'ARIA attributes',
+            columns: ['Attribute', 'Applied to', 'Notes'],
+            rows: spec.aria.map((a) => [a.attr, a.on, a.note]),
+          }}
+        />
       )}
     </div>
   )
@@ -704,7 +687,13 @@ export function PropsTable({ name, props }: { name: string; props: ApiProp[] }) 
   return (
     <div className="flex flex-col gap-2">
       <h3 className="font-mono text-label text-[var(--ds-fg)]">{name}</h3>
-      <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
+      <div
+      // Scrolls inside its own box, so the keyboard has to be able to reach it.
+      tabIndex={0}
+      role="region"
+      aria-label="Table, scrolls sideways"
+      className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] focus-visible:outline-2 focus-visible:outline-[var(--ds-focus-ring)]"
+    >
         <table className="w-full border-collapse text-body-sm">
           <thead>
             <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
@@ -726,7 +715,7 @@ export function PropsTable({ name, props }: { name: string; props: ApiProp[] }) 
             {props.map((p) => (
               <tr key={p.name} className="border-b border-[var(--ds-border-subtle)] last:border-0">
                 <td className="whitespace-nowrap px-3 py-2 align-top">
-                  <span className="font-mono text-[12px] text-[var(--ds-fg)]">{p.name}</span>
+                  <span className="font-mono text-[13px] text-[var(--ds-fg)]">{p.name}</span>
                   {p.required && (
                     <span className="ml-1 text-[var(--ds-danger-text)]" title="Required">
                       *
@@ -734,11 +723,11 @@ export function PropsTable({ name, props }: { name: string; props: ApiProp[] }) 
                   )}
                 </td>
                 <td className="px-3 py-2 align-top">
-                  <span className="font-mono text-[11.5px] leading-relaxed text-[var(--ds-accent-text)]">
+                  <span className="font-mono text-[13px] leading-relaxed text-[var(--ds-accent-text)]">
                     {p.type}
                   </span>
                 </td>
-                <td className="whitespace-nowrap px-3 py-2 align-top font-mono text-[11.5px] text-[var(--ds-fg-muted)]">
+                <td className="whitespace-nowrap px-3 py-2 align-top font-mono text-[13px] text-[var(--ds-fg-muted)]">
                   {p.default ?? '—'}
                 </td>
                 <td className="px-3 py-2 align-top text-[var(--ds-fg-muted)]">{p.description}</td>
@@ -832,3 +821,82 @@ export function Prose({ children, className }: { children: React.ReactNode; clas
 }
 
 export { CodeBlock }
+
+/* ===========================================================================
+   DECISION TABLE
+   Side by side where there is room, one block per row where there is not. It
+   answers to its own width, so it never scrolls sideways.
+   ======================================================================== */
+
+export function DecisionTableView({ table }: { table: DecisionTable }) {
+  return (
+    <div className="@container w-full">
+      <table role="table" className="block w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] text-body-sm [overflow-wrap:anywhere] @2xl:table @2xl:border-separate @2xl:border-spacing-0">
+        <caption className="sr-only-ds">{table.title}</caption>
+        <thead role="rowgroup" className="sr-only-ds @2xl:not-sr-only @2xl:table-header-group">
+          <tr role="row">
+            {table.columns.map((c) => (
+              <th
+                key={c}
+                scope="col"
+                role="columnheader"
+                className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]"
+              >
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody role="rowgroup" className="block @2xl:table-row-group">
+          {table.rows.map((row, r) => (
+            <tr
+              key={`${row[0]}-${r}`}
+              role="row"
+              className="block border-b border-[var(--ds-border-subtle)] px-3 py-3 last:border-0 @2xl:table-row @2xl:p-0 @2xl:[&:not(:last-child)>*]:border-b @2xl:[&>*]:border-[var(--ds-border-subtle)]"
+            >
+              <th
+                scope="row"
+                role="rowheader"
+                className="block text-left align-top text-label-sm font-medium text-[var(--ds-fg)] @2xl:w-1/4 @2xl:table-cell @2xl:px-3 @2xl:py-2.5"
+              >
+                {row[0]}
+              </th>
+              {row.slice(1).map((cell, i) => (
+                <td
+                  key={table.columns[i + 1]}
+                  role="cell"
+                  className="mt-1.5 block align-top leading-relaxed text-[var(--ds-fg-secondary)] @2xl:mt-0 @2xl:table-cell @2xl:px-3 @2xl:py-2.5"
+                >
+                  <span aria-hidden className="block text-caption text-[var(--ds-fg-muted)] @2xl:hidden">
+                    {table.columns[i + 1]}
+                  </span>
+                  {cell}
+                </td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  )
+}
+
+export function SourceList({ sources }: { sources: SourceLink[] }) {
+  return (
+    <ul className="flex flex-col gap-2">
+      {sources.map((s) => (
+        <li key={s.url}>
+          <a
+            href={s.url}
+            target="_blank"
+            rel="noreferrer"
+            className="text-body-sm text-[var(--ds-accent-text)] underline underline-offset-4"
+          >
+            {s.name}
+            <span className="sr-only-ds"> (opens in a new tab)</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  )
+}

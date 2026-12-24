@@ -193,7 +193,7 @@ export default defineDoc({
                   className="rounded-[var(--radius-lg)] border border-[var(--ds-danger-border)] bg-[var(--ds-danger-subtle)]/40 p-4"
                 >
                   <p className="text-label text-[var(--ds-fg)]">{title}</p>
-                  <p className="mt-2 font-mono text-[11px] text-[var(--ds-fg-secondary)]">{labels}</p>
+                  <p className="mt-2 font-mono text-[13px] text-[var(--ds-fg-secondary)]">{labels}</p>
                   <p className="mt-2 text-caption leading-relaxed text-[var(--ds-fg-muted)]">{why}</p>
                 </div>
               ))}
@@ -355,7 +355,7 @@ export default defineDoc({
       title: 'Put the tab in the URL',
       why: 'A tab is a view worth linking to. Without a URL, a user cannot share "the logs tab" and the browser back button skips the whole page instead of the tab.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           /projects/api-gateway?tab=logs
         </code>
       ),
@@ -688,7 +688,7 @@ function MiniTabs({ active, count }: { active?: boolean; count?: boolean }) {
     >
       Logs
       {count && (
-        <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--ds-accent)] px-1 text-[10px] text-[var(--ds-accent-fg)]">
+        <span className="grid h-[18px] min-w-[18px] place-items-center rounded-full bg-[var(--ds-accent)] px-1 text-[13px] text-[var(--ds-accent-fg)]">
           12
         </span>
       )}

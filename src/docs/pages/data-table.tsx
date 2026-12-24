@@ -433,14 +433,30 @@ export default defineDoc({
     },
     {
       title: 'Drop the least decision-relevant columns first',
-      why: 'Responsive tables should shed columns in a deliberate order, not scroll horizontally. The identifier and the status survive to the smallest size.',
+      why: 'Shed columns in a deliberate order. The identifier, the status and the actions survive to the smallest size, and a column may leave the row only if its value is still in the row’s detail or card.',
       render: (
-        <Stack gap="xs" className="w-full font-mono text-[10px] text-[var(--ds-fg-muted)]">
+        <Stack gap="xs" className="w-full font-mono text-[13px] text-[var(--ds-fg-muted)]">
           <span>lg — service · env · status · author · build · requests</span>
           <span>md — service · env · status · requests</span>
           <span>sm — service · status · requests</span>
         </Stack>
       ),
+    },
+    {
+      title: 'Reserve the actions column first',
+      why: 'People open an admin table to act on a row. Size that column to its buttons, pin it to the right, and let the other columns share what is left.',
+    },
+    {
+      title: 'Give every column a width rule',
+      why: 'Name or title grows. Status, date and number fit their content. Email and notes may shrink to a minimum. Without a rule, one long email squeezes everything.',
+    },
+    {
+      title: 'Check it at 1024px with the sidebar open',
+      why: 'That leaves about 676px. Then check 1280, 1366 and 1440. No button in any row may end outside the table.',
+    },
+    {
+      title: 'Put only whole-table controls above it',
+      why: 'Search, two or three filters, columns, export and New. Five at most, the rest in a menu. Apply filters at once when results are fast, with an Apply button when they are slow.',
     },
   ],
 
@@ -461,8 +477,8 @@ export default defineDoc({
       ),
     },
     {
-      title: 'Do not scroll a table horizontally on mobile',
-      why: 'Columns off-screen are columns nobody reads, and horizontal scroll inside a vertically scrolling page is a constant gesture conflict.',
+      title: 'Do not scroll a table sideways on a phone',
+      why: 'Columns off-screen are columns nobody reads. Turn each row into a card. The exception is a table whose point is comparing across columns, such as prices or specifications: scroll it inside its own box, pin the first column, and leave one column partly showing.',
       render: (
         <div className="w-full overflow-x-auto rounded-[var(--radius-md)] border border-[var(--ds-border-subtle)]">
           <div className="flex w-[640px] gap-6 px-3 py-2 text-caption text-[var(--ds-fg-muted)]">
@@ -497,6 +513,18 @@ export default defineDoc({
           click checkbox → row navigates → selection lost
         </span>
       ),
+    },
+    {
+      title: 'Do not put two facts in one column',
+      why: 'They cannot be sorted. One kind of data per column, the unit in the heading, the same number of decimals all the way down.',
+    },
+    {
+      title: 'Do not fill empty cells with a dash',
+      why: 'A screen reader says it as if it were data. Leave the cell blank, or write Not set when that matters.',
+    },
+    {
+      title: 'Do not give a row two status signals',
+      why: 'One badge, for what needs attention. When every row shouts, the bad one cannot be found.',
     },
   ],
 
@@ -567,6 +595,12 @@ const columns: Column<Deploy>[] = [
     header: 'Deployed by',
     hideBelow: 'lg',                // shed the least decision-relevant first
     cell: (r) => <Author name={r.author} />,
+  },
+  {
+    id: 'actions',
+    header: <span className="sr-only">Actions</span>,
+    sticky: 'end',                  // the buttons never scroll away
+    cell: (r) => <RowMenu row={r} />,
   },
 ]
 
@@ -687,8 +721,8 @@ const columns: Column<Deploy>[] = [
           { name: 'sortBy', type: '(row: T) => string | number', description: 'Presence makes the column sortable.' },
           { name: 'align', type: "'left' | 'right' | 'center'", default: "'left'", description: "'right' for every numeric column." },
           { name: 'numeric', type: 'boolean', default: 'false', description: 'Applies tabular figures.' },
-          { name: 'hideBelow', type: "'sm' | 'md' | 'lg'", description: 'Responsive shedding. Drop the least decision-relevant first.' },
-          { name: 'sticky', type: 'boolean', default: 'false', description: 'Pins the column during horizontal scroll. First column only.' },
+          { name: 'hideBelow', type: "'sm' | 'md' | 'lg'", description: 'Hides the column while the table itself is under 512, 672 or 896px. Not the window: a sidebar takes its space first.' },
+          { name: 'sticky', type: "boolean | 'end'", default: 'false', description: "true pins the identifier to the left. 'end' pins the row actions to the right." },
         ],
       },
     ],
@@ -698,7 +732,7 @@ const columns: Column<Deploy>[] = [
     tips: [
       'Sort by the column users care about most, descending, by default. An unsorted table makes every visit start with a click.',
       'Show the total row count near the pagination. "1–20 of 248" answers a question users ask on every table.',
-      'Keep the row action column to one icon button plus an overflow menu. Four inline actions per row multiplied by twenty rows is eighty targets.',
+      'One or two row actions sit in the row. Three or more go in one menu. Four buttons on each of twenty rows is eighty targets.',
       'Persist sort, filters and density in the URL. A table state that vanishes on refresh cannot be shared with a colleague.',
     ],
     performance: [
@@ -713,6 +747,8 @@ const columns: Column<Deploy>[] = [
       'Using the array index as the row key, so sorting scrambles React state and selection follows the wrong rows.',
       'A sticky header without scroll-padding, so tabbing to a row scrolls it underneath the header.',
       'Announcing every row as it loads instead of setting aria-busy on the tbody.',
+      'Hiding columns by window width. The table sits beside a sidebar, so it has far less room than the window does.',
+      'Moving focus to the top of the page after a row is deleted. It belongs on the next row.',
     ],
     realWorld: [
       'Watch a real user with a real dataset before designing the table. The column they scan first should be leftmost, and it is often not the one that was designed to be.',
@@ -721,6 +757,12 @@ const columns: Column<Deploy>[] = [
       'Export is not optional in an enterprise table. Someone will paste this into a spreadsheet regardless — make it a button instead of a copy-paste job.',
     ],
   },
+
+  sources: [
+    { name: 'Primer: data table', url: 'https://primer.style/product/components/data-table/guidelines/' },
+    { name: 'Carbon: data table', url: 'https://carbondesignsystem.com/components/data-table/usage/' },
+    { name: 'Nielsen Norman: tables on phones', url: 'https://www.nngroup.com/articles/mobile-tables/' },
+  ],
 })
 
 /* ---- demos --------------------------------------------------------------- */

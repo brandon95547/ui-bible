@@ -104,17 +104,17 @@ function ThumbZone({ labels = true }: { labels?: boolean }) {
     <div className="relative h-[20rem] w-[11rem] shrink-0 overflow-hidden rounded-[var(--radius-2xl)] border border-[var(--ds-border)]">
       <div className="absolute inset-x-0 top-0 h-[36%] bg-[var(--ds-danger-subtle)] p-2">
         {labels && (
-          <span className="text-[10px] text-[var(--ds-danger-text)]">
+          <span className="text-[13px] text-[var(--ds-danger-text)]">
             Hard to reach — needs a grip change
           </span>
         )}
       </div>
       <div className="absolute inset-x-0 top-[36%] h-[28%] bg-[var(--ds-warning-subtle)] p-2">
-        {labels && <span className="text-[10px] text-[var(--ds-warning-text)]">A stretch</span>}
+        {labels && <span className="text-[13px] text-[var(--ds-warning-text)]">A stretch</span>}
       </div>
       <div className="absolute inset-x-0 bottom-0 h-[36%] bg-[var(--ds-success-subtle)] p-2">
         {labels && (
-          <span className="text-[10px] text-[var(--ds-success-text)]">
+          <span className="text-[13px] text-[var(--ds-success-text)]">
             Comfortable — put the actions here
           </span>
         )}
@@ -636,7 +636,7 @@ export default defineDoc({
     { category: 'spacing', token: 'touch target', value: '44px', usedFor: 'The floor for anything tappable' },
     { category: 'spacing', token: 'safe-area-inset-top', value: 'env(…)', usedFor: 'Status bar and notch' },
     { category: 'spacing', token: 'safe-area-inset-bottom', value: 'env(…)', usedFor: 'Home indicator' },
-    { category: 'spacing', token: 'edge gutter', value: '16px', usedFor: 'Content inset from the screen edge' },
+    { category: 'spacing', token: 'edge gutter', value: '16px', usedFor: 'Content inset in an app. 24px on a website or a page to read' },
     { category: 'spacing', token: 'row height', value: '44–56px', usedFor: 'List rows' },
     { category: 'spacing', token: 'bottom bar', value: '56px + inset', usedFor: 'Navigation' },
     { category: 'motion', token: 'duration', value: '200–260ms', usedFor: 'Page transitions' },
@@ -675,7 +675,7 @@ export default defineDoc({
       title: 'Use env() for every system inset',
       why: 'The notch and the home indicator differ per device and change between generations. A hardcoded 34px is right on one handset and wrong on the next.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           padding-block-end: max(1rem, env(safe-area-inset-bottom))
         </code>
       ),
@@ -694,7 +694,7 @@ export default defineDoc({
       title: 'Set inputs to 16px',
       why: 'iOS zooms the whole page when a field smaller than 16px takes focus, and does not zoom back out. It is the single most common mobile form bug.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           input {'{'} font-size: 16px {'}'}
         </code>
       ),
@@ -932,6 +932,8 @@ input, select, textarea { font-size: 16px; }
       'Prefer a bottom sheet to a dialog on every mobile surface. It arrives where the thumb is and leaves the same way.',
       'Undo beats confirm. A snackbar with Undo costs one tap when wrong; a confirmation dialog costs one tap every single time.',
       'Keep tap animations under about 100ms. Anything slower reads as lag rather than as feedback, and on touch the feedback is all the user has.',
+      'Phones drop background tabs without asking. After a reload, restore the page, the scroll position and any unsent text.',
+      'Shaking or tilting the phone can be a shortcut, never the only way, and people can turn it off.',
     ],
     performance: [
       'Mobile CPUs are several times slower than the laptop you are testing on, and the network is worse. Budget accordingly rather than optimistically.',

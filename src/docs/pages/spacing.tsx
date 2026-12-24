@@ -312,6 +312,27 @@ export default defineDoc({
     { name: 'Page (2xl)', gap: '56–96px', use: 'Between major page regions, and above the footer.' },
   ],
 
+  tables: [
+    {
+      id: 'pairs',
+      title: 'Gaps between neighbors',
+      description: 'Take the gap from the pair, not by eye.',
+      columns: ['Between', 'Gap', 'Because'],
+      rows: [
+        ['Icon and its label', '6 to 8px', 'They are one thing.'],
+        ['Label and its field', '6px', 'The field belongs to it.'],
+        ['Button and button', '8px', 'Alternatives, side by side.'],
+        ['A delete button and its neighbor', '24px', 'A slip should land on nothing.'],
+        ['Field and field', '20px', 'Clearly more than the label gap.'],
+        ['Heading and its text', '8 to 12px', 'It has to belong to what follows.'],
+        ['Card and card', '16px, 24px on wide screens', 'Peers in one group.'],
+        ['Group and group', '32px', 'At least twice the gap inside a group.'],
+        ['Page header and content', '24 to 32px', 'The header covers all of it.'],
+        ['Section and section', '64px, 96px on a website', 'A new subject.'],
+      ],
+    },
+  ],
+
   do: [
     {
       title: 'Put every label 6px above the thing it names',
@@ -348,7 +369,7 @@ export default defineDoc({
       title: 'Use gap, not margins on children',
       why: 'gap belongs to the container, so it cannot collapse, cannot leak past the last child, and cannot be accidentally doubled by a sibling’s margin. It also survives reordering.',
       render: (
-        <code className="font-mono text-[11.5px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           .list {'{'} display: flex; flex-direction: column; gap: 12px; {'}'}
         </code>
       ),
@@ -376,6 +397,14 @@ export default defineDoc({
         </Row>
       ),
     },
+    {
+      title: 'Line up edges before adjusting gaps',
+      why: 'Even gaps still look wrong when the left edges differ by 6px. Peers share an edge, and only what is subordinate is indented.',
+    },
+    {
+      title: 'Give borderless controls more room',
+      why: 'A button with no edge has nothing showing where it ends. About 12px around one with an edge, 24px around one without.',
+    },
   ],
 
   dont: [
@@ -383,7 +412,7 @@ export default defineDoc({
       title: 'Do not space an inline label with margin',
       why: 'A <label> or <span> is inline, and vertical margin on an inline element does nothing. So space-y or mb-* on it gives 0px, and the label touches the field while the one next to it sits 8px clear. Put the gap on a flex column around the pair, or make the label display: block.',
       render: (
-        <code className="font-mono text-[11.5px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           {'<div class="space-y-1.5"><label>…</label>'}
         </code>
       ),
@@ -403,7 +432,7 @@ export default defineDoc({
       title: 'Do not fix alignment with a one-off negative margin',
       why: 'A −3px nudge is a symptom: something upstream has the wrong padding or the wrong line-height. The nudge will break the moment the font size, the icon or the container changes.',
       render: (
-        <code className="font-mono text-[11.5px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           margin-top: -3px; /* looks right on my screen */
         </code>
       ),
@@ -551,7 +580,13 @@ const pad = { compact: 'px-3 py-1.5', normal: 'px-3.5 py-2.5', relaxed: 'px-4 py
       'Adopt the 2× rule as a review checklist item. It is objective, it takes five seconds to check, and it catches most layout problems before they ship.',
       'For dense enterprise tables, ship compact as a preference but never as the default. New users need the relaxed version to learn the structure; power users will find the toggle.',
       'When a stakeholder says a page "looks empty", resist filling it. The usual fix is a narrower measure and a clearer hierarchy — the same content, better organized.',
-      'Design the mobile gutters first. 16px is too tight on a modern phone and 32px wastes a third of a 360px screen; 24px is the value that survives contact with real content.',
+      'Design the mobile gutters first. 24px for pages people read and websites, 16px for app screens and lists. 32px wastes a fifth of a 360px screen.',
     ],
   },
+
+  sources: [
+    { name: 'Windows: spacing between elements', url: 'https://learn.microsoft.com/en-us/windows/apps/design/basics/content-basics' },
+    { name: 'Atlassian: spacing', url: 'https://atlassian.design/foundations/spacing' },
+    { name: 'Apple: accessibility', url: 'https://developer.apple.com/design/human-interface-guidelines/accessibility' },
+  ],
 })

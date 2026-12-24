@@ -341,7 +341,7 @@ export default defineDoc({
   ],
 
   sizes: [
-    { name: 'Default', height: '18px', minWidth: '18px', padding: '0 5px', type: '12px', use: 'In menus, tooltips and lists.' },
+    { name: 'Default', height: '18px', minWidth: '18px', padding: '0 5px', type: '13px', use: 'In menus, tooltips and lists.' },
     { name: 'In prose', height: '1.35em', minWidth: '1.35em', type: '0.85em', use: 'Sized relative to the surrounding text so it never disturbs the line height.' },
     { name: 'Large', height: '24px', minWidth: '24px', type: '13px', use: 'A cheatsheet or a keyboard-shortcuts page, where the keys are the content.' },
     { name: 'Chord gap', gap: '4px', use: 'Between caps. 6px to the surrounding text, marking the chord as one unit.' },
@@ -363,7 +363,7 @@ export default defineDoc({
       title: 'Give the chord one accessible name',
       why: 'Three separate kbd elements announce as three unrelated keys. One label — "Command Shift D" — is what makes the shortcut comprehensible.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;span role="img" aria-label="Command Shift D"&gt;
         </code>
       ),
@@ -395,7 +395,7 @@ export default defineDoc({
       title: 'Do not use monospace',
       why: 'Monospace is a promise that these are the literal characters to type. A key is a physical object, and confusing the two undermines both conventions.',
       render: (
-        <span className="rounded-[5px] border border-[var(--ds-danger-border)] bg-[var(--ds-surface-inset)] px-1.5 py-0.5 font-mono text-[11px] text-[var(--ds-fg-secondary)]">
+        <span className="rounded-[5px] border border-[var(--ds-danger-border)] bg-[var(--ds-surface-inset)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ds-fg-secondary)]">
           Cmd+K
         </span>
       ),
@@ -443,7 +443,7 @@ export default defineDoc({
       { id: '4.1.2', name: 'Name, Role, Value', level: 'A' },
     ],
     contrast: [
-      'The label owes 4.5:1 at 12px — small text has no exemption, and this is some of the smallest text in the system.',
+      'The label owes 4.5:1 at 13px — small text has no exemption, and this is some of the smallest text in the system.',
       'The keycap border owes 3:1: it is what makes the element read as a key rather than as emphasized text.',
       'On an inverted surface such as a Tooltip, the cap needs its own border and fill values. Reusing the light-surface tokens produces an invisible key.',
       'In forced-colors mode the fill is dropped, so the border must be a real border rather than a box-shadow.',

@@ -411,7 +411,7 @@ export default defineDoc({
   ],
 
   sizes: [
-    { name: 'Field', padding: '4px 0', type: '12px', use: 'Inline, below the input, with an icon and aria-describedby.' },
+    { name: 'Field', padding: '4px 0', type: '13px', use: 'Inline, below the input, with an icon and aria-describedby.' },
     { name: 'Form summary', padding: '14px', radius: '12px', maxWidth: '68ch', use: 'Top of the form, focusable, one link per invalid field.' },
     { name: 'Section', padding: '40px 24px', maxWidth: '24rem', use: 'Inside the failed region only. The rest of the page keeps working.' },
     { name: 'Page', padding: '64px 32px', maxWidth: '28rem', use: 'Full route failure. Primary retry plus a route out plus a reference.' },
@@ -454,12 +454,16 @@ export default defineDoc({
       title: 'Retry automatically before asking',
       why: 'Most transient failures resolve on the second attempt. Two silent retries with backoff removes the error from the user’s experience entirely.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           retry: 2, backoff: 300ms → 900ms
           <br />
           then surface the error
         </code>
       ),
+    },
+    {
+      title: 'Offer another way after the third try',
+      why: 'The same error three times means the form is at fault, not the person. Link to help, and offer the likely fix as a button.',
     },
   ],
 
@@ -468,7 +472,7 @@ export default defineDoc({
       title: 'Do not show a stack trace',
       why: 'It is unreadable to almost everyone, it leaks implementation detail, and it makes the product look broken rather than resilient. Log it; do not render it.',
       render: (
-        <pre className="w-full overflow-hidden rounded-[var(--radius-sm)] bg-[var(--ds-surface-inset)] p-2 font-mono text-[10px] leading-tight text-[var(--ds-danger-text)]">
+        <pre className="w-full overflow-hidden whitespace-pre-wrap break-words rounded-[var(--radius-sm)] bg-[var(--ds-surface-inset)] p-2 font-mono text-[13px] leading-tight text-[var(--ds-danger-text)]">
 {`TypeError: Cannot read properties of
   undefined (reading 'map')
   at DeployList (index-8f21c.js:4:19204)
@@ -630,7 +634,7 @@ async function onSubmit(values: Values) {
 .ds-field__error {
   display: flex;
   gap: 6px;
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ds-danger-text);       /* certified against the tint */
 }
 
@@ -660,6 +664,7 @@ async function onSubmit(values: Values) {
       'Include a timestamp on page-level errors. Support can correlate it with logs far faster than they can from a description.',
       'For offline, keep the app usable read-only and queue the writes. "You are offline, changes will sync" is a much better product than a modal that blocks everything.',
       'Distinguish "failed" from "stale". A chart showing four-minute-old data with a warning is more useful than an empty box.',
+      'How to word an error is on Writing. Which kind of message to use is on Choosing a Component.',
     ],
     performance: [
       'Error boundaries should wrap regions, not the app. One boundary at the root turns every component failure into a white screen.',
@@ -681,4 +686,8 @@ async function onSubmit(values: Values) {
       'Run a quarterly review of your error copy. It ages badly, and the generic strings written under deadline are still there years later.',
     ],
   },
+
+  sources: [
+    { name: 'Nielsen Norman: error messages', url: 'https://www.nngroup.com/articles/error-message-guidelines/' },
+  ],
 })

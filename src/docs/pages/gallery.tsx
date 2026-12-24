@@ -480,7 +480,7 @@ export default defineDoc({
       title: 'Give every tile its own description',
       why: 'It is what a screen-reader user picks from, and what appears when a file fails — which in a set of images happens often enough to matter.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           aria-label="View: Rollback confirmation dialog"
         </code>
       ),

@@ -356,7 +356,7 @@ export default defineDoc({
       title: 'Debounce the request, not the input',
       why: 'Characters must appear the instant they are typed. A debounced value feels broken within two keystrokes, and users start pressing keys harder.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           setQuery(v) <span className="text-[var(--ds-fg-muted)]">// instant</span>
           <br />
           debounce(() =&gt; fetch(v), 300)
@@ -412,7 +412,7 @@ export default defineDoc({
       title: 'Do not render a stale response',
       why: 'A slow request for "ap" landing after a fast one for "api-gateway" replaces correct results with wrong ones, and nothing on screen explains it.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-danger-text)]">
           if (res.query !== currentQuery) return
           <span className="text-[var(--ds-fg-muted)]"> ← missing</span>
         </code>

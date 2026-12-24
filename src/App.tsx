@@ -316,7 +316,7 @@ function Shell({ initialSpec }: { initialSpec?: DocSpec | null }) {
             )}
           >
             <span className="flex-1 truncate text-left">Search pages, tokens and rules…</span>
-            <span className="shrink-0 rounded-[5px] border border-b-2 border-[var(--ds-border)] bg-[var(--ds-surface-raised)] px-1.5 text-[11px] leading-[17px] text-[var(--ds-fg-secondary)]">
+            <span className="shrink-0 rounded-[5px] border border-b-2 border-[var(--ds-border)] bg-[var(--ds-surface-raised)] px-1.5 text-[13px] leading-[17px] text-[var(--ds-fg-secondary)]">
               ⌘K
             </span>
           </button>

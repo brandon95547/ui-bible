@@ -57,7 +57,7 @@ function EasingCard({ token, curve, use }: (typeof EASINGS)[number]) {
         />
       </div>
       <div>
-        <code className="font-mono text-[11px] text-[var(--ds-accent-text)]">{token}</code>
+        <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">{token}</code>
         <p className="mt-1 text-caption leading-relaxed text-[var(--ds-fg-muted)]">{use}</p>
       </div>
     </button>
@@ -213,10 +213,10 @@ export default defineDoc({
             <Stack gap="sm" className="w-full">
               {DURATIONS.map((d) => (
                 <div key={d.token} className="flex items-center gap-4">
-                  <code className="w-52 shrink-0 font-mono text-[11.5px] text-[var(--ds-accent-text)]">
+                  <code className="w-52 shrink-0 font-mono text-[13px] text-[var(--ds-accent-text)]">
                     {d.token}
                   </code>
-                  <span className="w-14 shrink-0 font-mono text-[11px] tabular-nums text-[var(--ds-fg-muted)]">
+                  <span className="w-14 shrink-0 font-mono text-[13px] tabular-nums text-[var(--ds-fg-muted)]">
                     {d.ms}ms
                   </span>
                   <span
@@ -359,7 +359,7 @@ export default defineDoc({
       title: 'Animate only transform and opacity',
       why: 'Both are handled by the compositor and never trigger layout or paint. Everything else runs on the main thread and competes with your JavaScript for frame budget.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">transform: translateY(8px)</span>
           <span className="text-[var(--ds-success-text)]">opacity: 0 → 1</span>
           <span className="text-[var(--ds-danger-text)]">height: 0 → auto</span>
@@ -385,7 +385,7 @@ export default defineDoc({
       title: 'Respect prefers-reduced-motion',
       why: 'Vestibular disorders make large movement genuinely nauseating. Collapse durations to ~1ms rather than removing transitions, so any code awaiting transitionend still works.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           @media (prefers-reduced-motion: reduce) {'{'}
           <br />
           &nbsp;&nbsp;* {'{'} transition-duration: 0.01ms !important; {'}'}
@@ -424,7 +424,7 @@ export default defineDoc({
       title: 'Do not animate layout properties',
       why: 'height, width, top, left, margin and padding all force a layout recalculation of the subtree on every frame. On a mid-range phone this is the difference between 60fps and 22fps.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           transition: height 300ms, margin-top 300ms;
         </code>
       ),

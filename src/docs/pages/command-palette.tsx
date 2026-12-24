@@ -495,8 +495,8 @@ export default defineDoc({
     { name: 'Input', height: '48px', padding: '0 14px', type: '16px', use: 'The only input on screen; sized to be looked at, not filled in carefully.' },
     { name: 'List', height: 'max 24rem', use: 'About eight rows. Fixed height so the panel never resizes as results narrow.' },
     { name: 'Row', height: '32px', padding: '0 8px', gap: '10px', type: '15px', touch: '44px on coarse pointers', use: 'Dense. Two-line rows go to 44px and cut the visible count to five.' },
-    { name: 'Section header', height: '24px', type: '12px uppercase', use: 'Quiet. It is a divider with a name, not a destination.' },
-    { name: 'Footer', height: '32px', type: '12px', use: 'The keyboard legend. Drop it on touch, where there is no keyboard to legend.' },
+    { name: 'Section header', height: '24px', type: '13px uppercase', use: 'Quiet. It is a divider with a name, not a destination.' },
+    { name: 'Footer', height: '32px', type: '13px', use: 'The keyboard legend. Drop it on touch, where there is no keyboard to legend.' },
   ],
 
   do: [
@@ -504,7 +504,7 @@ export default defineDoc({
       title: 'Keep focus in the input the whole time',
       why: 'The user must be able to keep typing while the highlight moves. Move DOM focus into the list and every keystroke after the first arrow press goes to the wrong element.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;input role="combobox"
           <br />
           &nbsp;&nbsp;aria-activedescendant="cp-a1" /&gt;
@@ -527,7 +527,7 @@ export default defineDoc({
       why: '"dtp" should find "Deploy to production". Prefix matching forces the user to remember how the command starts, which is the recall problem the palette exists to remove.',
       render: (
         <Row gap="sm" align="center">
-          <code className="font-mono text-[11px] text-[var(--ds-accent-text)]">dtp</code>
+          <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">dtp</code>
           <ArrowRight size={12} className="text-[var(--ds-fg-muted)]" />
           <span className="text-label-sm text-[var(--ds-fg-secondary)]">
             <b className="text-[var(--ds-fg)]">D</b>eploy <b className="text-[var(--ds-fg)]">t</b>o{' '}

@@ -22,8 +22,8 @@ function Ladder() {
             <b.Icon size={16} />
           </span>
           <div className="w-20 shrink-0">
-            <code className="font-mono text-[11.5px] text-[var(--ds-accent-text)]">{b.name}</code>
-            <p className="font-mono text-[10px] tabular-nums text-[var(--ds-fg-muted)]">
+            <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">{b.name}</code>
+            <p className="font-mono text-[13px] tabular-nums text-[var(--ds-fg-muted)]">
               ≥{b.min}px
             </p>
           </div>
@@ -31,7 +31,7 @@ function Ladder() {
             <p className="text-label text-[var(--ds-fg)]">{b.label}</p>
             <p className="mt-0.5 text-caption leading-relaxed text-[var(--ds-fg-muted)]">{b.what}</p>
           </div>
-          <div className="hidden w-24 shrink-0 text-right font-mono text-[10px] text-[var(--ds-fg-muted)] sm:block">
+          <div className="hidden w-24 shrink-0 text-right font-mono text-[13px] text-[var(--ds-fg-muted)] sm:block">
             {b.cols} col · {b.gutter}px
           </div>
         </div>
@@ -154,7 +154,7 @@ export default defineDoc({
               >
                 This heading scales continuously
               </p>
-              <code className="mt-2 block font-mono text-[11px] text-[var(--ds-accent-text)]">
+              <code className="mt-2 block font-mono text-[13px] text-[var(--ds-accent-text)]">
                 clamp(1.25rem, 4cqw + 0.5rem, 2.5rem)
               </code>
             </div>
@@ -179,7 +179,7 @@ export default defineDoc({
                   key={q}
                   className="rounded-[var(--radius-md)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] p-3"
                 >
-                  <code className="font-mono text-[11px] text-[var(--ds-accent-text)]">{q}</code>
+                  <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">{q}</code>
                   <p className="mt-1 text-caption leading-relaxed text-[var(--ds-fg-muted)]">{why}</p>
                 </div>
               ))}
@@ -194,7 +194,7 @@ export default defineDoc({
       render: (
         <span className="flex flex-col items-center gap-1 text-[var(--ds-fg-muted)]">
           <b.Icon size={20} />
-          <span className="font-mono text-[10px]">{b.cols} col</span>
+          <span className="font-mono text-[13px]">{b.cols} col</span>
         </span>
       ),
     })).concat([
@@ -202,13 +202,13 @@ export default defineDoc({
         label: 'container',
         note: 'component-scoped',
         render: (
-          <span className="font-mono text-[10px] text-[var(--ds-accent-text)]">@container</span>
+          <span className="font-mono text-[13px] text-[var(--ds-accent-text)]">@container</span>
         ),
       },
       {
         label: 'coarse',
         note: 'pointer type',
-        render: <span className="font-mono text-[10px] text-[var(--ds-accent-text)]">44px</span>,
+        render: <span className="font-mono text-[13px] text-[var(--ds-accent-text)]">44px</span>,
       },
     ]),
   },
@@ -224,7 +224,7 @@ export default defineDoc({
               style={{ left: `${(b.min / 1920) * 100}%`, right: 0 }}
             >
               <span
-                className="absolute left-1 top-1 font-mono text-[10px] text-[var(--ds-accent-text)]"
+                className="absolute left-1 top-1 font-mono text-[13px] text-[var(--ds-accent-text)]"
                 style={{ opacity: 1 - i * 0.12 }}
               >
                 {b.name}
@@ -232,7 +232,7 @@ export default defineDoc({
             </div>
           ))}
         </div>
-        <div className="mt-1 flex justify-between font-mono text-[10px] text-[var(--ds-fg-muted)]">
+        <div className="mt-1 flex justify-between font-mono text-[13px] text-[var(--ds-fg-muted)]">
           <span>0</span>
           <span>640</span>
           <span>1024</span>
@@ -286,7 +286,7 @@ export default defineDoc({
     { category: 'spacing', token: 'sm', value: '640px', usedFor: 'Two-up layouts, non-fullscreen dialogs' },
     { category: 'spacing', token: 'md', value: '768px', usedFor: 'Tables regain columns, secondary nav appears' },
     { category: 'spacing', token: 'lg', value: '1024px', usedFor: 'Permanent sidebar, full application shell' },
-    { category: 'spacing', token: 'xl', value: '1280px', usedFor: 'Right-hand rail, master–detail' },
+    { category: 'spacing', token: 'xl', value: '1280px', usedFor: 'Right-hand rail, master–detail beside a full sidebar' },
     { category: 'spacing', token: '2xl', value: '1536px', usedFor: 'Container reaches its cap and centers' },
     { category: 'spacing', token: 'gutter', value: '24 → 40px', usedFor: 'Page padding, steps at sm' },
     { category: 'spacing', token: 'touch-target', value: '44px', usedFor: 'Minimum on pointer: coarse' },
@@ -294,10 +294,10 @@ export default defineDoc({
 
   sizes: [
     { name: 'base', minWidth: '0px', padding: '24px', use: 'One column. Bottom nav. Full-screen dialogs. Tables as cards.' },
-    { name: 'sm', minWidth: '640px', padding: '32px', use: 'Two-up cards. Paired form fields. Centered dialogs.' },
+    { name: 'sm', minWidth: '640px', padding: '32px', use: 'Two-up cards. Paired form fields. Centered dialogs. Navigation becomes a labeled rail.' },
     { name: 'md', minWidth: '768px', padding: '32px', use: 'Real tables. Persistent secondary navigation.' },
-    { name: 'lg', minWidth: '1024px', padding: '40px', use: 'Permanent sidebar. Three-up grids. Desktop density available.' },
-    { name: 'xl', minWidth: '1280px', padding: '40px', use: 'Right rail. Master–detail. Four-up grids.' },
+    { name: 'lg', minWidth: '1024px', padding: '40px', use: 'Permanent sidebar, or a rail with master–detail. Three-up grids.' },
+    { name: 'xl', minWidth: '1280px', padding: '40px', use: 'Right rail. Master–detail beside the full sidebar. Four-up grids.' },
     { name: '2xl', minWidth: '1536px', padding: '40px', use: 'Content caps at 76rem. Nothing new appears.' },
   ],
 
@@ -306,7 +306,7 @@ export default defineDoc({
       title: 'Write min-width queries only',
       why: 'Mobile-first means every rule adds rather than overrides. Mixing min and max produces overlapping ranges and bugs that exist at exactly one width.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">@media (min-width: 1024px)</span>
           <span className="text-[var(--ds-danger-text)]">@media (max-width: 1023px)</span>
         </Stack>
@@ -316,7 +316,7 @@ export default defineDoc({
       title: 'Reach for container queries first',
       why: 'A component that adapts to its own slot works in a sidebar, in a modal, in a two-column layout and in a full-width page — with one rule instead of four.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           .host {'{'} container-type: inline-size {'}'}
           <br />
           @container (min-width: 24rem) {'{'} … {'}'}
@@ -327,7 +327,7 @@ export default defineDoc({
       title: 'Use clamp() instead of stepped type',
       why: 'Continuous interpolation has no jump and no gaps. Three breakpoints for a heading size means three sizes and infinitely many widths where none of them is right.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           font-size: clamp(1.5rem, 2vw + 1rem, 2.5rem)
         </code>
       ),
@@ -336,10 +336,26 @@ export default defineDoc({
       title: 'Query capability for capability',
       why: 'Touch targets depend on the pointer, not the window. A 1024px tablet needs 44px targets; a 700px browser window on a desktop does not.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           @media (pointer: coarse) {'{'} .btn {'{'} min-block-size: 44px {'}'} {'}'}
         </code>
       ),
+    },
+    {
+      title: 'Give tablets their own navigation',
+      why: 'Between 640 and 1023px, use a rail with an icon and a label for three to seven destinations. A stretched phone bar or a hidden menu wastes the screen.',
+    },
+    {
+      title: 'Design for short windows too',
+      why: 'A phone on its side is wide enough for a tablet layout and has almost no height. Under 480px tall, unpin headers and footers and show one pane.',
+    },
+    {
+      title: 'Check for any touch input',
+      why: 'A laptop with a touchscreen reports its trackpad first, so pointer: coarse never matches. Use any-pointer: coarse to enlarge targets.',
+    },
+    {
+      title: 'Set container-type to inline-size',
+      why: 'With size, a box that has no set height collapses to nothing. A container cannot query itself, so put it on a wrapper.',
     },
   ],
 
@@ -348,7 +364,7 @@ export default defineDoc({
       title: 'Do not add a breakpoint per device',
       why: 'Device dimensions change every year and never covered the real distribution anyway. Add a breakpoint when the content breaks, and only then.',
       render: (
-        <Stack gap="xs" className="font-mono text-[10px] text-[var(--ds-danger-text)]">
+        <Stack gap="xs" className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           <span>@media (min-width: 375px) /* iPhone SE */</span>
           <span>@media (min-width: 390px) /* iPhone 14 */</span>
           <span>@media (min-width: 393px) /* Pixel 7 */</span>
@@ -369,7 +385,7 @@ export default defineDoc({
       title: 'Do not put media queries inside reusable components',
       why: 'The component now depends on where the page thinks it is rather than on the space it actually has. Drop it into a sidebar and it lays out for a viewport it cannot see.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           .card {'{'} @media (min-width: 1024px) {'{'} flex-direction: row {'}'} {'}'}
         </code>
       ),
@@ -478,6 +494,7 @@ const coarse = useMediaQuery('(pointer: coarse)')
       'Test at 320px. It is the narrowest viewport WCAG requires and the width a 1280px window becomes at 400% zoom.',
       'When you find yourself wanting a sixth breakpoint, you almost certainly want a container query on the component that is misbehaving.',
       'Landscape phones are wider than portrait tablets. Never assume a wide viewport means a large device.',
+      'What each component becomes at each size is in one table, on Choosing a Component.',
     ],
     performance: [
       'Media queries are free — they are evaluated during style resolution with no JavaScript involved. matchMedia in React costs a listener and a re-render per change.',
@@ -498,4 +515,10 @@ const coarse = useMediaQuery('(pointer: coarse)')
       'Keep a page in the app that renders your key components at every breakpoint simultaneously in iframes. It catches regressions no single-width review ever will.',
     ],
   },
+
+  sources: [
+    { name: 'Android: window size classes', url: 'https://developer.android.com/develop/ui/compose/layouts/adaptive/use-window-size-classes' },
+    { name: 'web.dev: media features', url: 'https://web.dev/learn/design/media-features' },
+    { name: 'web.dev: container queries', url: 'https://web.dev/learn/css/container-queries' },
+  ],
 })

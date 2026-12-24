@@ -421,7 +421,7 @@ export default defineDoc({
       render: (
         <Stack gap="xs" className="items-center">
           <QR size={72} />
-          <code className="font-mono text-[10px] text-[var(--ds-fg-secondary)]">acme.dev/d/9fJk2Lm</code>
+          <code className="font-mono text-[13px] text-[var(--ds-fg-secondary)]">acme.dev/d/9fJk2Lm</code>
         </Stack>
       ),
     },
@@ -441,11 +441,11 @@ export default defineDoc({
         <Row gap="lg">
           <Stack gap="xs" className="items-center">
             <QR size={64} />
-            <span className="text-[10px] text-[var(--ds-fg-muted)]">M</span>
+            <span className="text-[13px] text-[var(--ds-fg-muted)]">M</span>
           </Stack>
           <Stack gap="xs" className="items-center">
             <QR size={64} logo />
-            <span className="text-[10px] text-[var(--ds-fg-muted)]">H + logo</span>
+            <span className="text-[13px] text-[var(--ds-fg-muted)]">H + logo</span>
           </Stack>
         </Row>
       ),
@@ -596,7 +596,7 @@ const isPhone = useMediaQuery('(max-width: 640px)')
 
 .ds-qr code {
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
   color: var(--ds-fg-secondary);
   word-break: break-all;             /* a long URL must stay fully visible */
 }

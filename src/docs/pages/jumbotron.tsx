@@ -306,7 +306,7 @@ export default defineDoc({
       {
         label: 'Media panel',
         render: (
-          <span className="grid h-14 w-28 place-items-center rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] font-mono text-[10px] text-[var(--ds-fg-muted)]">
+          <span className="grid h-14 w-28 place-items-center rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] font-mono text-[13px] text-[var(--ds-fg-muted)]">
             $ acme deploy
           </span>
         ),
@@ -409,7 +409,7 @@ export default defineDoc({
   sizes: [
     { name: 'Compact', height: '32px padding', type: 'h2 heading', use: 'Empty states and section openers inside an application.' },
     { name: 'Default', height: '48px padding', type: 'h1 heading', use: 'The top of a landing page or a feature announcement.' },
-    { name: 'Full-bleed', height: '64px+ padding', type: 'h1 heading', use: 'A dedicated landing page where the hero is the whole first screen.' },
+    { name: 'Full-bleed', height: '64px+ padding, 80% of the screen at most', type: 'h1 heading', use: 'A dedicated landing page. The next section must still show below it, or people think the page ends there.' },
     { name: 'Heading measure', maxWidth: '20ch', use: 'Much shorter than body copy. Large type wraps badly at any wider measure.' },
     { name: 'Body measure', maxWidth: '55ch', use: 'One sentence. Two is usually one too many.' },
     { name: 'Actions', height: '44px', gap: '12px', use: 'Large buttons. One primary, one tertiary.' },
@@ -454,7 +454,7 @@ export default defineDoc({
       title: 'Use a real heading element',
       why: 'It is the top of the document outline. An h1 styled as a div means a screen-reader user landing on the page has nothing to jump to.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;h1 class="ds-hero__heading"&gt;…&lt;/h1&gt;
         </code>
       ),

@@ -44,7 +44,7 @@ function ShapeLanguageDemo() {
             {s.r}
           </div>
           <span className="text-label-sm text-[var(--ds-fg)]">{s.label}</span>
-          <span className="text-[10px] text-[var(--ds-fg-muted)]">{s.sub}</span>
+          <span className="text-[13px] text-[var(--ds-fg-muted)]">{s.sub}</span>
         </Stack>
       ))}
     </Row>
@@ -121,10 +121,10 @@ export default defineDoc({
                 className="h-12 w-20 shrink-0 border border-[var(--ds-accent-border)] bg-[var(--ds-accent-subtle)]"
                 style={{ borderRadius: s.px === 9999 ? 9999 : s.px }}
               />
-              <code className="w-32 shrink-0 font-mono text-[11.5px] text-[var(--ds-accent-text)]">
+              <code className="w-32 shrink-0 font-mono text-[13px] text-[var(--ds-accent-text)]">
                 {s.token}
               </code>
-              <span className="w-12 shrink-0 font-mono text-[11px] tabular-nums text-[var(--ds-fg-muted)]">
+              <span className="w-12 shrink-0 font-mono text-[13px] tabular-nums text-[var(--ds-fg-muted)]">
                 {s.px === 9999 ? '∞' : `${s.px}px`}
               </span>
               <span className="text-caption text-[var(--ds-fg-muted)]">{s.use}</span>

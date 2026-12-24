@@ -132,7 +132,7 @@ function Picker({
           <span className="font-mono tabular-nums text-[var(--ds-fg)]">{ratio}:1</span>
           <span
             className={cn(
-              'rounded-full px-1.5 py-0.5 text-[10px] uppercase',
+              'rounded-full px-1.5 py-0.5 text-[13px] uppercase',
               Number(ratio) >= 4.5
                 ? 'bg-[var(--ds-success-subtle)] text-[var(--ds-success-text)]'
                 : 'bg-[var(--ds-danger-subtle)] text-[var(--ds-danger-text)]',
@@ -356,7 +356,7 @@ export default defineDoc({
       {
         label: 'AA badge',
         render: (
-          <span className="rounded-full bg-[var(--ds-success-subtle)] px-1.5 py-0.5 text-[10px] uppercase text-[var(--ds-success-text)]">
+          <span className="rounded-full bg-[var(--ds-success-subtle)] px-1.5 py-0.5 text-[13px] uppercase text-[var(--ds-success-text)]">
             AA text
           </span>
         ),
@@ -364,7 +364,7 @@ export default defineDoc({
       {
         label: 'Fail badge',
         render: (
-          <span className="rounded-full bg-[var(--ds-danger-subtle)] px-1.5 py-0.5 text-[10px] uppercase text-[var(--ds-danger-text)]">
+          <span className="rounded-full bg-[var(--ds-danger-subtle)] px-1.5 py-0.5 text-[13px] uppercase text-[var(--ds-danger-text)]">
             Fails
           </span>
         ),
@@ -570,7 +570,7 @@ export default defineDoc({
       { keys: 'Tab', does: 'Reaches the swatch grid, the spectrum, the hex field and the eyedropper as separate stops.' },
       { keys: '← / → / ↑ / ↓', does: 'Moves between swatches, wrapping across rows. The grid is one tab stop with roving focus.' },
       { keys: 'Space / Enter', does: 'Selects the focused swatch.' },
-      { keys: '← / →', does: 'On the spectrum, adjusts by one step — this is the non-dragging alternative 2.5.7 requires.' },
+      { keys: '← / →', does: 'On the spectrum, adjusts by one step. This serves the keyboard. WCAG 2.5.7 is separate: it needs a way to set the color with a single click or tap.' },
       { keys: 'Type', does: 'In the hex field, sets the value live as soon as the string parses.' },
     ],
     aria: [
@@ -589,7 +589,7 @@ export default defineDoc({
       'The spectrum should announce meaningfully — "hue 243 degrees" — rather than as a bare number between 0 and 360.',
     ],
     touch:
-      'Swatches need 44px targets, which usually means six per row rather than twelve. The spectrum needs a non-dragging alternative under WCAG 2.5.7 — arrow-key stepping or numeric fields — and the hex field with a numeric-friendly keyboard is the most reliable path on a phone. The EyeDropper API does not exist on mobile at all, so feature-detect rather than assuming.',
+      'Swatches need 44px targets, which usually means six per row rather than twelve. The spectrum needs a non-dragging alternative under WCAG 2.5.7: a click on the track, or a field to type in. Arrow keys do not count. And the hex field with a numeric-friendly keyboard is the most reliable path on a phone. The EyeDropper API does not exist on mobile at all, so feature-detect rather than assuming.',
   },
 
   code: {
@@ -646,7 +646,7 @@ async function pick() {
             aria-label="Violet #8b5cf6" style="--swatch: #8b5cf6" tabindex="-1"></button>
   </div>
 
-  <!-- Keyboard-adjustable: WCAG 2.5.7 needs a non-dragging path. -->
+  <!-- Arrow keys for the keyboard. A click on the track, or the hex field, is the way without dragging (WCAG 2.5.7). -->
   <div class="ds-spectrum">
     <div role="slider" aria-label="Hue" aria-valuemin="0" aria-valuemax="360"
          aria-valuenow="243" aria-valuetext="243 degrees" tabindex="0"></div>
@@ -801,7 +801,7 @@ function ContrastRow({ hex }: { hex: string }) {
         <span className="font-mono tabular-nums text-[var(--ds-fg)]">{ratio.toFixed(2)}:1</span>
         <span
           className={cn(
-            'rounded-full px-1.5 py-0.5 text-[10px] uppercase',
+            'rounded-full px-1.5 py-0.5 text-[13px] uppercase',
             ratio >= 4.5
               ? 'bg-[var(--ds-success-subtle)] text-[var(--ds-success-text)]'
               : 'bg-[var(--ds-danger-subtle)] text-[var(--ds-danger-text)]',

@@ -326,7 +326,7 @@ export default defineDoc({
       {
         label: 'Terminal',
         render: (
-          <span className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--ds-surface-inset)] px-2 py-1 font-mono text-[12px] text-[var(--ds-fg-secondary)]">
+          <span className="flex items-center gap-1.5 rounded-[var(--radius-md)] bg-[var(--ds-surface-inset)] px-2 py-1 font-mono text-[13px] text-[var(--ds-fg-secondary)]">
             <Terminal size={12} /> bash
           </span>
         ),
@@ -425,7 +425,7 @@ export default defineDoc({
       title: 'Copy from the source, never from the DOM',
       why: 'Reading innerText drags in line numbers, the shell prompt, and whatever the highlighter injected. The user pastes something that will not run and has no idea why.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           copy(props.code)
           <br />
           <span className="text-[var(--ds-danger-text)]">✗ copy(el.innerText)</span>
@@ -440,7 +440,7 @@ export default defineDoc({
           <span className="grid h-7 w-7 place-items-center rounded-[var(--radius-md)] text-[var(--ds-success-text)]">
             <Check size={14} />
           </span>
-          <code className="font-mono text-[11px] text-[var(--ds-fg-muted)]">
+          <code className="font-mono text-[13px] text-[var(--ds-fg-muted)]">
             role="status" → “Copied”
           </code>
         </Row>
@@ -463,7 +463,7 @@ export default defineDoc({
       title: 'Do not include the prompt in the copied string',
       why: 'Pasting "$ npm install" into a shell fails with "command not found: $". The prompt is a hint that this is a command, and hints are aria-hidden decoration.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-danger-text)]">
           $ npm install @acme/sdk → clipboard
         </code>
       ),
@@ -483,7 +483,7 @@ export default defineDoc({
       why: 'A wrapped shell command hides where the real line breaks are, and a copied fragment with an invented newline is a command that fails in a confusing way. Scroll instead.',
       render: (
         <div className="w-full max-w-xs rounded-[var(--radius-md)] border border-[var(--ds-danger-border)] bg-[var(--ds-surface-inset)] p-2.5">
-          <code className="whitespace-pre-wrap break-all font-mono text-[12px] text-[var(--ds-fg-secondary)]">
+          <code className="whitespace-pre-wrap break-all font-mono text-[13px] text-[var(--ds-fg-secondary)]">
             npx @acme/cli deploy --project api-gateway --ref main --region eu-west-2
           </code>
         </div>
@@ -495,7 +495,7 @@ export default defineDoc({
       render: (
         <div className="w-full max-w-xs overflow-hidden rounded-[var(--radius-md)] border border-[var(--ds-danger-border)]">
           <div className="max-h-24 overflow-hidden bg-[var(--ds-surface-inset)] p-2.5">
-            <code className="font-mono text-[10px] leading-tight text-[var(--ds-fg-disabled)]">
+            <code className="font-mono text-[13px] leading-tight text-[var(--ds-fg-disabled)]">
               {Array.from({ length: 12 }, (_, i) => `line ${i + 1} of 300…`).join('\n')}
             </code>
           </div>

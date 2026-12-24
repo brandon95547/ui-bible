@@ -20,7 +20,7 @@ function LevelBoard() {
           >
             e{l.n}
           </div>
-          <code className="font-mono text-[10px] text-[var(--ds-fg-muted)]">z {l.z}</code>
+          <code className="font-mono text-[13px] text-[var(--ds-fg-muted)]">z {l.z}</code>
         </Stack>
       ))}
     </div>
@@ -53,7 +53,7 @@ function DarkVsLight() {
               </div>
             ))}
           </div>
-          <p className="mt-3 text-[10px] leading-relaxed text-[var(--ds-fg-muted)]">
+          <p className="mt-3 text-[13px] leading-relaxed text-[var(--ds-fg-muted)]">
             {t === 'dark'
               ? 'Depth comes from the surface getting lighter. The shadow is nearly invisible and only sharpens the edge.'
               : 'Depth comes from the shadow. The surface stays white at every level, so lightness cannot carry it.'}
@@ -185,7 +185,7 @@ export default defineDoc({
             Two shadows: a tight contact shadow and a wide ambient one.
           </p>
         </div>
-        <div className="grid grid-cols-2 gap-2 text-[11px]">
+        <div className="grid grid-cols-2 gap-2 text-[13px]">
           {[
             ['1 · contact', '0 4px 8px −4px / 60%'],
             ['2 · ambient', '0 12px 20px −6px / 44%'],
@@ -194,7 +194,7 @@ export default defineDoc({
           ].map(([k, v]) => (
             <div key={k} className="rounded-[var(--radius-sm)] bg-[var(--ds-surface-inset)] p-2">
               <p className="text-[var(--ds-fg-secondary)]">{k}</p>
-              <code className="font-mono text-[10px] text-[var(--ds-accent-text)]">{v}</code>
+              <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">{v}</code>
             </div>
           ))}
         </div>
@@ -271,7 +271,7 @@ export default defineDoc({
       title: 'Bind z-index to the elevation level',
       why: 'Six levels, six bands, no arguments. Anyone can work out where a new surface belongs without reading the rest of the codebase or inventing a bigger number.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px] text-[var(--ds-fg-secondary)]">
+        <Stack gap="xs" className="font-mono text-[13px] text-[var(--ds-fg-secondary)]">
           <span>e2 → z-10 · sticky header</span>
           <span>e3 → z-50 · popover</span>
           <span>e4 → z-70 · scrim</span>
@@ -339,7 +339,7 @@ export default defineDoc({
       title: 'Do not raise z-index to fix a stacking bug',
       why: 'z-index: 9999 is a symptom of a missing portal or an ancestor with a transform. The fix is to render the surface at the body, not to outbid the last person who had this problem.',
       render: (
-        <code className="font-mono text-[11.5px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           z-index: 999999; /* above the other 99999 */
         </code>
       ),

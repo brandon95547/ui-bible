@@ -177,7 +177,7 @@ export default defineDoc({
         instead: 'just saving — confirmation fatigue makes every dialog invisible',
       },
       {
-        text: 'The content is a form of more than about eight fields.',
+        text: 'The content is a form of more than about five fields.',
         instead: 'a page or a Drawer',
         to: '#/drawer',
       },
@@ -237,7 +237,7 @@ export default defineDoc({
           'Small for a decision, medium for a short form, large for content, fullscreen for a genuine sub-application on mobile.',
         render: (
           <PreviewStage center={false} minHeight={0} allowResize={false}>
-            <div className="w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
+            <div className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
               <table className="w-full border-collapse text-body-sm">
                 <tbody>
                   {[
@@ -248,8 +248,8 @@ export default defineDoc({
                     ['fullscreen', '100vw', 'Mobile, or a genuine sub-application.'],
                   ].map(([s, w, use]) => (
                     <tr key={s} className="border-b border-[var(--ds-border-subtle)] last:border-0">
-                      <td className="w-28 px-3 py-2.5 font-mono text-[11.5px] text-[var(--ds-accent-text)]">{s}</td>
-                      <td className="w-24 px-3 py-2.5 font-mono text-[11.5px] tabular-nums text-[var(--ds-fg-secondary)]">{w}</td>
+                      <td className="w-28 px-3 py-2.5 font-mono text-[13px] text-[var(--ds-accent-text)]">{s}</td>
+                      <td className="w-24 px-3 py-2.5 font-mono text-[13px] tabular-nums text-[var(--ds-fg-secondary)]">{w}</td>
                       <td className="px-3 py-2.5 text-[var(--ds-fg-muted)]">{use}</td>
                     </tr>
                   ))}
@@ -407,6 +407,21 @@ export default defineDoc({
     { name: 'Max height', height: 'min(44rem, 100dvh − 3rem)', use: 'Beyond this the body scrolls and the header and footer pin.' },
   ],
 
+  tables: [
+    {
+      id: 'delete',
+      title: 'How hard to make a delete',
+      description: 'Match the friction to the damage.',
+      columns: ['If it is', 'Do this'],
+      rows: [
+        ['Easy to undo', 'Delete at once, with Undo.'],
+        ['Hard to undo, or several things', 'Ask first. Name what goes, and what goes with it.'],
+        ['Large, or it takes other things with it', 'Ask them to type its name.'],
+        ['Finished', 'Return to the list, say it is gone, and put focus on the next item.'],
+      ],
+    },
+  ],
+
   do: [
     {
       title: 'Label the button with the action',
@@ -491,7 +506,7 @@ export default defineDoc({
             {Array.from({ length: 5 }).map((_, i) => (
               <div key={i} className="h-7 rounded-[var(--radius-sm)] bg-[var(--ds-surface-inset)]" />
             ))}
-            <span className="text-[10px] text-[var(--ds-danger-text)]">…7 more fields below</span>
+            <span className="text-[13px] text-[var(--ds-danger-text)]">…7 more fields below</span>
           </Stack>
         </div>
       ),
@@ -507,6 +522,14 @@ export default defineDoc({
           </Button>
         </Row>
       ),
+    },
+    {
+      title: 'Do not title it Error or Are you sure?',
+      why: 'Say what happened or what will happen: Delete 3 photos? The text below adds to the title and never repeats it.',
+    },
+    {
+      title: 'Do not pin the header and footer in a very short window',
+      why: 'At 400% zoom or on a phone on its side, two pinned bars can cover everything between them. Let them scroll.',
     },
   ],
 
@@ -665,6 +688,9 @@ useEffect(() => { open ? ref.current?.showModal() : ref.current?.close() }, [ope
     border-radius: 0;
     margin: 0;
   }
+  /* Primary on top. The one place the visual order may differ from the HTML:
+     two buttons that do not depend on each other. With three, render them in
+     phone order instead. */
   .ds-dialog__footer { flex-direction: column-reverse; }
   .ds-dialog__footer > * { inline-size: 100%; }
 }
@@ -719,6 +745,11 @@ useEffect(() => { open ? ref.current?.showModal() : ref.current?.close() }, [ope
       'When a dialog needs to become a page, it usually already should have been. The moment it grows a scrollbar and a second step, move it.',
     ],
   },
+
+  sources: [
+    { name: 'Apple: alerts', url: 'https://developer.apple.com/design/human-interface-guidelines/alerts' },
+    { name: 'Carbon: common actions', url: 'https://carbondesignsystem.com/patterns/common-actions/' },
+  ],
 })
 
 function WizardDemo() {
@@ -763,7 +794,7 @@ function WizardDemo() {
             {steps.map((s, i) => (
               <React.Fragment key={s}>
                 <span
-                  className={`grid h-6 w-6 place-items-center rounded-full text-[11px] ${
+                  className={`grid h-6 w-6 place-items-center rounded-full text-[13px] ${
                     i < step
                       ? 'bg-[var(--ds-success)] text-[var(--ds-success-fg)]'
                       : i === step

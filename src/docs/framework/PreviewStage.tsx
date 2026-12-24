@@ -428,15 +428,16 @@ export function Specimen({
   return (
     <div
       className={cn(
-        'flex min-h-[6.5rem] flex-col items-center justify-center gap-3 rounded-[var(--radius-lg)]',
+        'flex min-h-[6.5rem] min-w-0 flex-col items-center justify-center gap-3 rounded-[var(--radius-lg)]',
         'border border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] p-4 text-center',
         className,
       )}
     >
-      <div className="flex flex-1 items-center justify-center">{children}</div>
+      {/* A specimen drawn at a set width gives way to a narrow card. */}
+      <div className="flex w-full min-w-0 flex-1 items-center justify-center [&>*]:max-w-full">{children}</div>
       <div className="flex flex-col gap-0.5">
         <span className="text-overline uppercase text-[var(--ds-fg-secondary)]">{label}</span>
-        {note && <span className="text-[10px] leading-tight text-[var(--ds-fg-muted)]">{note}</span>}
+        {note && <span className="text-[13px] leading-tight text-[var(--ds-fg-muted)]">{note}</span>}
       </div>
     </div>
   )

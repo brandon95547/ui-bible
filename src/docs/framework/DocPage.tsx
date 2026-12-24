@@ -15,11 +15,13 @@ import {
   A11yPanel,
   AnatomyView,
   CodeBlock,
+  DecisionTableView,
   GuidanceGrid,
   NotesGrid,
   PropsTable,
   Section,
   SizeTable,
+  SourceList,
   SubHeading,
   TokenTable,
 } from './blocks'
@@ -79,12 +81,14 @@ export function DocPage({
     if (spec.palette) out.push({ id: 'palette', title: 'Color palette' })
     if (spec.tokens?.length) out.push({ id: 'tokens', title: 'Design tokens' })
     if (spec.sizes?.length) out.push({ id: 'sizes', title: 'Recommended sizes' })
+    spec.tables?.forEach((t) => out.push({ id: t.id, title: t.title }))
     if (spec.do?.length) out.push({ id: 'do', title: 'Do' })
     if (spec.dont?.length) out.push({ id: 'dont', title: "Don't" })
     if (spec.a11y) out.push({ id: 'accessibility', title: 'Accessibility' })
     if (spec.code) out.push({ id: 'code', title: 'Code' })
     if (spec.notes) out.push({ id: 'notes', title: 'Notes' })
     spec.appendix?.forEach((a) => out.push({ id: a.id, title: a.title }))
+    if (spec.sources?.length) out.push({ id: 'sources', title: 'Sources' })
     return out
   }, [spec])
 
@@ -205,7 +209,7 @@ export function DocPage({
                     <SubHeading description="Every state a user can put this component into, rendered side by side. If a state is missing here, it is missing in production too.">
                       Interaction states
                     </SubHeading>
-                    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+                    <div className="grid gap-3 min-[360px]:grid-cols-2 sm:grid-cols-3 lg:grid-cols-4">
                       {spec.preview.states.map((s) => (
                         <Specimen key={s.label} label={s.label} note={s.note}>
                           {s.render}
@@ -273,6 +277,13 @@ export function DocPage({
               <SizeTable rows={spec.sizes} />
             </Section>
           )}
+
+          {/* DECISION TABLES — each one a section, so it can be linked to */}
+          {spec.tables?.map((t) => (
+            <Section key={t.id} id={t.id} index={num(t.id)} title={t.title} description={t.description}>
+              <DecisionTableView table={t} />
+            </Section>
+          ))}
 
           {/* 6 — DO */}
           {spec.do && spec.do.length > 0 && (
@@ -360,6 +371,18 @@ export function DocPage({
             </Section>
           ))}
 
+          {/* SOURCES */}
+          {spec.sources && spec.sources.length > 0 && (
+            <Section
+              id="sources"
+              index={num('sources')}
+              title="Sources"
+              description="What the rules on this page were checked against. The wording and the final call are ours."
+            >
+              <SourceList sources={spec.sources} />
+            </Section>
+          )}
+
           {/* ---- PREV / NEXT --------------------------------------------- */}
           {(prev || next) && (
             <nav
@@ -432,7 +455,7 @@ export function DocPage({
                         />
                       )}
                       {!s.depth && (
-                        <span className="font-mono text-[10px] tabular-nums text-[var(--ds-fg-disabled)]">
+                        <span className="font-mono text-[13px] tabular-nums text-[var(--ds-fg-disabled)]">
                           {String(num(s.id)).padStart(2, '0')}
                         </span>
                       )}

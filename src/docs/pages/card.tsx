@@ -753,7 +753,7 @@ function MiniCard({ className }: { className?: string }) {
       className={`w-40 rounded-[var(--radius-xl)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)] p-3 transition-all ${className ?? ''}`}
     >
       <p className="text-label-sm text-[var(--ds-fg)]">api-gateway</p>
-      <p className="mt-1 text-[10px] text-[var(--ds-fg-muted)]">3 regions · 18ms</p>
+      <p className="mt-1 text-[13px] text-[var(--ds-fg-muted)]">3 regions · 18ms</p>
     </div>
   )
 }

@@ -729,6 +729,10 @@ export default defineDoc({
         </Row>
       ),
     },
+    {
+      title: 'Bring people back to where they were',
+      why: 'After a reload or a restart, restore the page, the scroll position, open panes and unsent text.',
+    },
   ],
 
   dont: [

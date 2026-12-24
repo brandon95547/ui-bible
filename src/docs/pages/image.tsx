@@ -366,7 +366,7 @@ export default defineDoc({
     { category: 'spacing', token: '--space-2', value: '8px', usedFor: 'Gap from image to caption' },
     { category: 'radius', token: '--radius-lg', value: '12px', usedFor: 'Standalone images and cards' },
     { category: 'radius', token: '--radius-md', value: '8px', usedFor: 'Thumbnails in lists' },
-    { category: 'typography', token: '--text-caption', value: '12px', usedFor: 'Caption' },
+    { category: 'typography', token: '--text-caption', value: '13px', usedFor: 'Caption' },
     { category: 'motion', token: '--duration-normal', value: '180ms', usedFor: 'Fade from placeholder to loaded' },
   ],
 
@@ -383,7 +383,7 @@ export default defineDoc({
       title: 'Always reserve the aspect ratio',
       why: 'It is the single largest source of layout shift on most pages, and layout shift is why people tap the wrong thing.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;img width={'{'}1600{'}'} height={'{'}900{'}'} /&gt;
           <br />
           or: aspect-ratio: 16 / 9
@@ -417,6 +417,10 @@ export default defineDoc({
       why: 'The browser’s broken-image icon looks like the product is broken. A labeled placeholder at the same size says the asset is missing and nothing else went wrong.',
       render: <div className="w-28"><Img ratio="16 / 9" state="error" /></div>,
     },
+    {
+      title: 'Choose pictures that carry information',
+      why: 'The real people, place, product and work. People study those and skip decoration, so stock filler costs bytes and buys nothing.',
+    },
   ],
 
   dont: [
@@ -424,7 +428,7 @@ export default defineDoc({
       title: 'Do not omit alt entirely',
       why: 'A missing alt makes some screen readers read the filename. An empty alt="" is a deliberate statement that the image is decorative — the two are not the same.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-danger-text)]">
           &lt;img src="hero-final-v3-2.png" /&gt;
           <br />
           → “hero dash final dash v three dash two dot png”
@@ -668,4 +672,8 @@ const [failed, setFailed] = React.useState(false)
       'Modern formats are a large, uncontroversial win. AVIF with a WebP fallback typically halves the bytes with no visible difference.',
     ],
   },
+
+  sources: [
+    { name: 'Nielsen Norman: photos as content', url: 'https://www.nngroup.com/articles/photos-as-web-content/' },
+  ],
 })

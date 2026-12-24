@@ -198,7 +198,7 @@ export default defineDoc({
       {
         n: 1,
         label: 'Type size',
-        value: '12px · text-caption',
+        value: '13px · text-caption',
         kind: 'type',
         note: 'Deliberately small. Breadcrumbs are context, not content — they should be findable but never compete with the page title below them.',
       },
@@ -246,12 +246,12 @@ export default defineDoc({
     { category: 'color', token: '--ds-fg-disabled', usedFor: 'Separators' },
     { category: 'color', token: '--ds-layer-hover', usedFor: 'Ellipsis button hover' },
     { category: 'spacing', token: 'gap', value: '4px', usedFor: 'Between crumb and separator' },
-    { category: 'typography', token: '--text-caption', value: '12px', usedFor: 'Every crumb' },
+    { category: 'typography', token: '--text-caption', value: '13px', usedFor: 'Every crumb' },
     { category: 'radius', token: '--radius-xs', value: '4px', usedFor: 'Focus ring on a crumb' },
   ],
 
   sizes: [
-    { name: 'Default', height: '20px', type: '12px', gap: '4px', maxWidth: '100%', use: 'Page headers. One line, always.' },
+    { name: 'Default', height: '20px', type: '13px', gap: '4px', maxWidth: '100%', use: 'Page headers. One line, always.' },
     { name: 'Per-crumb max', maxWidth: '16ch', use: 'Truncate long names with an ellipsis and a title attribute.' },
     { name: 'Collapse at', minWidth: '4 items', use: 'Above four levels, collapse the middle rather than wrapping.' },
     { name: 'Mobile', maxWidth: '100vw − 48px', use: 'Show the parent and the current page only, or a single back link.' },
@@ -284,7 +284,7 @@ export default defineDoc({
           <span className="text-caption text-[var(--ds-success-text)]">
             Acme Corporation › Production › api-gateway
           </span>
-          <span className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+          <span className="font-mono text-[13px] text-[var(--ds-danger-text)]">
             /w/8f21c/env/prod/svc/4021
           </span>
         </Stack>
@@ -292,7 +292,7 @@ export default defineDoc({
     },
     {
       title: 'Truncate individual crumbs, not the trail',
-      why: 'One very long project name should shorten with an ellipsis and a title attribute. Dropping levels because one name is long loses structural information.',
+      why: 'One very long project name should shorten with an ellipsis, with the full name in a tooltip that also opens on focus. Dropping levels because one name is long loses structural information.',
       render: (
         <Breadcrumbs
           items={[
@@ -352,7 +352,7 @@ export default defineDoc({
       { id: '4.1.2', name: 'Name, Role, Value', level: 'A' },
     ],
     contrast: [
-      'Ancestor links use --ds-fg-muted at 12px, which sits at 4.6:1 — the floor. Do not go lighter to make them recede further.',
+      'Ancestor links use --ds-fg-muted at 13px, which sits at 4.6:1 — the floor. Do not go lighter to make them recede further.',
       'The separator is decorative and exempt, but it should still be visible enough to read as a separator rather than a rendering artifact.',
       'Hover must change more than the cursor. Ours moves the label to full foreground contrast.',
     ],
@@ -370,14 +370,14 @@ export default defineDoc({
       { attr: 'title', on: 'Truncated crumbs', note: 'Gives the full name on hover when the visible label is clipped.' },
     ],
     focus:
-      'Standard focus ring at 4px radius. Because the crumbs are small and close together, the 2px offset matters — a flush ring on 12px text is very hard to see.',
+      'Standard focus ring at 4px radius. Because the crumbs are small and close together, the 2px offset matters — a flush ring on 13px text is very hard to see.',
     screenReader: [
       'Announced as "Breadcrumb, navigation, list of 4 items". The list structure is what gives the count and the position.',
       'The current page announces as "Build 4021, current page" thanks to aria-current. Without it, the last item is just another list item.',
       'Do not add "You are here" as visually hidden text. aria-current already says it, and duplicating it is verbose.',
     ],
     touch:
-      'Crumbs are 12px text and need padding to reach a 44px target on touch. On narrow screens, prefer a single "‹ Production" back link over a full trail.',
+      'Crumbs are 13px text and need padding to reach a 44px target on touch. On narrow screens, prefer a single "‹ Production" back link over a full trail.',
   },
 
   code: {
@@ -448,7 +448,7 @@ function useBreadcrumbs() {
   gap: 4px;
   min-inline-size: 0;                /* lets children truncate */
   list-style: none;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .ds-breadcrumbs li {

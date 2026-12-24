@@ -986,6 +986,18 @@ export default defineDoc({
         </div>
       ),
     },
+    {
+      title: 'Put the logo at the top left, linked to the front page',
+      why: 'People failed to get back to the front page about six times as often when the logo was centered.',
+    },
+    {
+      title: 'Keep a sticky bar small, or let it go',
+      why: 'It takes reading space on every screen, most of all on a phone. If it returns on scrolling up, slide it in over about 300ms.',
+    },
+    {
+      title: 'On a website, show four or fewer links on a phone',
+      why: 'Past that, use a button labeled Menu. An app uses bottom navigation instead.',
+    },
   ],
 
   dont: [
@@ -1199,4 +1211,9 @@ html {
       'Give the product name to a customer with a long company name before shipping. "Acme" fits everything; "Northwestern Mutual Benefits Administration" is what actually arrives.',
     ],
   },
+
+  sources: [
+    { name: 'Nielsen Norman: centered logos', url: 'https://www.nngroup.com/articles/centered-logos/' },
+    { name: 'Nielsen Norman: sticky headers', url: 'https://www.nngroup.com/articles/sticky-headers/' },
+  ],
 })

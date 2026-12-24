@@ -439,7 +439,7 @@ export default defineDoc({
     { name: 'Small', height: '4px track', icon: '16px thumb', touch: '44px hit area', use: 'Inline beside an icon — volume, zoom, opacity.' },
     { name: 'Medium', height: '6px track', icon: '20px thumb', touch: '44px hit area', use: 'The default. A labeled form field.' },
     { name: 'Track length', minWidth: '10rem', maxWidth: '24rem', use: 'Below 10rem precision collapses; above 24rem the thumb travels further than the eye wants to follow.' },
-    { name: 'Ticks', type: '12px', gap: 'Meaningful stops only', use: 'Minimum, maximum, and any position with a name.' },
+    { name: 'Ticks', type: '13px', gap: 'Meaningful stops only', use: 'Minimum, maximum, and any position with a name.' },
     { name: 'Paired field', minWidth: '5rem', use: 'A Number Input beside the track for values that must be exact.' },
   ],
 
@@ -448,7 +448,7 @@ export default defineDoc({
       title: 'Build on input[type=range]',
       why: 'It brings the full keyboard model, the value semantics, forced-colors support and platform gestures for free. A div-based slider reimplements all of that and gets some of it wrong.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;input type="range" class="sr-overlay" /&gt;
           <br />
           + styled track and thumb behind it
@@ -464,7 +464,7 @@ export default defineDoc({
       title: 'Give the value units in aria-valuetext',
       why: '"70" read aloud is ambiguous. "70 percent" is the value. The native aria-valuenow carries the number; valuetext carries the meaning.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           aria-valuetext="70 percent"
         </code>
       ),

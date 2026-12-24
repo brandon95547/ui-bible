@@ -434,6 +434,14 @@ export default defineDoc({
       title: 'Check the rendered value, not the class name',
       why: 'Translucent classes resolve against their parent, so the same declaration reads correctly in one container and inverted in another. Composite it and look at the number before believing the name.',
     },
+    {
+      title: 'Line up what is equal, indent what belongs',
+      why: 'Alignment is the first thing people use to see what goes with what. A stray offset reads as a mistake, or as a rank that is not there.',
+    },
+    {
+      title: 'Let one item lead a grid',
+      why: 'Equal items get equal cells. When one matters more, let it span the row rather than coloring it.',
+    },
   ],
 
   dont: [
@@ -628,4 +636,9 @@ raisesCorrectly('#303030', '#101010', 0.3)   // false — inside a drawer, a hol
       'Hierarchy bugs survive review because each individual value looks defensible in isolation. They are found by composing the stack, not by reading the diff.',
     ],
   },
+
+  sources: [
+    { name: 'Apple: layout', url: 'https://developer.apple.com/design/human-interface-guidelines/layout' },
+    { name: 'Nielsen Norman: scrolling and attention', url: 'https://www.nngroup.com/articles/scrolling-and-attention/' },
+  ],
 })

@@ -142,7 +142,7 @@ function Stepper() {
             <span
               aria-hidden
               className={cn(
-                'relative z-10 grid h-[23px] w-[23px] place-items-center rounded-full border text-[11px] font-semibold',
+                'relative z-10 grid h-[23px] w-[23px] place-items-center rounded-full border text-[13px] font-semibold',
                 s.state === 'done'
                   ? 'border-[var(--ds-accent)] bg-[var(--ds-accent)] text-[var(--ds-fg-on-accent)]'
                   : s.state === 'current'
@@ -364,7 +364,7 @@ export default defineDoc({
       {
         label: 'Current',
         render: (
-          <span className="grid h-[23px] w-[23px] place-items-center rounded-full border-2 border-[var(--ds-accent)] bg-[var(--ds-surface)] text-[11px] font-semibold text-[var(--ds-accent-text)]">
+          <span className="grid h-[23px] w-[23px] place-items-center rounded-full border-2 border-[var(--ds-accent)] bg-[var(--ds-surface)] text-[13px] font-semibold text-[var(--ds-accent-text)]">
             3
           </span>
         ),
@@ -380,7 +380,7 @@ export default defineDoc({
       {
         label: 'Future step',
         render: (
-          <span className="grid h-[23px] w-[23px] place-items-center rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[11px] font-semibold text-[var(--ds-fg-muted)]">
+          <span className="grid h-[23px] w-[23px] place-items-center rounded-full border border-[var(--ds-border)] bg-[var(--ds-surface)] text-[13px] font-semibold text-[var(--ds-fg-muted)]">
             4
           </span>
         ),
@@ -497,7 +497,7 @@ export default defineDoc({
       title: 'Use an ordered list',
       why: 'The order is the information. An ol announces "list, 12 items" and preserves the sequence; a stack of divs conveys neither.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;ol&gt;&lt;li&gt;…&lt;/li&gt;&lt;/ol&gt;
         </code>
       ),
@@ -515,7 +515,7 @@ export default defineDoc({
       title: 'Give both relative and absolute times',
       why: '"4 minutes ago" is what the user wants at a glance; the absolute time is what they need when comparing against a log or a screenshot.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;time datetime="2026-07-21T14:28:00Z"
           <br />
           &nbsp;&nbsp;title="21 July 2026, 14:28 UTC"&gt;4 minutes ago&lt;/time&gt;

@@ -374,7 +374,7 @@ export default defineDoc({
   sizes: [
     { name: 'Small', height: '28px', minWidth: '28px', type: '15px', gap: '2px', use: 'Inside a card or a compact table footer.' },
     { name: 'Medium', height: '32px', minWidth: '32px', type: '15px', gap: '2px', touch: '44px on coarse pointers', use: 'The default.' },
-    { name: 'Range summary', type: '12px', use: 'Left of the controls on desktop, above them on mobile.' },
+    { name: 'Range summary', type: '13px', use: 'Left of the controls on desktop, above them on mobile.' },
     { name: 'Page size select', height: '32px', minWidth: '7rem', use: '10 / 25 / 50 / 100. Persist the choice — it is a preference, not a per-visit decision.' },
     { name: 'Load more', height: '36px', minWidth: '10rem', use: 'Centered under the list, with the loaded-of-total count beneath it.' },
   ],
@@ -384,7 +384,7 @@ export default defineDoc({
       title: 'Put the page in the URL',
       why: 'A page number that vanishes on refresh is not a position. Bookmarking, sharing and browser back are most of what pagination is for over infinite scroll.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           /deployments?page=4&amp;size=25
         </code>
       ),
@@ -400,7 +400,7 @@ export default defineDoc({
       title: 'Keep the user near the same records when the page size changes',
       why: 'Jumping to page 1 because they switched from 25 to 50 loses their place. Recompute the page from the first visible record instead.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           const first = (page − 1) × oldSize
           <br />
           setPage(⌊first / newSize⌋ + 1)
@@ -411,7 +411,7 @@ export default defineDoc({
       title: 'Move focus to the results, not the pager',
       why: 'After a page change the user wants the new rows. Focus the results region and announce the range, or a keyboard user is left at the bottom with no idea anything happened.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           results.focus()
           <br />
           announce(`Showing 76–100 of 1,284`)
@@ -429,7 +429,7 @@ export default defineDoc({
           {Array.from({ length: 40 }, (_, i) => (
             <span
               key={i}
-              className="grid h-6 w-6 place-items-center rounded-[var(--radius-sm)] text-[10px] text-[var(--ds-fg-muted)]"
+              className="grid h-6 w-6 place-items-center rounded-[var(--radius-sm)] text-[13px] text-[var(--ds-fg-muted)]"
             >
               {i + 1}
             </span>

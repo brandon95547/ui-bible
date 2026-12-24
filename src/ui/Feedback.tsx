@@ -238,7 +238,7 @@ export function Toast({ item, onDismiss }: { item: ToastItem; onDismiss: () => v
       role={item.tone === 'danger' ? 'alert' : 'status'}
       aria-live={item.tone === 'danger' ? 'assertive' : 'polite'}
       className={cn(
-        'pointer-events-auto flex w-[min(24rem,calc(100vw-2.5rem))] gap-3 rounded-[var(--radius-lg)]',
+        'pointer-events-auto flex w-[min(24rem,calc(100vw-2.5rem))] max-w-full gap-3 rounded-[var(--radius-lg)]',
         'border border-[var(--ds-border)] bg-[var(--ds-surface-overlay)] p-3.5 shadow-e4',
         'animate-[slide-up_220ms_cubic-bezier(0.32,0.72,0,1)_both]',
       )}

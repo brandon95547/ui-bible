@@ -122,7 +122,7 @@ export function ColorPalette() {
       <section className="flex flex-col gap-4">
         <div className="flex items-baseline gap-2">
           <h3 className="text-label text-[var(--ds-fg)]">Primitives</h3>
-          <code className="font-mono text-[10px] text-[var(--ds-fg-muted)]">--p-*</code>
+          <code className="font-mono text-[13px] text-[var(--ds-fg-muted)]">--p-*</code>
           <span className="text-caption text-[var(--ds-fg-muted)]">
             Raw values. Identical in both themes — never reference these from a component.
           </span>
@@ -132,7 +132,7 @@ export function ColorPalette() {
           <div key={ramp.name} className="flex flex-col gap-1.5">
             <div className="flex items-baseline gap-2">
               <h4 className="text-label-sm text-[var(--ds-fg-secondary)]">{ramp.label}</h4>
-              <code className="font-mono text-[10px] text-[var(--ds-fg-disabled)]">
+              <code className="font-mono text-[13px] text-[var(--ds-fg-disabled)]">
                 --p-{ramp.name}-*
               </code>
             </div>
@@ -158,7 +158,7 @@ export function ColorPalette() {
         <div className="flex flex-col gap-1.5">
           <div className="flex items-baseline gap-2">
             <h4 className="text-label-sm text-[var(--ds-fg-secondary)]">Categorical</h4>
-            <code className="font-mono text-[10px] text-[var(--ds-fg-disabled)]">--p-viz-*</code>
+            <code className="font-mono text-[13px] text-[var(--ds-fg-disabled)]">--p-viz-*</code>
           </div>
           <div className="flex overflow-hidden rounded-[var(--radius-md)] border border-[var(--ds-border-subtle)]">
             {VIZ.map((i) => {
@@ -183,7 +183,7 @@ export function ColorPalette() {
       <section className="flex flex-col gap-4">
         <div className="flex items-baseline gap-2">
           <h3 className="text-label text-[var(--ds-fg)]">Semantics</h3>
-          <code className="font-mono text-[10px] text-[var(--ds-fg-muted)]">--ds-*</code>
+          <code className="font-mono text-[13px] text-[var(--ds-fg-muted)]">--ds-*</code>
           <span className="text-caption text-[var(--ds-fg-muted)]">
             What components actually use. Switch the theme and every value below re-reads.
           </span>
@@ -282,8 +282,8 @@ function SemanticSwatch({
         />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5">
-        <span className="truncate font-mono text-[11px] text-[var(--ds-fg)]">{token}</span>
-        <span className="flex items-center gap-1 truncate font-mono text-[10px] uppercase text-[var(--ds-fg-muted)]">
+        <span className="truncate font-mono text-[13px] text-[var(--ds-fg)]">{token}</span>
+        <span className="flex items-center gap-1 truncate font-mono text-[13px] uppercase text-[var(--ds-fg-muted)]">
           {copied ? (
             <>
               <Check size={10} className="text-[var(--ds-success-text)]" /> copied

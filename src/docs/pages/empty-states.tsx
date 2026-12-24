@@ -431,6 +431,10 @@ export default defineDoc({
         </span>
       ),
     },
+    {
+      title: 'Do not show an outage as empty',
+      why: '“Create your first project” after a failed request tells people their work was deleted. Say it could not be loaded, and offer Try again.',
+    },
   ],
 
   a11y: {
@@ -602,6 +606,10 @@ function DeploymentList({ items, query, filters, loading, error }) {
       'When a filter combination can never return results, say so before the user applies it. Preventing the empty state beats designing it.',
     ],
   },
+
+  sources: [
+    { name: 'Primer: degraded experiences', url: 'https://primer.style/product/ui-patterns/degraded-experiences/' },
+  ],
 })
 
 function MiniEmpty({ kind }: { kind: Kind }) {

@@ -279,7 +279,7 @@ export default defineDoc({
       title: 'Scale the duration to the text',
       why: 'Four seconds plus reading time. A fixed three seconds means a two-line message is gone before it is finished, and users learn to ignore toasts entirely.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <Stack gap="xs" className="font-mono text-[13px] text-[var(--ds-success-text)]">
           <span>4000 + (chars / 18) * 1000</span>
           <span className="text-[var(--ds-fg-muted)]">capped at 9000ms</span>
         </Stack>
@@ -299,7 +299,7 @@ export default defineDoc({
       title: 'Pause the timer on hover and focus',
       why: 'A user who has moved the pointer onto the toast is reading it. Continuing to count down is actively hostile.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           onMouseEnter={'{'}pause{'}'} onFocusCapture={'{'}pause{'}'}
         </code>
       ),
@@ -385,7 +385,7 @@ export default defineDoc({
     screenReader: [
       'The live region must be in the DOM on page load. Mounting the container and the toast together means many screen readers announce nothing.',
       'Keep the announcement short — the title alone is usually enough. Screen-reader users cannot skim a toast the way sighted users can.',
-      'WCAG 2.2.1 means auto-dismiss must be adjustable or avoidable. Pausing on hover and focus, plus a persistent option, satisfies it.',
+      'WCAG 2.2.1 means auto-dismiss must be adjustable or avoidable. Pause on hover and focus as a courtesy, and never let the only copy of a message disappear: the same information has to exist somewhere else.',
     ],
     touch:
       'On mobile, anchor to the bottom above the safe-area inset and make the whole toast swipeable to dismiss. Keep it clear of any bottom navigation — a toast covering the tab bar is a trap.',
@@ -529,7 +529,7 @@ toast({
   notes: {
     tips: [
       'Collapse repeats: "3 rows deleted" instead of three separate toasts. Group by action type within a short window.',
-      'Undo should remain available for the full toast duration, and the action must be genuinely reversible — a fake Undo that fails is worse than no Undo.',
+      'If the toast holds the only way back, it stays until dismissed. If the item can also be restored from a trash or archive, it may time out. Either way the action must be genuinely reversible — a fake Undo that fails is worse than no Undo.',
       'On mobile, support swipe-to-dismiss. It is the gesture users already expect and it removes the need for a small × target.',
       'If a background job takes minutes, do not toast at the start and the end. Toast at the end only, or use a persistent progress surface.',
     ],

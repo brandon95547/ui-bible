@@ -687,7 +687,7 @@ export default defineDoc({
       {
         n: 6,
         label: 'Description',
-        value: '12px, muted, under the label',
+        value: '13px, muted, under the label',
         kind: 'type',
         note: 'Static guidance, always visible. It must not vanish when an error appears; the error stacks under it rather than replacing it.',
       },
@@ -708,16 +708,16 @@ export default defineDoc({
       {
         n: 9,
         label: 'Actions',
-        value: 'Right-aligned, primary last',
+        value: 'Under the fields, left-aligned, primary first',
         kind: 'space',
-        note: 'Primary in the bottom right, where the eye finishes. Cancel is a tertiary button — giving it equal weight makes abandoning the form look like an equally good idea.',
+        note: 'On the same edge as the labels, where the eye already is. In a dialog or drawer the buttons go right, primary last. Cancel is a tertiary button — giving it equal weight makes abandoning the form look like an equally good idea.',
       },
     ],
   },
 
   tokens: [
     { category: 'spacing', token: 'label gap', value: '6px', usedFor: 'Label to control' },
-    { category: 'spacing', token: 'field gap', value: '16px', usedFor: 'Between fields' },
+    { category: 'spacing', token: 'field gap', value: '20px', usedFor: 'Between fields' },
     { category: 'spacing', token: 'group gap', value: '24–32px', usedFor: 'Between fieldsets' },
     { category: 'spacing', token: 'max-width', value: '30–36rem', usedFor: 'Form measure' },
     { category: 'color', token: '--ds-fg-secondary', usedFor: 'Labels' },
@@ -726,24 +726,24 @@ export default defineDoc({
     { category: 'color', token: '--ds-danger-border', usedFor: 'Invalid control border' },
     { category: 'color', token: '--ds-success-text', usedFor: 'Save confirmation' },
     { category: 'typography', token: '--text-label', value: '15px', usedFor: 'Field labels' },
-    { category: 'typography', token: '--text-caption', value: '12px', usedFor: 'Hints and errors' },
+    { category: 'typography', token: '--text-caption', value: '13px', usedFor: 'Hints and errors' },
   ],
 
   sizes: [
     { name: 'Form width', maxWidth: '30–36rem', use: 'One column. The whole field stays in one eye span.' },
     { name: 'Wide form', maxWidth: '48rem', use: 'Only when paired rows genuinely need it — address, card details.' },
     { name: 'Label → control', gap: '6px', use: 'Close enough to be owned by the field.' },
-    { name: 'Field → field', gap: '16px', use: 'Must be clearly larger than the label gap.' },
+    { name: 'Field → field', gap: '20px', use: 'Must be clearly larger than the label gap.' },
     { name: 'Group → group', gap: '24–32px', use: 'Roughly double the field gap.' },
     { name: 'Control height', height: '36px (md) / 44px (lg)', touch: '44px', use: 'lg on touch and for the primary action.' },
-    { name: 'Actions row', height: '40px', gap: '10px', use: 'Right-aligned, primary last.' },
+    { name: 'Actions row', height: '40px', gap: '10px', use: 'Page form: left, primary first. Dialog or drawer: right, primary last.' },
     { name: 'Inline pair', minWidth: '9rem each', use: 'Below this, stack them — a 5rem field looks broken.' },
   ],
 
   do: [
     {
       title: 'Validate on blur, then re-validate on keystroke',
-      why: 'Waiting until the user leaves a field means never being wrong before they have finished. Clearing the error as they fix it means the correction is confirmed the instant it happens.',
+      why: 'Waiting until the user leaves a field means never being wrong before they have finished. Check only what was typed: a field someone tabbed through empty is not an error until they submit. Clearing the error as they fix it means the correction is confirmed the instant it happens.',
       render: (
         <span className="text-caption text-[var(--ds-success-text)]">
           blur → show · then every keystroke → clear when valid
@@ -754,7 +754,7 @@ export default defineDoc({
       title: 'Set autocomplete on every field',
       why: 'It is the single highest-leverage attribute in a form. A browser filling six fields in one tap converts better than any redesign, and it is one attribute per field.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           autocomplete="email" · "cc-number" · "postal-code"
         </code>
       ),
@@ -780,7 +780,7 @@ export default defineDoc({
     },
     {
       title: 'Move focus to the first error on submit',
-      why: 'Otherwise the user presses the button and nothing appears to happen — the errors are above them, off screen. Focus the first bad field and announce the summary.',
+      why: 'Otherwise the user presses the button and nothing appears to happen — the errors are above them, off screen. On a short form, focus the first bad field and announce the summary. On a long one, focus the summary, with a link to each field.',
       render: (
         <span className="text-caption text-[var(--ds-success-text)]">
           submit → summary announced → focus first invalid field
@@ -791,10 +791,26 @@ export default defineDoc({
       title: 'Keep the input type honest',
       why: 'inputMode="numeric" raises a keypad instead of a keyboard on a phone. On a card form that is the difference between four taps and forty.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           inputMode="numeric" autoComplete="cc-number"
         </code>
       ),
+    },
+    {
+      title: 'Show a save bar when a page has unsaved changes',
+      why: 'The first edit brings up one bar: Unsaved changes, with Discard and Save. A long form hides its own Save button. Leaving with changes asks first.',
+    },
+    {
+      title: 'Let people check before anything costly',
+      why: 'Before an order, a payment, a contract or a deletion: make it reversible, or show everything on one screen to review.',
+    },
+    {
+      title: 'Offer a second way to prove someone is human',
+      why: 'A distorted-text puzzle cannot be the only way in. Allow paste and password managers at every step, including two-factor.',
+    },
+    {
+      title: 'Put the fields first on a sign-in page',
+      why: 'The phone’s keyboard covers the lower half. A logo, a headline and social buttons above the fields push Sign in behind it.',
     },
   ],
 
@@ -847,7 +863,7 @@ export default defineDoc({
           {['1', '2', '3'].map((n) => (
             <span
               key={n}
-              className="grid h-6 w-6 place-items-center rounded-full border border-[var(--ds-danger-border)] text-[10px] text-[var(--ds-danger-text)]"
+              className="grid h-6 w-6 place-items-center rounded-full border border-[var(--ds-danger-border)] text-[13px] text-[var(--ds-danger-text)]"
             >
               {n}
             </span>
@@ -857,14 +873,30 @@ export default defineDoc({
       ),
     },
     {
-      title: 'Do not put a Save button on a settings page',
-      why: 'Settings are independent switches, not a transaction. Users flip one and leave, and a page that needed a Save discards their change silently.',
+      title: 'Do not put a Save button on a page of switches',
+      why: 'Switches are independent, so each saves as it is flipped. Text, checkboxes, radios and selects do need Save, because arrowing through them changes the value. Never mix the two ways in one form.',
       render: (
         <Row gap="sm">
           <Switch checked onCheckedChange={() => {}} label="Weekly digest" />
           <span className="text-caption text-[var(--ds-fg-muted)]">saves itself</span>
         </Row>
       ),
+    },
+    {
+      title: 'Do not ask for the same thing twice',
+      why: 'Fill it in, or offer Same as delivery address. This is a WCAG 2.2 rule.',
+    },
+    {
+      title: 'Do not add a Reset or Clear button',
+      why: 'It gets pressed by mistake and destroys the work.',
+    },
+    {
+      title: 'Do not act just because a value changed',
+      why: 'A select that opens a page on change is triggered by the arrow keys. Add a button.',
+    },
+    {
+      title: 'Do not let a session end without warning',
+      why: 'Say so at least 20 seconds ahead, with one button to stay.',
     },
   ],
 
@@ -878,9 +910,9 @@ export default defineDoc({
       { id: '3.3.4', name: 'Error Prevention', level: 'AA' },
     ],
     contrast: [
-      'Error text at 12px must reach 4.5:1. Red on white is a common failure — --ds-danger-text is the corrected value, not the raw ramp color.',
+      'Error text at 13px must reach 4.5:1. Red on white is a common failure — --ds-danger-text is the corrected value, not the raw ramp color.',
       'The invalid state must not be carried by the border color alone. Ours changes the border and adds a message with an icon, so it survives grayscale and color blindness.',
-      'Placeholder text is exempt from contrast rules only because it is not content. That is an argument for never putting content in it.',
+      'Placeholder text is text, so it needs 4.5:1 too. That makes it look like a filled-in answer, which is one more reason to put hints under the label instead.',
     ],
     keyboard: [
       { keys: 'Tab', does: 'Moves to the next control in DOM order. That order must match the visual order — a two-column layout is the usual place this breaks.' },
@@ -1063,15 +1095,14 @@ function handleSubmit(e: FormEvent) {
   .ds-field-row { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* On a phone the primary action is full width — a right-aligned
-   button is in the corner the thumb reaches last. */
+/* Primary first in the HTML, so a phone can stack them in the same order. */
 .ds-form__actions {
   display: flex;
-  justify-content: flex-end;
+  justify-content: flex-start;          /* flex-end in a dialog or drawer */
   gap: 10px;
 }
 @media (max-width: 39.99rem) {
-  .ds-form__actions { flex-direction: column-reverse; }
+  .ds-form__actions { flex-direction: column; }
   .ds-form__actions button { inline-size: 100%; }
 }`,
     },
@@ -1112,7 +1143,7 @@ function handleSubmit(e: FormEvent) {
       'Count the fields, then remove one. The question you cannot justify is costing you completions, and no styling recovers it.',
       'Order fields by how easy they are to answer. Name and email first builds momentum; asking for a VAT number first loses people who would have finished.',
       'Save drafts on any form longer than about six fields. Recovering a half-finished form after a lost connection converts far better than starting again.',
-      'Show what the format should be before it fails: "MM / YY" as a placeholder beats "Invalid date" as an error.',
+      'Show the format before it fails, in the hint under the label. A placeholder disappears the moment someone types.',
       'Never reject a phone number, postal code or name for its format alone. Normalize what you can, and accept the rest — those validators reject real people constantly.',
       'One primary action per form. Two buttons of equal weight at the bottom is a decision the user should not have to make.',
     ],
@@ -1140,4 +1171,13 @@ function handleSubmit(e: FormEvent) {
       'On a settings page, the confirmation matters more than the mechanism. Users need to see that the change stuck — an inline "Saved" beats a toast, which they may be looking away from.',
     ],
   },
+
+  sources: [
+    { name: 'Nielsen Norman: web form design', url: 'https://www.nngroup.com/articles/web-form-design/' },
+    { name: 'Nielsen Norman: placeholders', url: 'https://www.nngroup.com/articles/form-design-placeholders/' },
+    { name: 'Primer: saving', url: 'https://primer.style/product/ui-patterns/saving/' },
+    { name: 'Carbon: forms', url: 'https://carbondesignsystem.com/patterns/forms-pattern/' },
+    { name: 'W3C: redundant entry', url: 'https://www.w3.org/WAI/WCAG22/Understanding/redundant-entry.html' },
+    { name: 'W3C: accessible authentication', url: 'https://www.w3.org/WAI/WCAG22/Understanding/accessible-authentication-minimum.html' },
+  ],
 })

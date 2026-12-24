@@ -290,7 +290,7 @@ export default defineDoc({
       title: 'Clamp on blur, not per keystroke',
       why: 'Typing "25" into a max-12 field passes through "2". Clamp as they type and the field fights every character after the first.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           onBlur → clamp(value, min, max)
           <br />
           <span className="text-[var(--ds-danger-text)]">✗ onChange → clamp(…)</span>
@@ -320,7 +320,7 @@ export default defineDoc({
       title: 'Set inputmode, not just type',
       why: 'inputmode="decimal" gives mobile users a numeric keypad without inheriting type="number"’s scroll-stepping and its empty-string-on-invalid behavior.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           type="text" inputmode="decimal"
           <br />
           pattern="[0-9]*"
@@ -378,7 +378,7 @@ export default defineDoc({
       { id: '4.1.2', name: 'Name, Role, Value', level: 'A' },
     ],
     contrast: [
-      'Stepper glyphs at 12px owe 4.5:1 — they are small and they are the control.',
+      'Stepper glyphs at 13px owe 4.5:1 — they are small and they are the control.',
       'A stepper disabled at its bound may use the disabled tone, and the bound must also be conveyed by aria-valuemin/max rather than by color alone.',
       'The unit suffix is content and owes 4.5:1. It is frequently the only thing telling the user what the number means.',
     ],

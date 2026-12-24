@@ -337,7 +337,7 @@ export default defineDoc({
       title: 'Give the trigger its own accessible name',
       why: 'A tooltip is not a name. The button needs aria-label regardless — the tooltip is the sighted-pointer version of that same information.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;button aria-label="Archive deployment"&gt;
           <br />
           + tooltip content="Archive deployment"

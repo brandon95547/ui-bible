@@ -138,7 +138,7 @@ export default defineDoc({
         <p>
           <strong>Labels stay visible.</strong> An icon-only bottom bar turns recognition into
           recall on the surface where the user has the least patience and the least screen. The
-          labels are 12px, which is small, but a small label that is always present beats a tooltip
+          labels are 13px, which is small, but a small label that is always present beats a tooltip
           that touch cannot summon.
         </p>
         <p>
@@ -170,7 +170,7 @@ export default defineDoc({
                       onChange={() => {}}
                     />
                   </div>
-                  <span className="font-mono text-[10px] text-[var(--ds-fg-muted)]">
+                  <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">
                     {n} items · ~{Math.floor(360 / n)}px each
                   </span>
                 </div>
@@ -199,13 +199,13 @@ export default defineDoc({
           <PreviewStage minHeight={0} allowResize={false}>
             <div className="relative h-[18rem] w-[11rem] overflow-hidden rounded-[var(--radius-2xl)] border border-[var(--ds-border)]">
               <div className="absolute inset-x-0 top-0 h-[38%] bg-[var(--ds-danger-subtle)] p-2">
-                <span className="text-[10px] text-[var(--ds-danger-text)]">Hard to reach</span>
+                <span className="text-[13px] text-[var(--ds-danger-text)]">Hard to reach</span>
               </div>
               <div className="absolute inset-x-0 top-[38%] h-[28%] bg-[var(--ds-warning-subtle)] p-2">
-                <span className="text-[10px] text-[var(--ds-warning-text)]">A stretch</span>
+                <span className="text-[13px] text-[var(--ds-warning-text)]">A stretch</span>
               </div>
               <div className="absolute inset-x-0 bottom-0 h-[34%] bg-[var(--ds-success-subtle)] p-2">
-                <span className="text-[10px] text-[var(--ds-success-text)]">Comfortable</span>
+                <span className="text-[13px] text-[var(--ds-success-text)]">Comfortable</span>
               </div>
             </div>
           </PreviewStage>
@@ -287,7 +287,7 @@ export default defineDoc({
     { category: 'spacing', token: 'height', value: '56px + inset', usedFor: 'Bar height' },
     { category: 'spacing', token: 'item min-width', value: '64px', usedFor: 'Thumb accuracy floor' },
     { category: 'spacing', token: 'gap', value: '4px', usedFor: 'Icon to label' },
-    { category: 'typography', token: '--text-overline', value: '12px', usedFor: 'Labels' },
+    { category: 'typography', token: '--text-overline', value: '13px', usedFor: 'Labels' },
     { category: 'motion', token: 'duration', value: '140–180ms', usedFor: 'Pill and color transition' },
   ],
 
@@ -313,7 +313,7 @@ export default defineDoc({
       title: 'Respect the safe-area inset',
       why: 'On a gesture-navigation phone the bottom band belongs to the system. A bar that ignores it puts its targets under a swipe that dismisses the app.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           padding-block-end: env(safe-area-inset-bottom)
         </code>
       ),
@@ -388,6 +388,10 @@ export default defineDoc({
         </div>
       ),
     },
+    {
+      title: 'Do not hide or disable an empty destination',
+      why: 'Navigation that comes and goes destroys the memory of where things are. Open it and explain what will be there.',
+    },
   ],
 
   a11y: {
@@ -399,7 +403,7 @@ export default defineDoc({
     ],
     contrast: [
       'The active item must be distinguishable from the inactive ones by more than color. Ours changes the fill, the icon color and the label weight together.',
-      'The inactive label at 12px must still reach 4.5:1. Small text has no contrast exemption.',
+      'The inactive label at 13px must still reach 4.5:1. Small text has no contrast exemption.',
       'The top edge of the bar must reach 3:1 against the content, or the bar merges into the list behind it.',
     ],
     keyboard: [
@@ -583,7 +587,7 @@ function MiniItem({
           </span>
         )}
       </span>
-      <span className={`text-[10px] ${active ? 'font-semibold' : ''}`}>Alerts</span>
+      <span className={`text-[13px] ${active ? 'font-semibold' : ''}`}>Alerts</span>
     </span>
   )
 }

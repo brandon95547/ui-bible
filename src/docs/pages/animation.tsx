@@ -82,7 +82,7 @@ function PatternLab() {
 
         <Cell label="Scale in" sub="180ms emphasized, origin top-left">
           <div className="flex h-16 w-full flex-col items-start justify-center gap-1">
-            <span className="rounded-[4px] bg-[var(--ds-accent)] px-1.5 py-0.5 text-[10px] text-[var(--ds-accent-fg)]">
+            <span className="rounded-[4px] bg-[var(--ds-accent)] px-1.5 py-0.5 text-[13px] text-[var(--ds-accent-fg)]">
               trigger
             </span>
             <span className="origin-top-left rounded-[var(--radius-md)] border border-[var(--ds-border)] bg-[var(--ds-surface-overlay)] px-3 py-1.5 text-caption shadow-e3 animate-[scale-in_180ms_cubic-bezier(0.32,0.72,0,1)_both]">
@@ -268,11 +268,11 @@ export default defineDoc({
             <Row gap="lg" align="center">
               <Stack gap="xs" className="items-center">
                 <IconButton label="Notifications" icon={<Bell />} variant="secondary" className="hover:[&_svg]:animate-[wiggle_400ms_ease-in-out]" />
-                <span className="text-[10px] text-[var(--ds-fg-muted)]">hover</span>
+                <span className="text-[13px] text-[var(--ds-fg-muted)]">hover</span>
               </Stack>
               <Stack gap="xs" className="items-center">
                 <CopyDemo />
-                <span className="text-[10px] text-[var(--ds-fg-muted)]">icon swap</span>
+                <span className="text-[13px] text-[var(--ds-fg-muted)]">icon swap</span>
               </Stack>
               <Stack gap="xs" className="items-center">
                 <IconButton
@@ -281,7 +281,7 @@ export default defineDoc({
                   variant="standard"
                   className="[&_svg]:transition-transform [&_svg]:duration-[220ms] hover:[&_svg]:rotate-90"
                 />
-                <span className="text-[10px] text-[var(--ds-fg-muted)]">rotate</span>
+                <span className="text-[13px] text-[var(--ds-fg-muted)]">rotate</span>
               </Stack>
               <Stack gap="xs" className="items-center">
                 <IconButton
@@ -290,7 +290,7 @@ export default defineDoc({
                   variant="secondary" tone="danger"
                   className="transition-transform hover:-translate-y-0.5"
                 />
-                <span className="text-[10px] text-[var(--ds-fg-muted)]">lift</span>
+                <span className="text-[13px] text-[var(--ds-fg-muted)]">lift</span>
               </Stack>
             </Row>
           </PreviewStage>
@@ -317,13 +317,13 @@ export default defineDoc({
             key={p.id}
             className="flex items-start gap-3 rounded-[var(--radius-md)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)] p-3"
           >
-            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--ds-accent-subtle)] text-[10px] font-bold text-[var(--ds-accent-text)]">
+            <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--ds-accent-subtle)] text-[13px] font-bold text-[var(--ds-accent-text)]">
               {i + 1}
             </span>
             <div className="min-w-0">
               <div className="flex flex-wrap items-baseline gap-2">
                 <span className="text-label text-[var(--ds-fg)]">{p.name}</span>
-                <code className="font-mono text-[10px] text-[var(--ds-accent-text)]">{p.spec}</code>
+                <code className="font-mono text-[13px] text-[var(--ds-accent-text)]">{p.spec}</code>
               </div>
               <p className="mt-0.5 text-caption leading-relaxed text-[var(--ds-fg-muted)]">
                 {p.when}
@@ -371,7 +371,7 @@ export default defineDoc({
       title: 'Animate collapse with grid-template-rows',
       why: 'From 0fr to 1fr animates to intrinsic height with no measurement, no JavaScript, and no jump at the end. It replaced every max-height hack overnight.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           display: grid;
           <br />
           grid-template-rows: 0fr → 1fr;
@@ -409,7 +409,7 @@ export default defineDoc({
       title: 'Keep fades under reduced motion',
       why: 'Opacity does not trigger vestibular symptoms. Removing all animation makes the interface feel broken; removing translation and scale is what the setting is actually asking for.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           @media (prefers-reduced-motion: reduce) {'{'}
           <br />
           &nbsp;&nbsp;.slide-up {'{'} animation-name: fade-in {'}'}
@@ -450,7 +450,7 @@ export default defineDoc({
       why: 'A menu that grows from its own center appears out of nowhere. The user loses the link back to the control they just pressed.',
       render: (
         <div className="flex flex-col items-start gap-1">
-          <span className="rounded-[4px] bg-[var(--ds-danger)] px-1.5 py-0.5 text-[10px] text-white">trigger</span>
+          <span className="rounded-[4px] bg-[var(--ds-danger)] px-1.5 py-0.5 text-[13px] text-white">trigger</span>
           <span className="origin-center animate-[scale-in_500ms_ease-out_infinite_alternate] rounded-[var(--radius-md)] border border-[var(--ds-border)] bg-[var(--ds-surface-overlay)] px-3 py-1.5 text-caption shadow-e3">
             menu
           </span>

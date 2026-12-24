@@ -20,8 +20,9 @@ import { Cell, PreviewStage, Row, Stack, defineDoc } from '../framework/kit'
 const LADDER = [
   { px: 16, ok: true, role: 'Body copy and every input', note: 'Prose, and any field typed into or read back. Below 16px, iOS zooms the page on focus.' },
   { px: 15, ok: true, role: 'Navigation and UI text', note: 'Sidebar rows, menus, list rows, tabs. Scanned from the corner of the eye, so it cannot be small.' },
-  { px: 13, ok: true, role: 'Supporting text', note: 'Help text and table cells — text explaining something already on the screen.' },
-  { px: 12, ok: true, role: 'Captions and metadata', note: 'Timestamps, counts, hints. The floor: correct here, and never used for anything a user must read to proceed.' },
+  { px: 14, ok: true, role: 'Supporting text', note: 'Help text and table cells — text explaining something already on the screen.' },
+  { px: 13, ok: true, role: 'Captions and metadata', note: 'Timestamps, counts, hints. The floor: correct here, and never used for anything a user must read to proceed.' },
+  { px: 12, ok: false, role: 'Nothing', note: 'The usual default for small text, and one step too small for many readers on a phone.' },
   { px: 11, ok: false, role: 'Nothing', note: 'The size a legend, an axis label or a "beta" pill gets talked into. It is information, set below the size it can be read at.' },
   { px: 10, ok: false, role: 'Nothing', note: 'Illegible to a large share of adult readers at arm’s length. If it fits only at 10px, the layout is the problem.' },
 ]
@@ -246,7 +247,7 @@ export default defineDoc({
     id: 'readable-type',
     title: 'Readable Type',
     tagline:
-      'The smallest size a thing is allowed to be, and what may change when the screen does. Sixteen for body and inputs, fifteen for navigation, twelve as the floor — at every width.',
+      'The smallest size a thing is allowed to be, and what may change when the screen does. Sixteen for body and inputs, fifteen for navigation, thirteen as the floor — at every width.',
     keywords: [
       'minimum font size',
       'legibility',
@@ -317,8 +318,8 @@ export default defineDoc({
               <Ladder />
               <Callout tone="warning" title="The rule, in one sentence">
                 <p className="mt-1 max-w-[72ch] leading-relaxed">
-                  Nothing a reader has to read is set below 12px, on any screen, in any density
-                  mode — and 12px itself is for metadata. Everything a user must read to act
+                  Nothing a reader has to read is set below 13px, on any screen, in any density
+                  mode — and 13px itself is for metadata. Everything a user must read to act
                   correctly is 14px or larger, and everything they read continuously is 16px.
                 </p>
               </Callout>
@@ -353,7 +354,7 @@ export default defineDoc({
       { label: 'Body', note: '16px — prose and inputs', render: <span className="text-body text-[var(--ds-fg)]">Renews on the 26th</span> },
       { label: 'UI', note: '15px — text you click', render: <span className="text-ui text-[var(--ds-fg)]">Deployments</span> },
       { label: 'Supporting', note: '14px — explains what is there', render: <span className="text-body-sm text-[var(--ds-fg-secondary)]">Applies to this workspace</span> },
-      { label: 'Caption', note: '12px — the floor', render: <span className="text-caption text-[var(--ds-fg-muted)]">4 minutes ago</span> },
+      { label: 'Caption', note: '13px — the floor', render: <span className="text-caption text-[var(--ds-fg-muted)]">4 minutes ago</span> },
       { label: 'Below the floor', note: '11px — not allowed', render: <span style={{ fontSize: 11 }} className="text-[var(--ds-fg-muted)]">4 minutes ago</span> },
       { label: 'Phone', note: 'Identical to desktop', render: <span className="text-ui text-[var(--ds-fg)]">Deployments</span> },
     ],
@@ -407,7 +408,7 @@ export default defineDoc({
       {
         n: 5,
         label: 'Metadata',
-        value: '12px',
+        value: '13px',
         kind: 'type',
         note: 'The floor, and the only size allowed to sit on it. If a caption has to go smaller to fit, the caption is too long or the card is too small.',
       },
@@ -418,10 +419,10 @@ export default defineDoc({
     { category: 'typography', token: '--text-body', value: '1rem / 1.5', usedFor: 'Body copy and every input' },
     { category: 'typography', token: '--text-ui', value: '0.9375rem / 1.4 / 400', usedFor: 'Navigation, menus, list rows, tabs' },
     { category: 'typography', token: '--text-body-sm', value: '0.875rem / 1.4286', usedFor: 'Supporting copy' },
-    { category: 'typography', token: '--text-caption', value: '0.75rem / 1.45', usedFor: 'Metadata — the floor' },
+    { category: 'typography', token: '--text-caption', value: '0.8125rem / 1.3846', usedFor: 'Metadata — the floor' },
     { category: 'typography', token: '--text-display', value: 'clamp(1.75rem → 2.75rem)', usedFor: 'The one place responsive sizing belongs' },
     { category: 'color', token: '--ds-fg-secondary', usedFor: 'Body at 4.5:1 or better' },
-    { category: 'color', token: '--ds-fg-muted', usedFor: 'Metadata — verified at 12px, never below' },
+    { category: 'color', token: '--ds-fg-muted', usedFor: 'Metadata — verified at 13px, never below' },
     { category: 'spacing', token: 'row height', value: '32px / 44px touch', usedFor: 'Holding a 15px label comfortably' },
   ],
 
@@ -429,8 +430,8 @@ export default defineDoc({
     { name: 'Body', height: '16px', type: '400 weight', maxWidth: '68ch', touch: 'n/a', use: 'Prose and every input. The size the product is read at.' },
     { name: 'UI', height: '15px', type: '400 weight', maxWidth: '40ch', touch: '44px row on coarse pointers', use: 'Navigation, menus, list rows, tabs.' },
     { name: 'Supporting', height: '14px', type: '400 weight', maxWidth: '72ch', use: 'Help text and table cells. Never the only copy explaining a control.' },
-    { name: 'Caption', height: '12px', type: '400 weight', maxWidth: '60ch', use: 'Timestamps, counts, hints. The floor.' },
-    { name: 'Below 12px', height: '—', use: 'Not a size. If something only fits at 11px, cut the string or widen the container.' },
+    { name: 'Caption', height: '13px', type: '400 weight', maxWidth: '60ch', use: 'Timestamps, counts, hints. The floor.' },
+    { name: 'Below 13px', height: '—', use: 'Not a size. If something only fits at 11px, cut the string or widen the container.' },
   ],
 
   do: [
@@ -471,7 +472,7 @@ export default defineDoc({
     },
     {
       title: 'Give the size somewhere to sit',
-      why: 'Raising a label from 12px to 15px inside a 24px row buys nothing: the line box is 21px and the row now reads as packed. Readability is the size and the space around it, and the second half is the one that gets forgotten.',
+      why: 'Raising a label from 13px to 15px inside a 24px row buys nothing: the line box is 21px and the row now reads as packed. Readability is the size and the space around it, and the second half is the one that gets forgotten.',
       render: (
         <Stack gap="xs" className="w-full max-w-[16rem]">
           <span className="flex h-8 items-center rounded-[var(--radius-sm)] bg-[var(--ds-layer-selected)] px-2.5 text-ui text-[var(--ds-fg)]">
@@ -482,6 +483,14 @@ export default defineDoc({
           </span>
         </Stack>
       ),
+    },
+    {
+      title: 'Let the layout change when text grows',
+      why: 'At 200%, stack what sat side by side, let rows and buttons grow taller, and use fewer columns. Larger letters in fixed boxes are just clipped letters.',
+    },
+    {
+      title: 'Keep fluid type within 2.5 times',
+      why: 'A clamp() needs a rem part, and a maximum no more than 2.5 times its minimum, or zooming cannot double the text.',
     },
   ],
 
@@ -497,7 +506,7 @@ export default defineDoc({
       ),
     },
     {
-      title: 'Do not put required information below 12px',
+      title: 'Do not put required information below 13px',
       why: 'A chart legend, a required-field marker, a price qualifier. If the reader needs it to act correctly, it is not metadata — and 11px is the size at which a meaningful share of readers stop being able to resolve it at arm’s length.',
       render: (
         <Row gap="md" align="baseline">
@@ -538,8 +547,8 @@ export default defineDoc({
       { id: '1.4.8', name: 'Visual Presentation', level: 'AAA' },
     ],
     contrast: [
-      'Small text needs more contrast, not less. 12px metadata on --ds-fg-muted is verified at 4.6:1 on --ds-surface; the same color one step smaller has no verification and no excuse.',
-      'The "large text" exception (18.66px regular, 14px bold, 3:1) exists for headings. Designing ordinary UI text down to it is using an exemption as a target.',
+      'Small text needs more contrast, not less. 13px metadata on --ds-fg-muted is verified at 4.6:1 on --ds-surface; the same color one step smaller has no verification and no excuse.',
+      'The "large text" exception (24px regular, 18.66px bold, 3:1) exists for headings. Designing ordinary UI text down to it is using an exemption as a target.',
       'Never let a lighter weight stand in for a smaller size. 400 and 600 of one color measure identically, so weight cannot rescue text that is too small to resolve.',
     ],
     keyboard: [
@@ -559,7 +568,7 @@ export default defineDoc({
       'A 200% zoom is the assistive technology most people actually use, and it is built into every browser they already have.',
     ],
     touch:
-      'On a coarse pointer every row is at least 44px, and the text inside it does not change size to pay for that. A 15px label in a 44px row is the correct phone treatment; a 12px label in a 44px row is a big target for something you cannot read.',
+      'On a coarse pointer every row is at least 44px, and the text inside it does not change size to pay for that. A 15px label in a 44px row is the correct phone treatment; a 13px label in a 44px row is a big target for something you cannot read.',
   },
 
   code: {
@@ -571,7 +580,7 @@ export default defineDoc({
   --text-body: 1rem;        /* 16 — prose and every input   */
   --text-ui: 0.9375rem;     /* 15 — navigation and UI text  */
   --text-body-sm: 0.8125rem;/* 13 — supporting copy         */
-  --text-caption: 0.75rem;  /* 12 — metadata. The floor.    */
+  --text-caption: 0.8125rem;  /* 13 — metadata. The floor.    */
 }
 
 /* Line heights are unitless: they multiply against whatever size the
@@ -616,10 +625,11 @@ input, textarea, select { font-size: var(--text-body); }
 
   notes: {
     tips: [
-      'The quickest audit in the codebase: grep for font-size values under 0.75rem, and for any font-size inside a max-width media query. Those two searches find almost every violation of this page.',
+      'The quickest audit in the codebase: grep for font-size values under 0.8125rem, and for any font-size inside a max-width media query. Those two searches find almost every violation of this page.',
       'When a string only fits at 11px, the string is the problem. Shorten the label, widen the column, or wrap — three fixes that cost nothing, against one that costs a reader.',
       'Raising a size usually means raising the box around it too. A 15px label needs a 32px row; dropping it into a 24px row trades one readability problem for another.',
       'Test with the browser text size at 20px, not just at 200% zoom. They are different settings, and only one of them exposes px font sizes.',
+      'In a native iPhone app, use the system text styles instead of this scale: body is 17 points, and nothing goes under 11.',
     ],
     performance: [
       'Larger type costs nothing to render. It costs layout — fewer rows above the fold — which is a design decision, not a performance one.',
@@ -629,7 +639,7 @@ input, textarea, select { font-size: var(--text-body); }
     mistakes: [
       'Shrinking type at a mobile breakpoint to keep a desktop layout intact. The layout was the thing that was supposed to change.',
       'Setting font-size in px, which overrides the reader’s browser setting — the most common accessibility defect in shipped design systems.',
-      'Treating 12px as a general small size rather than as the floor for metadata. It is the last step, not a spare one.',
+      'Treating 13px as a general small size rather than as the floor for metadata. It is the last step, not a spare one.',
       'Using user-scalable=no in the viewport meta to stop iOS zooming a 14px input. Fix the input size; disabling pinch zoom takes the workaround away from the reader too.',
     ],
     realWorld: [
@@ -639,4 +649,9 @@ input, textarea, select { font-size: var(--text-body); }
       'When a stakeholder asks for more on the screen, offer fewer columns or a denser layout first. "We will shrink the text" is the answer that sounds cheapest and is not.',
     ],
   },
+
+  sources: [
+    { name: 'W3C: resize text', url: 'https://www.w3.org/WAI/WCAG22/Understanding/resize-text.html' },
+    { name: 'Apple: typography', url: 'https://developer.apple.com/design/human-interface-guidelines/typography' },
+  ],
 })

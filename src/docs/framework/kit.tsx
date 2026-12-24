@@ -94,7 +94,7 @@ export function Cell({
           {label && (
             <span className="text-overline uppercase text-[var(--ds-fg-secondary)]">{label}</span>
           )}
-          {/* 12px, the floor of the scale — see Readable Type. A specimen's
+          {/* 13px, the floor of the scale — see Readable Type. A specimen's
               caption is metadata, which is what that step is for. */}
           {sub && <span className="text-caption text-[var(--ds-fg-muted)]">{sub}</span>}
         </div>
@@ -152,8 +152,8 @@ export function Swatch({
     >
       <span className={cn('block w-full', h)} style={{ background: value }} />
       <span className="flex flex-col gap-0.5 bg-[var(--ds-surface)] px-2.5 py-2">
-        <span className="font-mono text-[11px] text-[var(--ds-fg)]">{name}</span>
-        <span className="flex items-center gap-1 font-mono text-[10px] uppercase text-[var(--ds-fg-muted)]">
+        <span className="font-mono text-[13px] text-[var(--ds-fg)]">{name}</span>
+        <span className="flex items-center gap-1 font-mono text-[13px] uppercase text-[var(--ds-fg-muted)]">
           {copied ? (
             <>
               <Check size={10} className="text-[var(--ds-success-text)]" /> copied
@@ -162,7 +162,7 @@ export function Swatch({
             value
           )}
         </span>
-        {note && <span className="text-[10px] text-[var(--ds-fg-muted)]">{note}</span>}
+        {note && <span className="text-[13px] text-[var(--ds-fg-muted)]">{note}</span>}
       </span>
     </button>
   )
@@ -172,10 +172,10 @@ export function Swatch({
 export function SpaceBar({ px, name }: { px: number; name: string }) {
   return (
     <div className="flex items-center gap-3">
-      <span className="w-16 shrink-0 font-mono text-[11px] text-[var(--ds-fg-secondary)]">
+      <span className="w-16 shrink-0 font-mono text-[13px] text-[var(--ds-fg-secondary)]">
         {name}
       </span>
-      <span className="w-12 shrink-0 font-mono text-[11px] tabular-nums text-[var(--ds-fg-muted)]">
+      <span className="w-12 shrink-0 font-mono text-[13px] tabular-nums text-[var(--ds-fg-muted)]">
         {px}px
       </span>
       <span
@@ -207,7 +207,7 @@ export function Marker({
     <span
       aria-hidden
       className={cn(
-        'grid h-[18px] w-[18px] place-items-center rounded-full text-[10px] font-bold text-[var(--ds-canvas)] shadow-e1',
+        'grid h-[18px] w-[18px] place-items-center rounded-full text-[13px] font-bold text-[var(--ds-canvas)] shadow-e1',
         bg,
         className,
       )}

@@ -513,7 +513,7 @@ export default defineDoc({
       title: 'Give the whole tree one tab stop',
       why: 'Roving tabindex is what makes a 400-node tree passable. Without it the tree is a wall a keyboard user has to tab through to reach anything after it.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           role="tree" · focused.tabIndex = 0
           <br />
           everything else = −1
@@ -536,7 +536,7 @@ export default defineDoc({
       title: 'Support typeahead',
       why: 'Typing "b" jumping to Button.tsx is the difference between a usable tree and a theoretical one. It comes almost free with the roving focus you already built.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           key “b” → next node starting with b
         </code>
       ),
@@ -545,7 +545,7 @@ export default defineDoc({
       title: 'Persist the expanded set',
       why: 'A tree that collapses on every navigation makes the user rebuild their context each time. Store the open node ids, not the whole tree.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           usePersistentState('tree:open', ['src', 'ui'])
         </code>
       ),

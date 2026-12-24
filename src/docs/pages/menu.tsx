@@ -470,7 +470,7 @@ export default defineDoc({
       title: 'Name the trigger after what it acts on',
       why: '"More actions for api-gateway" is navigable in a forty-row table. Forty buttons called "More options" are forty identical announcements with no way to tell them apart.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           aria-label="More actions for api-gateway"
         </code>
       ),
@@ -511,10 +511,14 @@ export default defineDoc({
       title: 'Return focus to the trigger on close',
       why: 'A keyboard user who presses Esc must land back on the button they opened. Dropping focus to the body sends them to the top of the page.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           onClose → triggerRef.current?.focus()
         </code>
       ),
+    },
+    {
+      title: 'Keep right-click menus short and never essential',
+      why: 'Show only what applies to this item, the likeliest first and Delete last. Every action in it also exists somewhere people can see.',
     },
   ],
 
@@ -777,7 +781,7 @@ export default defineDoc({
       'Cap a menu at about eight items. Past that it is a list that needs search, or a panel that needs sections with headings.',
       'Lead every label with a verb. "Delete project" scans and sorts better than "Project deletion", and it reads correctly when announced.',
       'Keep the item order stable across rows and states. Users learn "Delete is at the bottom" in one session and rely on it forever.',
-      'Disable rather than remove unavailable items, and explain why in the row. An item that vanishes moves everything below it while the pointer is in flight.',
+      'Disable rather than remove unavailable items, and explain why in the row. An item that vanishes moves everything below it while the pointer is in flight. A right-click menu is the exception: leave out what does not apply.',
       'On mobile, promote a long menu into a bottom Drawer. A floating panel near the top of a phone screen is outside the thumb zone entirely.',
     ],
     performance: [
@@ -802,4 +806,8 @@ export default defineDoc({
       'If a menu item is used constantly, that is the signal to promote it to a real button. The menu is the staging area, not the destination.',
     ],
   },
+
+  sources: [
+    { name: 'Apple: context menus', url: 'https://developer.apple.com/design/human-interface-guidelines/context-menus' },
+  ],
 })

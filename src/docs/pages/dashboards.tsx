@@ -329,7 +329,7 @@ function KanbanShell() {
           >
             <Row className="justify-between">
               <span className="text-overline uppercase text-[var(--ds-fg-muted)]">{c.title}</span>
-              <span className="font-mono text-[10px] text-[var(--ds-fg-disabled)]">
+              <span className="font-mono text-[13px] text-[var(--ds-fg-disabled)]">
                 {c.cards.length}
               </span>
             </Row>
@@ -645,7 +645,7 @@ export default defineDoc({
         id: 'settings',
         title: 'Settings — configuring',
         description:
-          'A narrow column against a section list. No Save button: each control commits on change, because people flip one switch and leave.',
+          'A narrow column against a section list. Switches save as they are flipped. Anything typed or picked gets a Save button.',
         render: (
           <PreviewStage center={false} minHeight={0} allowResize={false}>
             <SettingsShell />

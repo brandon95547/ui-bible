@@ -264,7 +264,7 @@ function InspectorOverlay({ onClose }: { onClose: () => void }) {
           )}
           {/* dimension pill */}
           <div
-            className="absolute rounded-[4px] bg-[var(--ds-accent)] px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white shadow-e2 tabular-nums"
+            className="absolute rounded-[4px] bg-[var(--ds-accent)] px-1.5 py-0.5 font-mono text-[13px] font-semibold text-white shadow-e2 tabular-nums"
             style={{
               left: r.left,
               top: r.top > 26 ? r.top - 22 : r.bottom + 6,
@@ -288,7 +288,7 @@ function InspectorOverlay({ onClose }: { onClose: () => void }) {
       >
         <div className="flex items-center gap-2 border-b border-[var(--ds-border-subtle)] px-3 py-2">
           <Crosshair size={13} className="text-[var(--ds-accent)]" />
-          <span className="flex-1 truncate font-mono text-[11px] font-medium text-[var(--ds-fg)]">
+          <span className="flex-1 truncate font-mono text-[13px] font-medium text-[var(--ds-fg)]">
             {m?.name ?? `<${m?.tag ?? '—'}>`}
           </span>
           <button
@@ -367,7 +367,7 @@ function InspectorOverlay({ onClose }: { onClose: () => void }) {
                     {m.tokens.map((t) => (
                       <span
                         key={t}
-                        className="rounded-[4px] border border-[var(--ds-accent-border)] bg-[var(--ds-accent-subtle)] px-1.5 py-0.5 font-mono text-[10px] text-[var(--ds-accent-text)]"
+                        className="rounded-[4px] border border-[var(--ds-accent-border)] bg-[var(--ds-accent-subtle)] px-1.5 py-0.5 font-mono text-[13px] text-[var(--ds-accent-text)]"
                       >
                         {t}
                       </span>
@@ -378,7 +378,7 @@ function InspectorOverlay({ onClose }: { onClose: () => void }) {
 
               {m.why && (
                 <Group title="Why this value">
-                  <p className="px-3 pb-2.5 text-[11px] leading-relaxed text-[var(--ds-fg-secondary)]">
+                  <p className="px-3 pb-2.5 text-[13px] leading-relaxed text-[var(--ds-fg-secondary)]">
                     {m.why}
                   </p>
                 </Group>
@@ -386,7 +386,7 @@ function InspectorOverlay({ onClose }: { onClose: () => void }) {
 
               {m.a11yNote && (
                 <Group title="Accessibility">
-                  <p className="px-3 pb-2.5 text-[11px] leading-relaxed text-[var(--ds-fg-secondary)]">
+                  <p className="px-3 pb-2.5 text-[13px] leading-relaxed text-[var(--ds-fg-secondary)]">
                     {m.a11yNote}
                   </p>
                 </Group>
@@ -395,7 +395,7 @@ function InspectorOverlay({ onClose }: { onClose: () => void }) {
           )}
         </div>
 
-        <div className="flex items-center gap-2 border-t border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] px-3 py-1.5 text-[10px] text-[var(--ds-fg-muted)]">
+        <div className="flex items-center gap-2 border-t border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] px-3 py-1.5 text-[13px] text-[var(--ds-fg-muted)]">
           <span>Click = freeze</span>
           <span aria-hidden>·</span>
           <span>Esc = exit</span>
@@ -419,7 +419,7 @@ function shortShadow(s: string) {
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section className="border-b border-[var(--ds-border-subtle)] last:border-0">
-      <h4 className="px-3 pb-1 pt-2.5 text-[10px] font-semibold uppercase tracking-wider text-[var(--ds-fg-muted)]">
+      <h4 className="px-3 pb-1 pt-2.5 text-[13px] font-semibold uppercase tracking-wider text-[var(--ds-fg-muted)]">
         {title}
       </h4>
       {children}
@@ -440,14 +440,14 @@ function Row({
 }) {
   return (
     <div className="flex items-center gap-2 px-3 py-[3px]">
-      <span className="w-[74px] shrink-0 text-[11px] text-[var(--ds-fg-muted)]">{k}</span>
+      <span className="w-[74px] shrink-0 text-[13px] text-[var(--ds-fg-muted)]">{k}</span>
       {swatch && (
         <span
           className="h-3 w-3 shrink-0 rounded-[3px] ring-1 ring-inset ring-[var(--ds-border)]"
           style={{ background: swatch }}
         />
       )}
-      <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-[var(--ds-fg-secondary)]">
+      <span className="min-w-0 flex-1 truncate font-mono text-[13px] text-[var(--ds-fg-secondary)]">
         {v}
       </span>
       {badge && (

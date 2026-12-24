@@ -675,27 +675,27 @@
   --text-label-sm--letter-spacing: 0;
   --text-label-sm--font-weight: 500;
 
-  --text-label-xs: 0.75rem; /* 12 / 14 */
-  --text-label-xs--line-height: 1.1667;
+  --text-label-xs: 0.8125rem; /* 13 */
+  --text-label-xs--line-height: 1.2308;
   --text-label-xs--letter-spacing: 0;
   --text-label-xs--font-weight: 500;
 
-  --text-caption: 0.75rem; /* 12 / 16 */
-  --text-caption--line-height: 1.3333;
+  --text-caption: 0.8125rem; /* 13 */
+  --text-caption--line-height: 1.3846;
   --text-caption--letter-spacing: 0;
 
   /* Badges, tags and counts: Suno sets these at 10–11px; the floor puts them
-     at 12. Uppercase is the badge's choice, not the token's. */
-  --text-badge: 0.75rem; /* 12 / 15 */
-  --text-badge--line-height: 1.25;
+     at 13. Uppercase is the badge's choice, not the token's. */
+  --text-badge: 0.8125rem; /* 13 */
+  --text-badge--line-height: 1.2308;
   --text-badge--letter-spacing: 0;
   --text-badge--font-weight: 500;
 
-  /* 12px is the floor of the whole scale, and an eyebrow set in caps needs it
+  /* 13px is the floor of the whole scale, and an eyebrow set in caps needs it
      more than most: uppercase strips the ascenders and descenders the eye reads
      word shapes by, so 11px caps are effectively smaller than 11px again. */
-  --text-overline: 0.75rem; /* 12 */
-  --text-overline--line-height: 1.25;
+  --text-overline: 0.8125rem; /* 13 */
+  --text-overline--line-height: 1.2308;
   --text-overline--letter-spacing: 0.09em;
   --text-overline--font-weight: 500;
 

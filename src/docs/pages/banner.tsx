@@ -393,6 +393,10 @@ export default defineDoc({
         </Stack>
       ),
     },
+    {
+      title: 'Put the most severe first',
+      why: 'Error, warning, success, information. Two banners are already too many; combine them if you can.',
+    },
   ],
 
   dont: [
@@ -436,7 +440,7 @@ export default defineDoc({
       title: 'Do not use role="alert" for non-urgent messages',
       why: 'role="alert" interrupts a screen reader mid-sentence. Using it for a success message makes the product hostile to listen to.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           &lt;div role="alert"&gt;Saved successfully&lt;/div&gt;
         </code>
       ),
@@ -600,7 +604,7 @@ async function onSubmit(e) {
       'Give dismissals a lifetime. "Do not show again" belongs in preferences; a session dismissal that reappears tomorrow is usually the right default.',
     ],
     performance: [
-      'An alert inserted at the top of a page shifts everything below it. Reserve the space or animate it in, or you get a large cumulative layout shift score.',
+      'An alert inserted at the top of a page shifts everything below it. Reserve its space or lay it over the page. Animating its height still moves everything below.',
       'Do not poll for conditions on an interval just to keep an alert current. Push the state change and re-render once.',
       'A live region that re-renders on every keystroke floods the screen-reader queue. Debounce anything driven by input.',
     ],

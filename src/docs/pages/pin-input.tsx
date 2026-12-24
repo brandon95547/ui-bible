@@ -94,7 +94,7 @@ function PinInput({
             }}
             onFocus={(e) => e.target.select()}
             className={cn(
-              'rounded-[var(--radius-md)] border bg-[var(--ds-surface-inset)] text-center font-mono tabular-nums text-[var(--ds-fg)]',
+              'min-w-0 rounded-[var(--radius-md)] border bg-[var(--ds-surface-inset)] text-center font-mono tabular-nums text-[var(--ds-fg)]',
               'transition-[border-color,box-shadow] duration-[120ms]',
               'focus:border-[var(--ds-accent)] focus:shadow-[0_0_0_3px_var(--ds-accent-subtle)] focus:outline-none',
               'disabled:text-[var(--ds-fg-disabled)]',
@@ -421,7 +421,7 @@ export default defineDoc({
       title: 'Make paste fill every box',
       why: 'Users copy the code from an SMS or an email. Filling only the focused box breaks the primary path and fails silently.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           onPaste → digits.slice(0, length) → fill all
         </code>
       ),
@@ -430,7 +430,7 @@ export default defineDoc({
       title: 'Put autocomplete="one-time-code" on the first box only',
       why: 'It is what makes iOS and Android offer the code above the keyboard. On every box, the platform fills each one with the whole code.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">box[0] → one-time-code</span>
           <span className="text-[var(--ds-fg-muted)]">box[1..n] → off</span>
         </Stack>
@@ -451,7 +451,7 @@ export default defineDoc({
       title: 'Submit automatically when the last digit lands',
       why: 'The user has nothing left to decide. A Verify button after the sixth digit is a click that exists only because the form was not paying attention.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           if (code.length === length) verify(code)
         </code>
       ),

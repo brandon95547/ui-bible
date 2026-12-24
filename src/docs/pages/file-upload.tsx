@@ -437,7 +437,7 @@ export default defineDoc({
       {
         n: 3,
         label: 'Constraints line',
-        value: '12px, muted, always visible',
+        value: '13px, muted, always visible',
         kind: 'type',
         note: 'Accepted types and the size limit. It is the difference between a rejection the user could have avoided and one they could not.',
       },
@@ -501,7 +501,7 @@ export default defineDoc({
       title: 'Validate before a byte is sent',
       why: 'Size and type are known at selection. Uploading 48 MB to be told the limit is 10 MB spends a minute of the user’s time and their data on an avoidable error.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           if (file.size &gt; maxSize) reject(file, 'Larger than 10 MB')
         </code>
       ),
@@ -510,7 +510,7 @@ export default defineDoc({
       title: 'Make the zone a label around a real file input',
       why: 'Click, keyboard and the platform picker all work with no JavaScript. Drag-and-drop is then an enhancement rather than the only way in.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;label&gt;&lt;input type="file" class="sr-only" /&gt;…&lt;/label&gt;
         </code>
       ),
@@ -571,7 +571,7 @@ export default defineDoc({
       title: 'Do not rely on the accept attribute for validation',
       why: 'It filters the picker and nothing else. Drag-and-drop bypasses it entirely, and so does anyone who switches the picker to “All files”.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           accept="image/png" → drag a .exe → accepted
         </code>
       ),

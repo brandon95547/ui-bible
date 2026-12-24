@@ -32,7 +32,7 @@ export function CodeBlock({
         <div className="flex items-center gap-2 border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] px-3 py-1.5">
           <span className="flex items-center gap-2 text-overline uppercase text-[var(--ds-fg-muted)]">
             {filename ? (
-              <span className="font-mono text-[11px] normal-case tracking-normal text-[var(--ds-fg-secondary)]">
+              <span className="font-mono text-[13px] normal-case tracking-normal text-[var(--ds-fg-secondary)]">
                 {filename}
               </span>
             ) : (

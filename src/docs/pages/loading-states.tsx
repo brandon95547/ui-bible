@@ -270,7 +270,7 @@ export default defineDoc({
           'Duration down, scope across. Almost every loading decision in a product is one of these six cells.',
         render: (
           <PreviewStage center={false} minHeight={0} allowResize={false}>
-            <div className="w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
+            <div className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
               <table className="w-full border-collapse text-body-sm">
                 <thead>
                   <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
@@ -287,7 +287,7 @@ export default defineDoc({
                     ['> 10s', 'Background job + notification', 'Progress surface, let the user leave'],
                   ].map(([d, small, large]) => (
                     <tr key={d} className="border-b border-[var(--ds-border-subtle)] last:border-0">
-                      <td className="px-3 py-2.5 font-mono text-[11.5px] tabular-nums text-[var(--ds-accent-text)]">{d}</td>
+                      <td className="px-3 py-2.5 font-mono text-[13px] tabular-nums text-[var(--ds-accent-text)]">{d}</td>
                       <td className="px-3 py-2.5 text-[var(--ds-fg-secondary)]">{small}</td>
                       <td className="px-3 py-2.5 text-[var(--ds-fg-muted)]">{large}</td>
                     </tr>
@@ -437,12 +437,29 @@ export default defineDoc({
     { name: 'Bar', height: '2px', use: 'Pinned to the top of a table or the page during a background refresh.' },
   ],
 
+  tables: [
+    {
+      id: 'how-long',
+      title: 'Choose by how long it takes',
+      description: 'One ladder, from nothing to a job that runs on its own.',
+      columns: ['Expected wait', 'Show', 'Say'],
+      rows: [
+        ['Under 0.2 seconds', 'Nothing. The result is the feedback.', 'Nothing'],
+        ['0.2 to 1 second', 'The pressed button’s own spinner', 'Nothing'],
+        ['1 to 3 seconds', 'A skeleton for a page or list, a spinner for one part', 'What is loading, by name'],
+        ['3 to 10 seconds', 'A bar, measured if you can', 'How far along: 4 of 12 files'],
+        ['Over 10 seconds', 'A job that runs in the background', 'That they can leave, and how they will know'],
+        ['Longer than usual', 'The same, with a new line of text after about 8 seconds', 'That it is still working, and a way to cancel'],
+      ],
+    },
+  ],
+
   do: [
     {
       title: 'Delay the indicator by 200ms',
       why: 'Most requests resolve faster than that. The delay costs nothing on slow responses and removes the flash on fast ones, which is what makes an app feel stable.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           const t = setTimeout(() =&gt; setBusy(true), 200)
           <br />
           return () =&gt; clearTimeout(t)
@@ -473,6 +490,14 @@ export default defineDoc({
       title: 'Be optimistic when success is likely and cheap to undo',
       why: 'Adding a tag, toggling a favorite, sending a message — show it immediately and reconcile after. The interface stops having a latency at all.',
       render: <OptimisticDemo />,
+    },
+    {
+      title: 'Hold the space for anything that arrives late',
+      why: 'Embeds, banners and slow panels push the page under a finger. Reserve a height from the first paint, and keep it if nothing comes. Aim for a layout shift score of 0.1 or less.',
+    },
+    {
+      title: 'Name what is happening',
+      why: '“Uploading 6 photos”, then “6 photos uploaded”. The words are the only part of a spinner that says anything.',
     },
   ],
 
@@ -676,6 +701,12 @@ async function addTag(tag: string) {
       'For anything over ten seconds, send a notification on completion and let the user leave. Holding the tab open is not a safety measure, it is a design failure.',
     ],
   },
+
+  sources: [
+    { name: 'Primer: loading', url: 'https://primer.style/product/ui-patterns/loading/' },
+    { name: 'Fluent: waiting', url: 'https://fluent2.microsoft.design/wait-ux' },
+    { name: 'web.dev: layout shift', url: 'https://web.dev/articles/optimize-cls' },
+  ],
 })
 
 function ButtonStates() {

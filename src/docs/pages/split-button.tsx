@@ -369,7 +369,7 @@ export default defineDoc({
       title: 'Give the chevron half its own accessible name',
       why: '"More deploy options" ties the two halves together for a screen-reader user. A bare "Toggle" or an unnamed button leaves them with an unexplained control immediately after the action.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           aria-label="More deploy options"
           <br />
           aria-haspopup="menu" aria-expanded="false"

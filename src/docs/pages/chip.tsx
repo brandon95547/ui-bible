@@ -348,7 +348,7 @@ export default defineDoc({
   ],
 
   sizes: [
-    { name: 'Small', height: '24px', padding: '0 8px', radius: 'full', icon: '12px', type: '12px', touch: '44px (padded)', use: 'Inside inputs as tokens, and in dense table toolbars.' },
+    { name: 'Small', height: '24px', padding: '0 8px', radius: 'full', icon: '12px', type: '13px', touch: '44px (padded)', use: 'Inside inputs as tokens, and in dense table toolbars.' },
     { name: 'Medium', height: '28px', padding: '0 10px', radius: 'full', icon: '13px', type: '15px', touch: '44px (padded)', use: 'The default. Filter bars and applied-filter rows.' },
     { name: 'With remove', height: '28px', padding: '0 4px 0 10px', gap: '6px', use: 'Right padding drops to make room for the 18px remove button.' },
     { name: 'With avatar', height: '28px', padding: '0 10px 0 6px', gap: '6px', use: 'Left padding drops so the 20px avatar sits flush inside the pill.' },
@@ -382,7 +382,7 @@ export default defineDoc({
       title: 'Support Backspace in chip inputs',
       why: 'Every user has learned this from email "To" fields. It costs three lines and its absence is felt immediately, even by people who cannot say what is wrong.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           if (e.key === 'Backspace' &amp;&amp; draft === '')
           <br />
           &nbsp;&nbsp;removeLast()

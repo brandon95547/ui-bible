@@ -897,7 +897,7 @@ export default defineDoc({
     { name: 'Bars (row)', minWidth: '48', maxWidth: '72', use: 'Roughly one per 3–4px of width. Fewer at narrow widths, never more.' },
     { name: 'Bars (full)', minWidth: '96', maxWidth: '120', use: 'Enough to resolve a phrase; more is a smear at any realistic width.' },
     { name: 'Play button', height: '28px row · 48px full', use: 'Filled with the accent. It is the only affordance that is never ambiguous.' },
-    { name: 'Time', type: '12px', minWidth: '36px row · none full', use: 'Fixed width in a row so the waveform does not resize as the clock counts.' },
+    { name: 'Time', type: '13px', minWidth: '36px row · none full', use: 'Fixed width in a row so the waveform does not resize as the clock counts.' },
   ],
 
   do: [
@@ -910,7 +910,7 @@ export default defineDoc({
       title: 'Name the track in every label',
       why: 'Forty buttons that all announce "Play" are forty identical rows to a screen reader. "Play Arthur" is the row.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           aria-label="Play Arthur"
           <br />
           aria-valuetext="0:42 of 3:34"
@@ -921,7 +921,7 @@ export default defineDoc({
       title: 'Make the waveform a real slider',
       why: 'A canvas cannot take focus and has no value. role="slider" with arrow keys is what stops the scrubber being mouse-only.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           role="slider" tabindex="0"
           <br />← → ±5s · ⇧ ±30s · Home / End
         </code>
@@ -931,7 +931,7 @@ export default defineDoc({
       title: 'Stop the others when one starts',
       why: 'Two clips over each other is never intended, and a list makes it one click away. Keep the registry in the component, not in each list.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           players.forEach(p =&gt; p !== active &amp;&amp; p.pause())
         </code>
       ),
@@ -943,7 +943,7 @@ export default defineDoc({
       title: 'Do not decode every row on page load',
       why: 'Peaks require the whole file. Forty three-megabyte tracks is a hundred megabytes fetched to draw pictures nobody has looked at yet.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           rows.forEach(r =&gt; decodeAudioData(r)) → 120 MB
         </code>
       ),
@@ -982,7 +982,7 @@ export default defineDoc({
       title: 'Do not block play on the waveform',
       why: 'Peaks are decoration for the first second and content afterward. A play button that waits for a decode is a player that feels broken on a slow connection.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           await peaks; audio.play()  → 3s of nothing
         </code>
       ),
@@ -1136,7 +1136,7 @@ for (const [id, p] of players) if (!visible.has(id)) { p.destroy(); players.dele
   flex: 0 0 auto;
   min-inline-size: 36px;
   text-align: end;
-  font-size: 0.75rem;
+  font-size: 0.8125rem;
   font-variant-numeric: tabular-nums;
   color: var(--ds-fg-muted);
 }

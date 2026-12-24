@@ -198,10 +198,10 @@ function NonModalDiagram({ modal }: { modal?: boolean }) {
       </div>
       {modal && <span className="absolute inset-0 bg-[var(--ds-layer-scrim)]" aria-hidden />}
       <div className="absolute inset-y-0 right-0 w-[46%] border-l border-[var(--ds-border)] bg-[var(--ds-surface-overlay)] p-2.5 shadow-e4">
-        <span className="text-[10px] font-semibold text-[var(--ds-fg)]">
+        <span className="text-[13px] font-semibold text-[var(--ds-fg)]">
           {modal ? 'Drawer' : 'Sidebar'}
         </span>
-        <p className="mt-1 text-[10px] leading-snug text-[var(--ds-fg-muted)]">
+        <p className="mt-1 text-[13px] leading-snug text-[var(--ds-fg-muted)]">
           {modal ? 'Scrim, focus trapped' : 'No scrim, page stays live'}
         </p>
       </div>
@@ -379,7 +379,7 @@ export default defineDoc({
               ].map((s) => (
                 <Stack key={s.label} gap="xs" className="items-center">
                   <MiniPanel width={s.w} />
-                  <span className="font-mono text-[10px] text-[var(--ds-fg-muted)]">{s.label}</span>
+                  <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">{s.label}</span>
                 </Stack>
               ))}
             </div>
@@ -430,7 +430,7 @@ export default defineDoc({
           <div className="flex items-start justify-between gap-2 border-b border-[var(--ds-border-subtle)] px-3.5 py-3">
             <div>
               <div className="text-label text-[var(--ds-fg)]">api-gateway</div>
-              <div className="text-[10px] text-[var(--ds-fg-muted)]">Deployment settings</div>
+              <div className="text-[13px] text-[var(--ds-fg-muted)]">Deployment settings</div>
             </div>
             <span className="grid h-6 w-6 place-items-center rounded-[var(--radius-sm)] text-[var(--ds-fg-muted)]">
               ✕
@@ -556,10 +556,27 @@ export default defineDoc({
     {
       name: 'Mobile',
       maxWidth: '100vw − 2rem',
-      use: 'Below 640px it fills the viewport. Keep the 2rem gutter — full-bleed reads as navigation, not as an overlay.',
+      use: 'Navigation drawers only, below 640px. Keep the 2rem gutter. Tasks and filters use a bottom sheet instead.',
     },
     { name: 'Header', height: '56px', padding: '16px 20px', use: 'Title, description, close.' },
     { name: 'Footer', height: '60px', padding: '14px 20px', use: 'Right-aligned actions.' },
+  ],
+
+  tables: [
+    {
+      id: 'bottom-sheet',
+      title: 'How a bottom sheet behaves',
+      description: 'The phone form of a drawer.',
+      columns: ['Part', 'Rule'],
+      rows: [
+        ['Height', 'As tall as its content, or two stops: half and full.'],
+        ['Handle', 'Shown when it can resize. Tapping it steps between the two, for people who cannot drag.'],
+        ['Top bar', 'Cancel on the left, title, Done on the right.'],
+        ['Closing', 'Swipe down, tap outside, or press Cancel. Ask first if work would be lost.'],
+        ['Width', '640px at most, centered, on anything wider than a phone.'],
+        ['How many', 'One at a time.'],
+      ],
+    },
   ],
 
   do: [
@@ -906,4 +923,8 @@ const Panel = isPhone ? BottomSheet : Drawer`,
       'If your drawer has grown its own tabs, that is the signal it has become a page. Tabs inside an edge panel put two navigation systems in one 26rem column.',
     ],
   },
+
+  sources: [
+    { name: 'Apple: sheets', url: 'https://developer.apple.com/design/human-interface-guidelines/sheets' },
+  ],
 })

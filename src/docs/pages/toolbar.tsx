@@ -529,7 +529,7 @@ export default defineDoc({
       title: 'Give the strip one tab stop',
       why: 'This is the whole pattern. Roving tabindex means Tab crosses twelve controls in one press; without it a keyboard user pays twelve presses every time they pass the toolbar.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           role="toolbar" aria-orientation="horizontal"
           <br />
           first.tabIndex = 0 · rest.tabIndex = −1
@@ -565,10 +565,14 @@ export default defineDoc({
       title: 'Name every icon-only control',
       why: 'A tooltip is a supplement to an accessible name, not a substitute. It never appears for a screen reader and it never appears on touch.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;button aria-label="Bold" aria-pressed="true"&gt;
         </code>
       ),
+    },
+    {
+      title: 'Lay it out in three zones',
+      why: 'Left: back and title. Middle: the common tools. Right: search, More, then the one main action. The right side is what stays when space runs out.',
     },
   ],
 
@@ -824,4 +828,8 @@ const overflow = CONTROLS.filter((c) => c.priority > level)`,
       'Anything used more than roughly once a session deserves a shortcut, and the toolbar is where users discover it. The tooltip is doing double duty as documentation.',
     ],
   },
+
+  sources: [
+    { name: 'Apple: toolbars', url: 'https://developer.apple.com/design/human-interface-guidelines/toolbars' },
+  ],
 })

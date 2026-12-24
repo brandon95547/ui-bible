@@ -468,7 +468,7 @@ export default defineDoc({
       title: 'Label the group, not just the buttons',
       why: '<code>aria-label="Export format"</code> on the container turns three unrelated announcements into one coherent set. Without it a screen-reader user hears "CSV, button" with no idea what CSV applies to.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;div role="group" aria-label="Export format"&gt;
         </code>
       ),

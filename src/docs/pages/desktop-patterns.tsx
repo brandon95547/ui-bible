@@ -96,7 +96,7 @@ function MasterDetail({
               >
                 {m.from}
               </span>
-              <span className="shrink-0 font-mono text-[10px] text-[var(--ds-fg-muted)]">
+              <span className="shrink-0 font-mono text-[13px] text-[var(--ds-fg-muted)]">
                 {m.time}
               </span>
             </div>
@@ -172,7 +172,7 @@ function SplitView() {
         <span className="text-overline uppercase text-[var(--ds-fg-muted)]">Editor</span>
         {['# Postmortem', '', '## Timeline', '14:02 — index deployed', '14:03 — p95 recovered'].map(
           (l, i) => (
-            <span key={i} className="font-mono text-[11px] text-[var(--ds-fg-secondary)]">
+            <span key={i} className="font-mono text-[13px] text-[var(--ds-fg-secondary)]">
               {l || ' '}
             </span>
           ),
@@ -592,7 +592,7 @@ export default defineDoc({
         label: 'Hover actions',
         value: 'revealed on hover and focus-within',
         kind: 'motion',
-        note: 'Both, always. Hover alone hides them from every keyboard user and from touch entirely.',
+        note: 'Both, always, and only in dense tools people use every day. An admin table shows its actions all the time. Hover alone hides them from keyboard users and from touch entirely.',
       },
       {
         n: 6,
@@ -656,7 +656,7 @@ export default defineDoc({
       title: 'Reveal on hover and focus-within',
       why: 'Hover-only actions do not exist for keyboard users. One extra selector makes the same row work for everyone.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           .row:hover .actions, .row:focus-within .actions
         </code>
       ),
@@ -700,6 +700,14 @@ export default defineDoc({
         </span>
       ),
     },
+    {
+      title: 'Name what Undo will undo',
+      why: '“Undo move”, not “Undo”. Bring the result into view, and treat a run of tiny changes as one step.',
+    },
+    {
+      title: 'Keep the open item when the window changes',
+      why: 'Narrowing keeps the item and hides the list. Widening brings the list back with that item marked.',
+    },
   ],
 
   dont: [
@@ -725,7 +733,7 @@ export default defineDoc({
       title: 'Do not shrink type for density',
       why: 'Compact is about padding. Dropping to 11px body text to fit two more rows fails contrast at a glance and hurts precisely the people who use the screen most.',
       render: (
-        <span className="block w-32 rounded-[var(--radius-sm)] border border-[var(--ds-danger-border)] px-2 py-1 text-[10px] text-[var(--ds-fg-muted)]">
+        <span className="block w-32 rounded-[var(--radius-sm)] border border-[var(--ds-danger-border)] px-2 py-1 text-[13px] text-[var(--ds-fg-muted)]">
           Grace Hopper · 10px
         </span>
       ),
@@ -966,4 +974,9 @@ useEffect(() => {
       'Master–detail is worth building even when a table with a modal would ship sooner. The queue-keeping-its-place property is the entire value, and a modal cannot have it.',
     ],
   },
+
+  sources: [
+    { name: 'Apple: undo and redo', url: 'https://developer.apple.com/design/human-interface-guidelines/undo-and-redo' },
+    { name: 'Android: canonical layouts', url: 'https://developer.android.com/develop/ui/compose/layouts/adaptive/canonical-layouts' },
+  ],
 })

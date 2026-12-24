@@ -506,7 +506,7 @@ export default defineDoc({
       title: 'Put a button inside a heading',
       why: 'The heading places the section in the document outline so it can be jumped to; the button carries aria-expanded. Neither substitutes for the other.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;h3&gt;&lt;button aria-expanded="true"
           <br />
           &nbsp;&nbsp;aria-controls="panel-1"&gt;…&lt;/button&gt;&lt;/h3&gt;

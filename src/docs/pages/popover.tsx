@@ -523,7 +523,7 @@ export default defineDoc({
       title: 'Return focus to the trigger on close',
       why: 'A keyboard user who presses Escape must land back on the control they opened. Dropping focus to the body sends them to the top of the page.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           onClose → triggerRef.current?.focus()
         </code>
       ),
@@ -556,7 +556,7 @@ export default defineDoc({
       title: 'Use aria-haspopup="dialog", not "menu"',
       why: 'The role sets the user’s expectation. Announcing a menu and then not providing arrow-key navigation is worse than announcing nothing.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           aria-haspopup="dialog" aria-expanded="true"
         </code>
       ),

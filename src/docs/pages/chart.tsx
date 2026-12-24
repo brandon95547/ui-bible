@@ -334,7 +334,7 @@ export default defineDoc({
                       className="block h-8 w-8 rounded-[var(--radius-sm)]"
                       style={{ background: `var(--p-viz-${i + 1})` }}
                     />
-                    <span className="font-mono text-[10px] text-[var(--ds-fg-muted)]">{i + 1}</span>
+                    <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">{i + 1}</span>
                   </Stack>
                 ))}
               </Row>
@@ -519,7 +519,7 @@ export default defineDoc({
       title: 'Validate the palette rather than eyeballing it',
       why: 'Color-vision separation is computable. Running the check on this system’s own tokens produced a hard ceiling that no amount of looking would have revealed.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">viz 1–4 · worst ΔE 9.2 · passes</span>
           <span className="text-[var(--ds-danger-text)]">viz 5↔6 · ΔE 2.7 deutan · fails</span>
         </Stack>
@@ -545,7 +545,7 @@ export default defineDoc({
       title: 'Offer the numbers as well as the picture',
       why: 'A table view is the accessible alternative, the print fallback and the way anyone copies the values. It costs a toggle.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           Chart · Table ← one toggle
         </code>
       ),
@@ -726,7 +726,7 @@ const indexed = rows.map((r) => ({
 
 .ds-chart .axis text {
   fill: var(--ds-fg-muted);
-  font-size: 10px;
+  font-size: 13px;
   font-variant-numeric: tabular-nums;   /* so the tick column never jitters */
 }
 
@@ -743,7 +743,7 @@ const indexed = rows.map((r) => ({
 /* Text wears ink tokens, never the series color — colored text at 9px
    rarely reaches its ratio. */
 .ds-chart .label,
-.ds-chart__legend { color: var(--ds-fg-secondary); font-size: 12px; }
+.ds-chart__legend { color: var(--ds-fg-secondary); font-size: 13px; }
 
 .ds-chart__legend span {
   inline-size: 8px;

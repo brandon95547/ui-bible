@@ -93,7 +93,7 @@ function Player({
               onClick={() => setMuted((m) => !m)}
               className="text-white hover:bg-white/15"
             />
-            <span className="font-mono text-[11px] tabular-nums text-white/80">
+            <span className="font-mono text-[13px] tabular-nums text-white/80">
               {String(Math.floor(progress * 214 / 60)).padStart(1, '0')}:
               {String(Math.floor((progress * 214) % 60)).padStart(2, '0')} / 3:34
             </span>
@@ -321,7 +321,7 @@ export default defineDoc({
               <Row gap="sm" align="center" className="w-full">
                 <IconButton size="sm" label="Play" icon={<Play />} className="text-white hover:bg-white/15" />
                 <IconButton size="sm" label="Mute" icon={<Volume2 />} className="text-white hover:bg-white/15" />
-                <span className="font-mono text-[11px] tabular-nums text-white/80">1:12 / 3:34</span>
+                <span className="font-mono text-[13px] tabular-nums text-white/80">1:12 / 3:34</span>
                 <span className="flex-1" />
                 <IconButton size="sm" label="Captions" icon={<Captions />} className="bg-white/20 text-white" />
                 <IconButton size="sm" label="Settings" icon={<Settings2 />} className="text-white hover:bg-white/15" />
@@ -387,7 +387,7 @@ export default defineDoc({
       {
         label: 'Time',
         render: (
-          <span className="font-mono text-[11px] tabular-nums text-white/80">1:12 / 3:34</span>
+          <span className="font-mono text-[13px] tabular-nums text-white/80">1:12 / 3:34</span>
         ),
       },
       {
@@ -487,7 +487,7 @@ export default defineDoc({
       title: 'Ship real captions',
       why: 'Required at level A for prerecorded video with audio, and used far beyond their original audience — open offices, trains, second languages.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;track kind="captions" srclang="en"
           <br />
           &nbsp;&nbsp;label="English" src="/v.vtt" default /&gt;
@@ -518,7 +518,7 @@ export default defineDoc({
       title: 'Respect prefers-reduced-motion',
       why: 'An autoplaying loop can trigger vestibular symptoms. Show the poster and let the user start it deliberately.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           @media (prefers-reduced-motion: reduce) {'{'}
           <br />
           &nbsp;&nbsp;video {'{'} display: none {'}'} .poster {'{'} display: block {'}'}
@@ -534,7 +534,7 @@ export default defineDoc({
       title: 'Do not autoplay with sound',
       why: 'Every browser blocks it, so the player appears broken rather than loud — and where it does play, it is the single most hostile thing a page can do.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           &lt;video autoplay&gt;  → blocked, shows a frozen frame
         </code>
       ),
@@ -750,6 +750,7 @@ video::-webkit-media-text-track-container { inset-block-end: 56px; }
       'Publish the transcript as a real page. It is indexable, translatable, and often the version people actually use.',
       'Never link a video as the only documentation of a process. Text can be searched, copied and followed at the reader’s pace.',
       'For short interaction demos, an optimized looping clip with no audio and no controls is often better as an animated image than as a video element.',
+      'Live video needs captions too, not only recorded video.',
     ],
     performance: [
       'preload="metadata" gets you the duration and the poster without downloading the file. preload="auto" on a page with several videos will saturate the connection.',

@@ -311,7 +311,7 @@ export default defineDoc({
       {
         n: 5,
         label: 'Label',
-        value: '12px, muted, centered',
+        value: '13px, muted, centered',
         kind: 'type',
         note: 'The line breaks around the label rather than running behind it. A label sitting on top of an unbroken rule reads as struck through.',
       },
@@ -339,7 +339,7 @@ export default defineDoc({
     { category: 'spacing', token: '--space-4', value: '16px', usedFor: 'Margin below — deliberately less' },
     { category: 'spacing', token: '--space-2', value: '8px', usedFor: 'Vertical divider inline margins' },
     { category: 'spacing', token: 'label gap', value: '12px', usedFor: 'Break in the rule either side of a label' },
-    { category: 'typography', token: '--text-caption', value: '12px', usedFor: 'Label' },
+    { category: 'typography', token: '--text-caption', value: '13px', usedFor: 'Label' },
     { category: 'radius', token: 'thickness', value: '1px', usedFor: 'Every divider, at every density — 2px is a border' },
   ],
 
@@ -377,7 +377,7 @@ export default defineDoc({
       title: 'Hide it from assistive tech when it is decorative',
       why: 'Most dividers convey nothing that spacing does not. Announcing "separator" a dozen times down a page is noise.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           &lt;hr aria-hidden="true" /&gt;
           <br />
           <span className="text-[var(--ds-fg-muted)]">role="separator" only when it groups</span>
@@ -569,7 +569,7 @@ export default defineDoc({
   background: none;
   block-size: auto;
   color: var(--ds-fg-muted);
-  font-size: 12px;
+  font-size: 13px;
 }
 .ds-divider--labeled::before,
 .ds-divider--labeled::after {

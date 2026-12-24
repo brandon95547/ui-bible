@@ -80,7 +80,7 @@ function StepsDemo() {
                 >
                   {i < step ? '✓' : i + 1}
                 </span>
-                <span className="text-[10px] text-[var(--ds-fg-muted)]">{s}</span>
+                <span className="text-[13px] text-[var(--ds-fg-muted)]">{s}</span>
               </div>
               {i < steps.length - 1 && (
                 <span className="mb-4 h-0.5 flex-1 overflow-hidden rounded-full bg-[var(--ds-layer-active)]">
@@ -216,7 +216,7 @@ export default defineDoc({
           'Which indicator to use is a function of duration, not of taste.',
         render: (
           <PreviewStage center={false} minHeight={0} allowResize={false}>
-            <div className="w-full overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
+            <div className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
               <table className="w-full border-collapse text-body-sm">
                 <tbody>
                   {[
@@ -226,7 +226,7 @@ export default defineDoc({
                     ['> 10s', 'Persistent surface, let them leave', 'People switch tabs. Do not hold the page hostage.'],
                   ].map(([t, what, why]) => (
                     <tr key={t} className="border-b border-[var(--ds-border-subtle)] last:border-0">
-                      <td className="w-28 px-3 py-2.5 font-mono text-[11.5px] tabular-nums text-[var(--ds-accent-text)]">{t}</td>
+                      <td className="w-28 px-3 py-2.5 font-mono text-[13px] tabular-nums text-[var(--ds-accent-text)]">{t}</td>
                       <td className="w-56 px-3 py-2.5 text-[var(--ds-fg)]">{what}</td>
                       <td className="px-3 py-2.5 text-[var(--ds-fg-muted)]">{why}</td>
                     </tr>
@@ -350,7 +350,7 @@ export default defineDoc({
       title: 'Delay the indicator by about 200ms',
       why: 'Most requests finish faster than that. Showing a spinner immediately means a flash on every fast response, which reads as instability rather than speed.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           const t = setTimeout(() =&gt; setBusy(true), 200)
           <br />
           return () =&gt; clearTimeout(t)
@@ -375,6 +375,10 @@ export default defineDoc({
           <Meter label="Seats" value={94} tone="warning" />
         </Stack>
       ),
+    },
+    {
+      title: 'Offer Cancel, and Pause where canceling loses progress',
+      why: 'Say what will be lost. When a job stalls, say why: a frozen bar gets reloaded, and the work with it.',
     },
   ],
 
@@ -415,7 +419,7 @@ export default defineDoc({
       title: 'Do not report 0% for indeterminate progress',
       why: 'aria-valuenow="0" tells a screen-reader user that nothing has happened. Omitting it entirely says "running, duration unknown", which is the truth.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           &lt;div role="progressbar" aria-valuenow="0"&gt;
         </code>
       ),

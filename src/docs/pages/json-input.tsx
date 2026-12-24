@@ -82,7 +82,7 @@ function JsonEditor({
         {/* Unselectable, and never part of what the user copies out. */}
         <div
           aria-hidden
-          className="shrink-0 select-none border-r border-[var(--ds-border-subtle)] py-2.5 pl-3 pr-2 text-right font-mono text-[11px] leading-[1.55] text-[var(--ds-fg-disabled)]"
+          className="shrink-0 select-none border-r border-[var(--ds-border-subtle)] py-2.5 pl-3 pr-2 text-right font-mono text-[13px] leading-[1.55] text-[var(--ds-fg-disabled)]"
         >
           {lines.map((_, i) => (
             <div
@@ -285,12 +285,12 @@ export default defineDoc({
           <PreviewStage minHeight={0} allowResize={false} center={false}>
             <Grid min="17rem">
               <Cell label="Pasted" tone="bad">
-                <code className="block overflow-x-auto whitespace-nowrap font-mono text-[11px] text-[var(--ds-fg-secondary)]">
+                <code className="block overflow-x-auto whitespace-nowrap font-mono text-[13px] text-[var(--ds-fg-secondary)]">
                   {'{"project":"api-gateway","region":"eu-west-2","replicas":3}'}
                 </code>
               </Cell>
               <Cell label="After Format" tone="good">
-                <code className="block whitespace-pre font-mono text-[11px] leading-relaxed text-[var(--ds-fg-secondary)]">
+                <code className="block whitespace-pre font-mono text-[13px] leading-relaxed text-[var(--ds-fg-secondary)]">
                   {'{\n  "project": "api-gateway",\n  "region": "eu-west-2",\n  "replicas": 3\n}'}
                 </code>
               </Cell>
@@ -343,13 +343,13 @@ export default defineDoc({
       {
         label: 'Error line',
         render: (
-          <span className="font-mono text-[11px] font-semibold text-[var(--ds-danger-text)]">6</span>
+          <span className="font-mono text-[13px] font-semibold text-[var(--ds-danger-text)]">6</span>
         ),
       },
       {
         label: 'Gutter',
         render: (
-          <span className="select-none font-mono text-[11px] leading-[1.55] text-[var(--ds-fg-disabled)]">
+          <span className="select-none font-mono text-[13px] leading-[1.55] text-[var(--ds-fg-disabled)]">
             1<br />2<br />3
           </span>
         ),
@@ -450,7 +450,7 @@ export default defineDoc({
   ],
 
   sizes: [
-    { name: 'Compact', height: '6 rows', padding: '8px', type: '12px', use: 'A small payload inside a dialog or a table row expansion.' },
+    { name: 'Compact', height: '6 rows', padding: '8px', type: '13px', use: 'A small payload inside a dialog or a table row expansion.' },
     { name: 'Default', height: '12 rows', padding: '10px', type: '13px', use: 'The default. Deep enough to see a nested object whole.' },
     { name: 'Tall', height: '20 rows', padding: '10px', type: '13px', use: 'A dedicated configuration page where the field is the screen.' },
     { name: 'Gutter', minWidth: '2.5rem', type: '11px', use: 'Right-aligned, unselectable, widening only past 999 lines.' },
@@ -462,7 +462,7 @@ export default defineDoc({
       title: 'Convert the parser offset into a line and column',
       why: '"Unexpected string at position 118" is a riddle. "Line 6, column 5: expected a comma" is an instruction, and it is a dozen lines of arithmetic.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           const before = text.slice(0, pos)
           <br />
           line = before.split('\\n').length
@@ -506,7 +506,7 @@ export default defineDoc({
       title: 'Do not show the raw parser message',
       why: 'A byte offset is meaningless without counting characters by hand, and every engine words it differently. Translate it or say nothing.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           SyntaxError: Unexpected string in JSON at position 118
         </code>
       ),
@@ -533,7 +533,7 @@ export default defineDoc({
       title: 'Do not use it for a known, small shape',
       why: 'Nobody should hand-write JSON for four settings. Every character of syntax is a chance to fail at a task a form would have made impossible to get wrong.',
       render: (
-        <code className="block whitespace-pre font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="block whitespace-pre font-mono text-[13px] text-[var(--ds-danger-text)]">
           {'{\n  "notifyByEmail": true,\n  "theme": "dark"\n}'}
         </code>
       ),
@@ -677,7 +677,7 @@ function onKeyDown(e: React.KeyboardEvent<HTMLTextAreaElement>) {
   /* Never selected, never copied. */
   user-select: none;
   font-family: var(--font-mono);
-  font-size: 11px;
+  font-size: 13px;
   line-height: 1.55;                 /* must match the body exactly */
   color: var(--ds-fg-disabled);
 }

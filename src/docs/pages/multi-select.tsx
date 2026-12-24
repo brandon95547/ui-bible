@@ -419,7 +419,7 @@ export default defineDoc({
     { name: 'Small', height: '32px min', padding: '4px', gap: '4px', type: '14px', use: 'Table filters and dense forms.' },
     { name: 'Medium', height: '36px min', padding: '6px', gap: '6px', type: '15px', minWidth: '14rem', use: 'The default.' },
     { name: 'Large', height: '44px min', padding: '8px', gap: '6px', type: '16px', use: 'Touch layouts and recipient fields.' },
-    { name: 'Token', height: '24px', padding: '0 4px 0 8px', radius: 'full', type: '12px', use: 'Smaller than a standalone Chip so several fit inside the field.' },
+    { name: 'Token', height: '24px', padding: '0 4px 0 8px', radius: 'full', type: '13px', use: 'Smaller than a standalone Chip so several fit inside the field.' },
     { name: 'Field ceiling', height: '3 lines of tokens', use: 'Past this, overflow into a counter. Four lines pushes the rest of the form down the page.' },
   ],
 
@@ -428,7 +428,7 @@ export default defineDoc({
       title: 'Support Backspace on an empty field',
       why: 'Every user has learned it from email "To" fields. It costs three lines, and its absence makes the field feel wrong in a way people cannot name.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           if (e.key === 'Backspace' &amp;&amp; draft === '')
           <br />
           &nbsp;&nbsp;removeLast()
@@ -449,7 +449,7 @@ export default defineDoc({
       why: 'People paste ten addresses far more often than they type them. Rejecting a pasted list is the fastest way to make a recipient field feel hostile.',
       render: (
         <Row gap="sm" align="center">
-          <code className="font-mono text-[11px] text-[var(--ds-fg-muted)]">a@x.com, b@x.com</code>
+          <code className="font-mono text-[13px] text-[var(--ds-fg-muted)]">a@x.com, b@x.com</code>
           <span className="text-[var(--ds-fg-disabled)]">→</span>
           <Chip as="span" size="sm" selected>a@x.com</Chip>
           <Chip as="span" size="sm" selected>b@x.com</Chip>
@@ -460,7 +460,7 @@ export default defineDoc({
       title: 'Give every remove button its own name',
       why: '"Remove" repeated nine times is useless to a screen-reader user. "Remove Read deployments" says exactly what disappears.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           aria-label="Remove Read deployments"
         </code>
       ),
@@ -666,7 +666,7 @@ function remove(id: string, index: number) {
   border-radius: 999px;
   background: var(--ds-accent-subtle);
   color: var(--ds-accent-text);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .ds-token button { inline-size: 16px; block-size: 16px; }
@@ -677,7 +677,7 @@ function remove(id: string, index: number) {
   border-radius: 999px;
   background: var(--ds-layer-active);
   color: var(--ds-fg-secondary);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .ds-multiselect input { flex: 1; min-inline-size: 6rem; border: 0; background: none; }

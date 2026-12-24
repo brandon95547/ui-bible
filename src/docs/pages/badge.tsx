@@ -172,7 +172,7 @@ export default defineDoc({
               {[1, 12, 99, 250].map((n) => (
                 <Stack key={n} gap="xs" className="items-center">
                   <CountBadge count={n} />
-                  <span className="font-mono text-[10px] text-[var(--ds-fg-muted)]">{n}</span>
+                  <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">{n}</span>
                 </Stack>
               ))}
               <Stack gap="xs" className="items-center">
@@ -184,7 +184,7 @@ export default defineDoc({
                     <CountBadge count={3} tone="danger" />
                   </span>
                 </span>
-                <span className="font-mono text-[10px] text-[var(--ds-fg-muted)]">overlay</span>
+                <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">overlay</span>
               </Stack>
             </Row>
           </PreviewStage>
@@ -305,13 +305,13 @@ export default defineDoc({
     { category: 'spacing', token: 'padding-x', value: '8px (md), 6px (sm)', usedFor: 'Horizontal padding' },
     { category: 'spacing', token: 'gap', value: '6px', usedFor: 'Dot or icon to label' },
     { category: 'radius', token: 'full', usedFor: 'Pill shape' },
-    { category: 'typography', token: '--text-badge', value: '12px / 500', usedFor: 'Label, at both sizes' },
+    { category: 'typography', token: '--text-badge', value: '13px / 500', usedFor: 'Label, at both sizes' },
   ],
 
   sizes: [
-    { name: 'Small', height: '18px', padding: '0 6px', radius: 'full', type: '12px / 500', minWidth: '18px', use: 'Inside table cells, next to a title, in dense toolbars.' },
-    { name: 'Medium', height: '22px', padding: '0 8px', radius: 'full', type: '12px / 500', minWidth: '22px', use: 'The default. List rows, cards, page headers.' },
-    { name: 'Count', height: '18px', padding: '0 4px', radius: 'full', type: '12px tabular', minWidth: '18px', use: 'Navigation items and tabs. Caps at 99+.' },
+    { name: 'Small', height: '18px', padding: '0 6px', radius: 'full', type: '13px / 500', minWidth: '18px', use: 'Inside table cells, next to a title, in dense toolbars.' },
+    { name: 'Medium', height: '22px', padding: '0 8px', radius: 'full', type: '13px / 500', minWidth: '22px', use: 'The default. List rows, cards, page headers.' },
+    { name: 'Count', height: '18px', padding: '0 4px', radius: 'full', type: '13px tabular', minWidth: '18px', use: 'Navigation items and tabs. Caps at 99+.' },
     { name: 'Dot only', height: '8px', radius: 'full', use: 'A presence indicator with no number. Needs an accessible name.' },
   ],
 
@@ -409,6 +409,10 @@ export default defineDoc({
         </Row>
       ),
     },
+    {
+      title: 'Do not repeat a status in color, icon and text around it',
+      why: 'One badge says it. More than five or six in view and none stands out. A group takes the color of its worst member.',
+    },
   ],
 
   a11y: {
@@ -503,7 +507,7 @@ const STATUS = {
   block-size: 22px;
   padding-inline: 8px;
   border-radius: 999px;            /* pill = label, 8px = interactive */
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 500;
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -591,4 +595,8 @@ const STATUS = {
       'In a table, a badge column should be sortable by severity, not alphabetically. Users scanning for problems want the failures first.',
     ],
   },
+
+  sources: [
+    { name: 'Carbon: status indicators', url: 'https://carbondesignsystem.com/patterns/status-indicator-pattern/' },
+  ],
 })

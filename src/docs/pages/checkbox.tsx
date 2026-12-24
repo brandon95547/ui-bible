@@ -78,7 +78,7 @@ function TreeDemo() {
                     prev.includes(s) ? prev.filter((x) => x !== s) : [...prev, s],
                   )
                 }
-                label={<span className="font-mono text-[12px]">{s}</span>}
+                label={<span className="font-mono text-[13px]">{s}</span>}
               />
             ))}
           </div>
@@ -293,7 +293,7 @@ export default defineDoc({
   sizes: [
     { name: 'Small', height: '16px', gap: '10px', radius: '4px', icon: '11px', type: '14px', touch: '44px (row)', use: 'Table row selection and dense lists only.' },
     { name: 'Medium', height: '18px', gap: '10px', radius: '4px', icon: '13px', type: '14px', touch: '44px (row)', use: 'The default everywhere else.' },
-    { name: 'With description', height: '18px', gap: '10px', type: '14px / 12px', maxWidth: '60ch', use: 'Adds a second line. Keep the description to one line where possible.' },
+    { name: 'With description', height: '18px', gap: '10px', type: '14px / 13px', maxWidth: '60ch', use: 'Adds a second line. Keep the description to one line where possible.' },
   ],
 
   do: [
@@ -367,7 +367,7 @@ export default defineDoc({
       title: 'Do not hide the box and style a div',
       why: 'A styled div loses keyboard support, form participation, indeterminate, and the native accessibility tree. Keep the real input and style it with appearance: none.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           &lt;div className="checkbox" onClick={'{'}toggle{'}'} /&gt;
         </code>
       ),

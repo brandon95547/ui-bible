@@ -202,7 +202,7 @@ export function Home({ onNavigate, onOpenPalette }: { onNavigate: (id: string) =
                 to={section.id}
                 onNavigate={onNavigate}
                 className={cn(
-                  'group flex items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]',
+                  'group flex min-w-0 items-center gap-3 rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]',
                   'bg-[var(--ds-surface)] px-4 py-3.5 text-left transition-colors',
                   'hover:border-[var(--ds-border)] hover:bg-[var(--ds-surface-raised)]',
                   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--ds-focus-ring)]',

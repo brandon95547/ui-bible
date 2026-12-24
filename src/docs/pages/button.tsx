@@ -190,13 +190,13 @@ function Anatomy() {
         className="absolute left-0 top-14 flex h-9 w-4 flex-col items-center justify-between"
       >
         <span className="h-px w-3 bg-[var(--ds-accent)]" />
-        <span className="font-mono text-[10px] text-[var(--ds-accent-text)]">36</span>
+        <span className="font-mono text-[13px] text-[var(--ds-accent-text)]">36</span>
         <span className="h-px w-3 bg-[var(--ds-accent)]" />
       </span>
 
       <span
         aria-hidden
-        className="absolute -bottom-1 left-6 flex items-center gap-1 font-mono text-[10px] text-[var(--ds-fg-muted)]"
+        className="absolute -bottom-1 left-6 flex items-center gap-1 font-mono text-[13px] text-[var(--ds-fg-muted)]"
       >
         touch target 44 × 44 (coarse pointers)
       </span>
@@ -469,7 +469,7 @@ function Sizes() {
             <Button size={s} startIcon={<Save />}>
               Save
             </Button>
-            <span className="font-mono text-[10px] text-[var(--ds-fg-muted)]">
+            <span className="font-mono text-[13px] text-[var(--ds-fg-muted)]">
               {s} · {{ xs: 28, sm: 32, md: 36, lg: 44 }[s]}px
             </span>
           </Stack>
@@ -1266,11 +1266,11 @@ import { Save, Trash2, Plus, Copy } from 'lucide-react'
 
   notes: {
     tips: [
-      'Order actions as Cancel → Secondary → Primary on desktop (left to right, primary last, matching the F-pattern exit point). On mobile, stack them with the primary on top and full width.',
+      'In a right-aligned group, such as a dialog footer, order actions Cancel → Secondary → Primary. In a left-aligned group, under a form, put the primary first. Windows does it the other way around; do not copy it here. On mobile, stack them with the primary on top and full width.',
       'Sentence case, not Title Case. "Save changes" reads faster than "Save Changes" because lowercase word shapes are more distinctive.',
       'Cap a label at three words. If you need more, the button is doing a job that belongs to a heading or an inline description.',
       'For "Copy", swap the icon to a check for 1.5s instead of firing a toast. The feedback should appear where the user is looking.',
-      'A button that opens a dialog should end its label with an ellipsis ("Invite people…") — an old macOS convention that still reliably signals "more input required".',
+      'End a label with an ellipsis only when more input comes first ("Invite people…"). A plain confirmation, such as Delete, does not get one.',
     ],
     performance: [
       'Transition only background-color, color, box-shadow, transform and the wash’s opacity. Adding `all` forces the browser to watch every property and drops frames on hover-heavy toolbars.',

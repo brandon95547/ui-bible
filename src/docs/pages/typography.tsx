@@ -16,10 +16,10 @@ const SCALE = [
   { token: 'text-label-lg', px: 17, lh: 1.4118, ls: '0', w: 500, use: 'Label on a large (44px) button.' },
   { token: 'text-label', px: 15, lh: 1.6, ls: '0', w: 500, use: 'Buttons (32–40px), form labels.' },
   { token: 'text-label-sm', px: 14, lh: 1.7143, ls: '0', w: 500, use: 'Compact (28px) controls, table headers.' },
-  { token: 'text-label-xs', px: 12, lh: 1.1667, ls: '0', w: 500, use: 'The smallest controls, keys, initials.' },
-  { token: 'text-caption', px: 12, lh: 1.3333, ls: '0', w: 400, use: 'Metadata, timestamps, hints.' },
-  { token: 'text-badge', px: 12, lh: 1.25, ls: '0', w: 500, use: 'Badges, tags, counts. Held at the floor.' },
-  { token: 'text-overline', px: 12, lh: 1.25, ls: '0.09em', w: 500, use: 'Section eyebrows. Always uppercase.' },
+  { token: 'text-label-xs', px: 13, lh: 1.2308, ls: '0', w: 500, use: 'The smallest controls, keys, initials.' },
+  { token: 'text-caption', px: 13, lh: 1.3846, ls: '0', w: 400, use: 'Metadata, timestamps, hints.' },
+  { token: 'text-badge', px: 13, lh: 1.2308, ls: '0', w: 500, use: 'Badges, tags, counts. Held at the floor.' },
+  { token: 'text-overline', px: 13, lh: 1.2308, ls: '0.09em', w: 500, use: 'Section eyebrows. Always uppercase.' },
   { token: 'text-code', px: 13, lh: 1.65, ls: '0', w: 400, use: 'Inline and block code.' },
 ]
 
@@ -254,8 +254,8 @@ const ROLES = [
     detail: 'Help text, table cells, tooltips, and anything explaining something already on the screen.',
   },
   {
-    size: '12px',
-    rem: '0.75rem',
+    size: '13px',
+    rem: '0.8125rem',
     token: 'text-caption',
     role: 'Captions and metadata only',
     detail: 'Timestamps, counts, hints. The floor of the scale — nothing readable is set smaller.',
@@ -302,9 +302,9 @@ function SizeStandard() {
         </table>
       </div>
 
-      <Callout tone="warning" title="Twelve is the floor, on every screen">
+      <Callout tone="warning" title="Thirteen is the floor, on every screen">
         <p className="mt-1 max-w-[72ch] leading-relaxed">
-          No readable text is set below 12px — not a badge, not a legend, not a table header, and
+          No readable text is set below 13px — not a badge, not a legend, not a table header, and
           not "just on desktop, where the screen is bigger". Below that size the letterforms stop
           resolving for a large share of adult readers, and the text is decoration that happens to
           contain information.
@@ -398,7 +398,7 @@ export default defineDoc({
           <strong>Four sizes carry a product, and none of them is small.</strong> Body copy and
           every input are 16px. Navigation, menus and list rows — the text you click rather than
           read — are 15px. Supporting copy that explains something already on screen is 14px.
-          Metadata is 12px, and 12px is the floor: nothing readable is set smaller, anywhere, on
+          Metadata is 13px, and 13px is the floor: nothing readable is set smaller, anywhere, on
           any screen. A size chosen below that line is a decision to make part of the product
           unusable for the people who need it most.
         </p>
@@ -493,7 +493,7 @@ export default defineDoc({
         id: 'responsive',
         title: 'Across screens',
         description:
-          'Navigation stays 15px, body stays 16px, metadata stays 12px — at 1440px, at 834px and at 390px. Only display sizes scale, and only with clamp().',
+          'Navigation stays 15px, body stays 16px, metadata stays 13px — at 1440px, at 834px and at 390px. Only display sizes scale, and only with clamp().',
         render: (
           <PreviewStage center={false} minHeight={0} allowResize={false}>
             <ResponsiveDemo />
@@ -600,7 +600,7 @@ export default defineDoc({
       {
         n: 5,
         label: 'Metadata',
-        value: '12px, --ds-fg-muted',
+        value: '13px, --ds-fg-muted',
         kind: 'type',
         note: 'Two steps down and two color steps back. Both together, because size alone in a dense UI is not enough separation.',
       },
@@ -624,10 +624,10 @@ export default defineDoc({
     { category: 'typography', token: '--text-label-lg', value: '1.0625rem / 1.4118 / 500', usedFor: 'Large (44px) buttons' },
     { category: 'typography', token: '--text-label', value: '0.9375rem / 1.6 / 500', usedFor: 'Buttons, form labels' },
     { category: 'typography', token: '--text-label-sm', value: '0.875rem / 1.7143 / 500', usedFor: 'Compact controls, table headers' },
-    { category: 'typography', token: '--text-label-xs', value: '0.75rem / 1.1667 / 500', usedFor: 'Smallest controls, keys, initials' },
-    { category: 'typography', token: '--text-caption', value: '0.75rem / 1.3333', usedFor: 'Metadata — the floor' },
-    { category: 'typography', token: '--text-badge', value: '0.75rem / 1.25 / 500', usedFor: 'Badges, tags, counts — at the floor' },
-    { category: 'typography', token: '--text-overline', value: '0.75rem / 0.09em / 500', usedFor: 'Eyebrows, uppercase only' },
+    { category: 'typography', token: '--text-label-xs', value: '0.8125rem / 1.2308 / 500', usedFor: 'Smallest controls, keys, initials' },
+    { category: 'typography', token: '--text-caption', value: '0.8125rem / 1.3846', usedFor: 'Metadata — the floor' },
+    { category: 'typography', token: '--text-badge', value: '0.8125rem / 1.2308 / 500', usedFor: 'Badges, tags, counts — at the floor' },
+    { category: 'typography', token: '--text-overline', value: '0.8125rem / 0.09em / 500', usedFor: 'Eyebrows, uppercase only' },
     { category: 'color', token: '--ds-fg', usedFor: 'Headings' },
     { category: 'color', token: '--ds-fg-secondary', usedFor: 'Body' },
     { category: 'color', token: '--ds-fg-muted', usedFor: 'Captions and metadata' },
@@ -647,14 +647,14 @@ export default defineDoc({
     { name: 'UI', height: '15px', type: '400 weight', maxWidth: '40ch', use: 'Navigation, menus, list rows, tabs. Never shrinks on a phone.' },
     { name: 'Body small', height: '14px', type: '400 weight', maxWidth: '72ch', use: 'Supporting copy: help text, table cells, tooltips.' },
     { name: 'Label', height: '15px', type: '500 weight', maxWidth: '—', use: 'Button and form labels; 17 on a 44px button, 14 on a 28px one, 12 on the smallest.' },
-    { name: 'Caption', height: '12px', type: '400 weight', maxWidth: '60ch', use: 'Timestamps, counts, hints. The floor — nothing readable goes under it.' },
-    { name: 'Badge', height: '12px', type: '500 weight', maxWidth: '—', use: 'Badges, tags, counts. Held at the floor, never 10 or 11.' },
+    { name: 'Caption', height: '13px', type: '400 weight', maxWidth: '60ch', use: 'Timestamps, counts, hints. The floor — nothing readable goes under it.' },
+    { name: 'Badge', height: '13px', type: '500 weight', maxWidth: '—', use: 'Badges, tags, counts. Held at the floor, never 10 or 11.' },
   ],
 
   do: [
     {
       title: 'Set sizes in rem and leading unitless',
-      why: 'rem answers the browser’s own text-size setting, which a px value silently ignores — a WCAG 1.4.4 failure that no amount of testing at 100% zoom will ever surface. A unitless line height multiplies against whatever size the element inherits, so one value stays correct everywhere.',
+      why: 'rem answers the browser’s own text-size setting, which a px value silently ignores — and no amount of testing at 100% zoom will ever surface it. A unitless line height multiplies against whatever size the element inherits, so one value stays correct everywhere.',
       render: (
         <div className="flex flex-col gap-1 font-mono text-code">
           <span className="text-[var(--ds-success)]">font-size: 1rem; line-height: 1.6;</span>
@@ -719,6 +719,14 @@ export default defineDoc({
         </Row>
       ),
     },
+    {
+      title: 'Let long words break',
+      why: 'Emails, links and names arrive with no spaces and spill out of any box. Set overflow-wrap on anything that shows people’s own text.',
+    },
+    {
+      title: 'Match the fallback font’s size',
+      why: 'The fallback shows first. If it is wider, headings rewrap and the page jumps when the font arrives. Tune it with size-adjust and ascent-override.',
+    },
   ],
 
   dont: [
@@ -733,13 +741,13 @@ export default defineDoc({
       ),
     },
     {
-      title: 'Do not set anything readable below 12px',
-      why: 'Twelve is the floor, and it is reserved for metadata — timestamps, counts, hints. An 11px legend or a 10px badge is text the product needs the reader to have, set at a size a great many adults cannot resolve at arm’s length — near focus starts changing in the mid-forties, and it does not change back.',
+      title: 'Do not set anything readable below 13px',
+      why: 'Thirteen is the floor, and it is reserved for metadata — timestamps, counts, hints. An 11px legend or a 10px badge is text the product needs the reader to have, set at a size a great many adults cannot resolve at arm’s length — near focus starts changing in the mid-forties, and it does not change back.',
       render: (
         <Row gap="lg" align="baseline">
           <span style={{ fontSize: 10 }} className="text-[var(--ds-fg-secondary)]">10px badge</span>
           <span style={{ fontSize: 11 }} className="text-[var(--ds-fg-secondary)]">11px legend</span>
-          <span className="text-caption text-[var(--ds-fg)]">12px floor</span>
+          <span className="text-caption text-[var(--ds-fg)]">13px floor</span>
           <Badge tone="danger" size="sm">first two: no</Badge>
         </Row>
       ),
@@ -798,8 +806,8 @@ export default defineDoc({
       { id: '1.3.1', name: 'Info and Relationships', level: 'A' },
     ],
     contrast: [
-      'Body text must reach 4.5:1. Text at 18.66px regular or 14px bold counts as "large" and needs only 3:1 — but do not design to the exception.',
-      '--ds-fg-muted at 12px is the tightest pair in the system. It is verified at 4.6:1 on --ds-surface in both themes; do not use it on --ds-surface-inset without rechecking.',
+      'Body text must reach 4.5:1. Text at 24px regular or 18.66px bold counts as "large" and needs only 3:1 — but do not design to the exception.',
+      '--ds-fg-muted at 13px is the tightest pair in the system. It is verified at 4.6:1 on --ds-surface in both themes; do not use it on --ds-surface-inset without rechecking.',
       'Never rely on font weight alone to create contrast. A 400-weight and a 600-weight of the same color measure identically.',
     ],
     keyboard: [
@@ -864,7 +872,7 @@ export default defineDoc({
   font-family: var(--font-sans);
 
   /* rem, so the browser's own text-size setting still means something.
-     A px value here overrides the reader and fails WCAG 1.4.4. */
+     A px value here overrides the reader. */
   font-size: 1rem;           /* 16px at the default root */
   line-height: 1.6;          /* unitless: survives inheritance and zoom */
 
@@ -907,8 +915,8 @@ table, code, kbd, pre, [data-tabular] {
   font-weight: 500;
 }
 
-/* Nothing readable below 12px, and 12px is metadata only. */
-.caption { font-size: 0.75rem; line-height: 1.3333; }`,
+/* Nothing readable below 13px, and 13px is metadata only. */
+.caption { font-size: 0.8125rem; line-height: 1.3846; }`,
     },
   },
 
@@ -936,7 +944,7 @@ table, code, kbd, pre, [data-tabular] {
       'Preload only the one font file used above the fold. Preloading all of them competes with your JavaScript for bandwidth.',
     ],
     mistakes: [
-      'Setting line-height in px. It stops scaling with the font at user zoom, which is a direct WCAG 1.4.4 failure.',
+      'Setting line-height in px. It stops scaling with the font at user zoom, so enlarged text runs into the next line.',
       'Setting font-size in px. It ignores the reader’s browser text-size setting entirely — the setting they changed precisely because the default was too small for them.',
       'Shrinking body or navigation text at a mobile breakpoint. The layout is what should respond; the type is what should not.',
       'Using em for font sizes. It compounds through nesting, so a list inside a list inside an aside arrives at a size nobody chose.',
@@ -953,4 +961,10 @@ table, code, kbd, pre, [data-tabular] {
       'Localization adds roughly 30% length going from English to German. Design headings and buttons to survive that without re-wrapping the layout.',
     ],
   },
+
+  sources: [
+    { name: 'W3C: contrast', url: 'https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html' },
+    { name: 'web.dev: typography', url: 'https://web.dev/learn/css/typography' },
+    { name: 'web.dev: layout shift', url: 'https://web.dev/articles/optimize-cls' },
+  ],
 })

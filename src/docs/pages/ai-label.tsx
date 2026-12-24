@@ -20,7 +20,7 @@ function AiLabel({
       className={cn(
         'inline-flex shrink-0 items-center gap-1 rounded-full border font-medium',
         'border-[var(--ds-accent-border)] bg-[var(--ds-accent-subtle)] text-[var(--ds-accent-text)]',
-        size === 'sm' ? 'h-[18px] px-1.5 text-[10px]' : 'h-[22px] px-2 text-[11px]',
+        size === 'sm' ? 'h-[18px] px-1.5 text-[13px]' : 'h-[22px] px-2 text-[13px]',
       )}
     >
       <Sparkles size={size === 'sm' ? 9 : 11} aria-hidden />
@@ -492,7 +492,7 @@ export default defineDoc({
       render: (
         <Row gap="sm" align="center">
           <span className="text-label text-[var(--ds-fg)]">Deploy faster</span>
-          <span className="rounded-full border border-[var(--ds-danger-border)] bg-[var(--ds-danger-subtle)] px-2 py-0.5 text-[11px] text-[var(--ds-danger-text)]">
+          <span className="rounded-full border border-[var(--ds-danger-border)] bg-[var(--ds-danger-subtle)] px-2 py-0.5 text-[13px] text-[var(--ds-danger-text)]">
             ✨ Now with AI
           </span>
         </Row>
@@ -519,10 +519,10 @@ export default defineDoc({
       why: 'Green claims the content is good and amber claims it is risky. The label is saying who produced it, not whether it is right.',
       render: (
         <Row gap="sm">
-          <span className="rounded-full border border-[var(--ds-success-border)] bg-[var(--ds-success-subtle)] px-2 py-0.5 text-[11px] text-[var(--ds-success-text)]">
+          <span className="rounded-full border border-[var(--ds-success-border)] bg-[var(--ds-success-subtle)] px-2 py-0.5 text-[13px] text-[var(--ds-success-text)]">
             ✨ AI
           </span>
-          <span className="rounded-full border border-[var(--ds-danger-border)] bg-[var(--ds-danger-subtle)] px-2 py-0.5 text-[11px] text-[var(--ds-danger-text)]">
+          <span className="rounded-full border border-[var(--ds-danger-border)] bg-[var(--ds-danger-subtle)] px-2 py-0.5 text-[13px] text-[var(--ds-danger-text)]">
             ✨ AI
           </span>
         </Row>
@@ -664,7 +664,7 @@ export default defineDoc({
      amber that it is risky. The label says neither. */
   background: var(--ds-accent-subtle);
   color: var(--ds-accent-text);
-  font-size: 11px;
+  font-size: 13px;
   font-weight: 500;
 }
 

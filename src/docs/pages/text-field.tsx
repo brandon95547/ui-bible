@@ -399,7 +399,7 @@ export default defineDoc({
       {
         n: 6,
         label: 'Help text',
-        value: '12px, muted, always present',
+        value: '13px, muted, always present',
         kind: 'type',
         note: 'Static guidance that never disappears. Validation messages stack below it rather than replacing it — losing the instructions at the moment of failure is exactly backward.',
       },
@@ -452,7 +452,7 @@ export default defineDoc({
       title: 'Use the right type and inputmode',
       why: 'On mobile this changes the keyboard. type="email" gets an @ key; inputMode="decimal" gets a numeric pad. It is a one-attribute usability win that almost nobody bothers with.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           type="email" inputMode="email"
           <br />
           inputMode="decimal" autoComplete="cc-number"

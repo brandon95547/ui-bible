@@ -415,7 +415,7 @@ export default defineDoc({
     { name: 'Medium', icon: '20px', gap: '4px', touch: '44px padded', use: 'The default for collecting a rating in a form.' },
     { name: 'Large', icon: '28px', gap: '6px', touch: '44px padded', use: 'When the rating is the question the page is asking.' },
     { name: 'Label', type: '14px', gap: '8px from the symbols', use: 'Always present in the interactive form.' },
-    { name: 'Count', type: '12px', use: 'Beside the average. An aggregate without a count is not comparable to anything.' },
+    { name: 'Count', type: '13px', use: 'Beside the average. An aggregate without a count is not comparable to anything.' },
   ],
 
   do: [
@@ -423,7 +423,7 @@ export default defineDoc({
       title: 'Make the read-only version a single image',
       why: 'Five buttons in a product card is five tab stops for something nobody can click. role="img" with one label is the whole component.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           role="img" aria-label="4.2 out of 5"
         </code>
       ),
@@ -432,7 +432,7 @@ export default defineDoc({
       title: 'Use a radiogroup for the interactive version',
       why: 'One value, mutually exclusive, one tab stop with arrows inside. Five independent buttons announce as five unrelated controls.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           role="radiogroup" → role="radio" aria-checked
         </code>
       ),

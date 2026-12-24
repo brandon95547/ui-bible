@@ -13,7 +13,7 @@ const POUR = [
   {
     letter: 'O',
     name: 'Operable',
-    body: 'Everything must work without a mouse. Full keyboard reach, visible focus, no traps, no time limits you cannot extend, targets of at least 44px.',
+    body: 'Everything must work without a mouse. Full keyboard reach, visible focus, no traps, no time limits you cannot extend, and targets big enough to hit: 44px here, where WCAG AA asks for 24.',
   },
   {
     letter: 'U',
@@ -216,7 +216,7 @@ export default defineDoc({
       { label: 'Focus visible', render: <Button size="sm" className="outline-2 outline-offset-2 outline-[var(--ds-focus-ring)]">Button</Button> },
       { label: 'AA text', note: '4.5:1', render: <span className="text-body-sm text-[var(--ds-fg-secondary)]">Body copy</span> },
       { label: 'AA large', note: '3:1', render: <span className="text-h4 text-[var(--ds-fg-muted)]">Heading</span> },
-      { label: 'Target', note: '44 × 44 min', render: <span className="grid h-11 w-11 place-items-center rounded-[var(--radius-md)] border border-dashed border-[var(--ds-accent-border)] text-[10px] text-[var(--ds-accent-text)]">44</span> },
+      { label: 'Target', note: '44 × 44 min', render: <span className="grid h-11 w-11 place-items-center rounded-[var(--radius-md)] border border-dashed border-[var(--ds-accent-border)] text-[13px] text-[var(--ds-accent-text)]">44</span> },
       { label: 'Redundant', note: 'Icon + color + word', render: <Badge tone="danger" dot>Failed</Badge> },
       { label: 'Announced', note: 'aria-live', render: <span className="text-caption text-[var(--ds-success-text)]">3 items selected</span> },
       { label: 'Reduced motion', render: <span className="text-caption text-[var(--ds-fg-muted)]">durations → 1ms</span> },
@@ -236,12 +236,12 @@ export default defineDoc({
             ['5', 'Description', 'Supplementary help, wired with aria-describedby'],
           ].map(([n, k, v]) => (
             <div key={n} className="flex items-start gap-3">
-              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--ds-accent-subtle)] text-[10px] font-bold text-[var(--ds-accent-text)]">
+              <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-[var(--ds-accent-subtle)] text-[13px] font-bold text-[var(--ds-accent-text)]">
                 {n}
               </span>
               <div>
                 <p className="text-label-sm text-[var(--ds-fg)]">{k}</p>
-                <p className="text-[11px] text-[var(--ds-fg-muted)]">{v}</p>
+                <p className="text-[13px] text-[var(--ds-fg-muted)]">{v}</p>
               </div>
             </div>
           ))}
@@ -302,11 +302,11 @@ export default defineDoc({
   ],
 
   sizes: [
-    { name: 'Body text', type: '≥4.5:1', use: 'Anything under 18.66px regular or 14px bold.' },
-    { name: 'Large text', type: '≥3:1', use: '18.66px+ regular or 14px+ bold. Do not design to the exception.' },
+    { name: 'Body text', type: '≥4.5:1', use: 'Anything under 24px regular or 18.66px bold.' },
+    { name: 'Large text', type: '≥3:1', use: '24px+ regular or 18.66px+ bold: 18 and 14 POINT, not pixels. Do not design to the exception.' },
     { name: 'UI boundaries', type: '≥3:1', use: 'Borders, icons and graphics that carry meaning.' },
     { name: 'Focus ring', type: '≥3:1', use: 'Against both the element and the adjacent background.' },
-    { name: 'Touch target', height: '44 × 44px', touch: '44px', use: 'WCAG 2.2 AA minimum, with 8px of clear space.' },
+    { name: 'Touch target', height: '44 × 44px', touch: '44px', use: 'Our rule, with 8px of clear space. WCAG 2.2 AA asks for 24px; 44px is its AAA level.' },
     { name: 'Reflow', maxWidth: '320px', use: 'No horizontal scrolling at 320 CSS px, equal to 1280px at 400% zoom.' },
   ],
 
@@ -315,7 +315,7 @@ export default defineDoc({
       title: 'Use the native element',
       why: 'A <button> gives you focus, Enter, Space, form participation, the correct role and voice-control support in every browser, for free. Everything else is you reimplementing it.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">&lt;button type="button"&gt;</span>
           <span className="text-[var(--ds-danger-text)]">&lt;div onClick={'{'}…{'}'}&gt;</span>
         </Stack>
@@ -336,7 +336,7 @@ export default defineDoc({
       why: 'A screen-reader user does not see the row appear or the count change. An aria-live region is what makes an asynchronous update perceivable rather than silent.',
       render: (
         <span className="rounded-[var(--radius-sm)] bg-[var(--ds-accent-subtle)] px-2.5 py-1.5 text-caption text-[var(--ds-accent-text)]">
-          <span className="font-mono text-[10px]">aria-live=&quot;polite&quot;</span> — 12 results
+          <span className="font-mono text-[13px]">aria-live=&quot;polite&quot;</span> — 12 results
         </span>
       ),
     },
@@ -349,6 +349,14 @@ export default defineDoc({
         </span>
       ),
     },
+    {
+      title: 'Make every scrolling box reachable',
+      why: 'Give it tabindex="0", a role, a name and a focus outline. Without them a keyboard cannot scroll it.',
+    },
+    {
+      title: 'Answer requests for more contrast',
+      why: 'Under prefers-contrast: more, strengthen muted text and borders. Under prefers-reduced-transparency, replace blur with a solid surface.',
+    },
   ],
 
   dont: [
@@ -356,7 +364,7 @@ export default defineDoc({
       title: 'Do not remove the focus outline',
       why: 'It is the only way a keyboard user knows where they are. If it clashes with the design, restyle it — :focus-visible already hides it from mouse users.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           *:focus {'{'} outline: none; {'}'}
         </code>
       ),
@@ -387,6 +395,10 @@ export default defineDoc({
           Tab → an element behind the scrim → the user is now lost
         </span>
       ),
+    },
+    {
+      title: 'Do not use arrow keys as the answer to dragging',
+      why: 'They serve the keyboard. Someone with a mouse or a finger who cannot drag needs a click: the track, a button or a field.',
     },
   ],
 
@@ -551,4 +563,11 @@ html { scroll-padding-block-start: 6.5rem; }
       'Keep a keyboard-only smoke test in CI: tab through the critical flow and assert that focus never lands on document.body. It catches an entire class of regression.',
     ],
   },
+
+  sources: [
+    { name: 'W3C: WCAG 2.2', url: 'https://www.w3.org/TR/WCAG22/' },
+    { name: 'W3C: target size', url: 'https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum.html' },
+    { name: 'W3C: dragging', url: 'https://www.w3.org/WAI/WCAG22/Understanding/dragging-movements.html' },
+    { name: 'web.dev: overflow', url: 'https://web.dev/learn/css/overflow' },
+  ],
 })

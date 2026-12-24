@@ -11,7 +11,7 @@ function ColumnGrid({ cols = 12 }: { cols?: number }) {
           />
         ))}
       </div>
-      <p className="mt-2 text-center font-mono text-[10px] text-[var(--ds-fg-muted)]">
+      <p className="mt-2 text-center font-mono text-[13px] text-[var(--ds-fg-muted)]">
         {cols} columns · 16px gutter
       </p>
     </div>
@@ -24,7 +24,7 @@ function AppShell() {
       <div className="grid" style={{ gridTemplateColumns: '200px 1fr 180px', height: 220 }}>
         <div className="border-r border-[var(--ds-border-subtle)] bg-[var(--ds-surface)] p-3">
           <p className="text-overline uppercase text-[var(--ds-fg-muted)]">Sidebar</p>
-          <p className="mt-1 font-mono text-[10px] text-[var(--ds-fg-muted)]">fixed 200–400px</p>
+          <p className="mt-1 font-mono text-[13px] text-[var(--ds-fg-muted)]">fixed 200–400px</p>
         </div>
         <div className="flex flex-col">
           <div className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] p-3">
@@ -32,14 +32,14 @@ function AppShell() {
           </div>
           <div className="flex-1 bg-[var(--ds-canvas)] p-3">
             <p className="text-overline uppercase text-[var(--ds-fg-muted)]">Content</p>
-            <p className="mt-1 font-mono text-[10px] text-[var(--ds-fg-muted)]">
+            <p className="mt-1 font-mono text-[13px] text-[var(--ds-fg-muted)]">
               fluid, max-inline-size 76rem
             </p>
           </div>
         </div>
         <div className="border-l border-[var(--ds-border-subtle)] bg-[var(--ds-surface)] p-3">
           <p className="text-overline uppercase text-[var(--ds-fg-muted)]">Rail</p>
-          <p className="mt-1 font-mono text-[10px] text-[var(--ds-fg-muted)]">hidden {'<'} 1280px</p>
+          <p className="mt-1 font-mono text-[13px] text-[var(--ds-fg-muted)]">hidden {'<'} 1280px</p>
         </div>
       </div>
     </div>
@@ -164,7 +164,7 @@ export default defineDoc({
                     className="h-8 rounded-[var(--radius-sm)] bg-[var(--ds-accent-subtle)] ring-1 ring-inset ring-[var(--ds-accent-border)]"
                     style={{ maxWidth: w as string }}
                   />
-                  <p className="mt-1 font-mono text-[10px] text-[var(--ds-fg-muted)]">
+                  <p className="mt-1 font-mono text-[13px] text-[var(--ds-fg-muted)]">
                     {cls} — {why}
                   </p>
                 </div>
@@ -198,7 +198,7 @@ export default defineDoc({
             ))}
           </div>
         </div>
-        <div className="mt-2 flex justify-between font-mono text-[10px] text-[var(--ds-fg-muted)]">
+        <div className="mt-2 flex justify-between font-mono text-[13px] text-[var(--ds-fg-muted)]">
           <span>gutter 24px</span>
           <span>column 1fr</span>
           <span>gap 16px</span>
@@ -213,7 +213,7 @@ export default defineDoc({
         label: 'Gutter',
         value: '24px mobile · 40px desktop',
         kind: 'space',
-        note: 'The page’s outer padding. 16px is too tight on a modern phone and 32px wastes a fifth of a 360px screen; 24px is the value that survives real content.',
+        note: 'The page’s outer padding. On a phone, use 24px for pages people read and websites, and 16px for app screens and lists, where every pixel of a row counts. Pick one per product.',
       },
       {
         n: 2,
@@ -279,7 +279,7 @@ export default defineDoc({
       title: 'Let collections reflow with auto-fill',
       why: 'One declaration replaces four media queries and stays correct at sizes you never tested — including inside a resized panel, where media queries do not apply at all.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr));
         </code>
       ),
@@ -288,7 +288,7 @@ export default defineDoc({
       title: 'Use container queries for reusable components',
       why: 'A card in a 300px sidebar and the same card in a 900px main column need different layouts. Media queries only know the viewport; container queries know the space the component is actually in.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-success-text)]">
           @container (min-width: 24rem) {'{'} … {'}'}
         </code>
       ),
@@ -297,11 +297,19 @@ export default defineDoc({
       title: 'Use logical properties',
       why: 'padding-inline and margin-block mirror automatically in RTL locales. padding-left does not, and you find out when someone opens the Arabic build.',
       render: (
-        <Stack gap="xs" className="font-mono text-[11px]">
+        <Stack gap="xs" className="font-mono text-[13px]">
           <span className="text-[var(--ds-success-text)]">padding-inline: 1.5rem</span>
           <span className="text-[var(--ds-danger-text)]">padding-left: 1.5rem</span>
         </Stack>
       ),
+    },
+    {
+      title: 'Choose auto-fill or auto-fit on purpose',
+      why: 'auto-fill keeps a lone card its normal size. auto-fit stretches it across the row. Use auto-fill for collections, and auto-fit only when a few items should fill the space.',
+    },
+    {
+      title: 'Write the HTML in phone order',
+      why: 'One column is simply the order of the HTML. Columns are added on top of it. If the phone order is wrong, change the HTML.',
     },
   ],
 
@@ -463,6 +471,8 @@ export default defineDoc({
       'Use dvh instead of vh for full-height layouts. vh does not account for the collapsing browser chrome on mobile, so the page is always slightly too tall.',
       'Prefer subgrid for aligning content across sibling cards. It is the only way to make three cards with different-length titles align their footers.',
       'Design the 320px and the 1920px cases first. Everything in between is interpolation; the extremes are where layouts actually break.',
+      'Which layout to use for a whole page, and how many panes fit, is on Building a Page.',
+      'An index table with many columns may go wider than 76rem. Nothing else should.',
     ],
     performance: [
       'CSS Grid layout is fast, but a grid with thousands of implicit rows is not. Virtualize long lists rather than letting the grid create 10,000 tracks.',

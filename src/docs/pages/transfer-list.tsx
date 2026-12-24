@@ -550,7 +550,7 @@ export default defineDoc({
     { name: 'Compact', height: '160px panes', minWidth: '12rem each', use: 'Inside a dialog, or beside other fields in a settings page.' },
     { name: 'Default', height: '224px panes', minWidth: '14rem each', use: 'The default. About eight visible rows per pane.' },
     { name: 'Tall', height: '320px panes', minWidth: '16rem each', use: 'A dedicated assignment screen where this is the only control.' },
-    { name: 'Row', height: '30px', padding: '0 8px', type: '12px', touch: 'Not a touch control', use: 'Dense. Both panes are scanned rather than acted on item by item.' },
+    { name: 'Row', height: '30px', padding: '0 8px', type: '13px', touch: 'Not a touch control', use: 'Dense. Both panes are scanned rather than acted on item by item.' },
     { name: 'Move column', minWidth: '2.5rem', gap: '6px', use: 'Four 32px buttons, vertically centered between the panes.' },
   ],
 
@@ -582,7 +582,7 @@ export default defineDoc({
       title: 'Clear the tick marks after a transfer',
       why: 'The ticks mean "queued to move". Leaving them set after the move means the next click on a chevron moves things the user thought they were done with.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           move() → setAssigned(...) → setPicked([])
         </code>
       ),
@@ -802,7 +802,7 @@ if (narrow) return <CheckboxList options={options} value={value} onChange={onCha
   border-radius: var(--radius-md);
   /* Identifiers align on their prefixes, which makes groups visible. */
   font-family: var(--font-mono);
-  font-size: 12px;
+  font-size: 13px;
 }
 
 [role='option'][aria-selected='true'] {

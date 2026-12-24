@@ -438,7 +438,7 @@ export default defineDoc({
       title: 'Store E.164, always',
       why: 'It is the only format a telephony API accepts without guessing. What the user typed is a display concern; what you store has to be dialable.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           display: 7400 123456
           <br />
           stored: +447400123456
@@ -462,7 +462,7 @@ export default defineDoc({
       title: 'Accept any paste and normalize it',
       why: 'Contact cards contain brackets, spaces, dots and a leading zero after the country code. All of them are the same number and all of them should just work.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           "+44 (0) 7400-123-456" → +447400123456
         </code>
       ),
@@ -471,7 +471,7 @@ export default defineDoc({
       title: 'Use type="tel" with inputmode="tel"',
       why: 'It gives the numeric keypad with the symbols phone numbers actually use, and it does not strip leading zeros the way type="number" does.',
       render: (
-        <code className="font-mono text-[11px] leading-relaxed text-[var(--ds-success-text)]">
+        <code className="font-mono text-[13px] leading-relaxed text-[var(--ds-success-text)]">
           type="tel" inputmode="tel"
           <br />
           autocomplete="tel-national"
@@ -513,7 +513,7 @@ export default defineDoc({
       title: 'Do not validate against a regex you wrote',
       why: 'National numbering plans are large, inconsistent and constantly revised. Use a maintained library, or validate only that the number is plausibly long enough.',
       render: (
-        <code className="font-mono text-[11px] text-[var(--ds-danger-text)]">
+        <code className="font-mono text-[13px] text-[var(--ds-danger-text)]">
           /^\d{'{'}10{'}'}$/ → rejects most of the world
         </code>
       ),
