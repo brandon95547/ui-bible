@@ -284,15 +284,13 @@ export const WEBSITE: SheetData = {
       swatches: [
         { name: 'Border', value: 'rgb(255 255 255 / 0.102)', kind: 'line' },
         { name: 'Strong border', value: 'rgb(255 255 255 / 0.18)', kind: 'line' },
-        { name: 'Hover', value: 'rgb(255 255 255 / 0.051)', kind: 'layer' },
-        { name: 'Selected', value: 'rgb(91 98 224 / 0.2)', kind: 'layer' },
         { name: 'Scrim', value: 'rgb(6 8 15 / 0.702)', kind: 'layer' },
       ],
     },
   ],
 
   type: [
-    { name: 'Display', size: 72, line: 72, weight: 500, tracking: '-0.96px', color: '#f4f0e8', sample: 'Atlas' },
+    { name: 'Display', size: 72, line: 72, weight: 400, tracking: '-0.96px', color: '#f4f0e8', sample: 'Atlas' },
     { name: 'Serif', size: 48, line: 48, weight: 300, tracking: '-1.2px', serif: true, color: '#f4f0e8', sample: 'Origin' },
     { name: 'H1', size: 40, line: 56, weight: 300, color: '#f4f0e8', sample: 'Welcome' },
     { name: 'H2', size: 24, line: 32, weight: 500, tracking: '-0.6px', color: '#f4f0e8', sample: 'Built for research' },
@@ -310,6 +308,7 @@ export const WEBSITE: SheetData = {
     gold: { label: 'Gold', rest: { bg: '#e3bf6e', fg: '#050b1a', border: clear }, ...onFill, disabled: siteOff.filled },
     light: { label: 'Light', rest: { bg: '#f4f0e8', fg: '#050b1a', border: clear }, ...onFill, disabled: siteOff.filled },
     neutral: { label: 'Neutral', rest: { bg: clear, fg: '#f4f0e8', border: '#3a4150' }, ...onClear, disabled: siteOff.clear },
+    quiet: { label: 'Quiet', rest: { bg: clear, fg: '#c7c1b2', border: clear }, ...onClear, hoverFg: '#ffffff', disabled: siteOff.clear },
     band: {
       label: 'On a band',
       rest: { bg: clear, fg: '#ffffff', border: 'rgb(255 255 255 / 0.3)' },
@@ -540,6 +539,20 @@ export const HOME_FILL: ButtonVariant = {
   rest: { bg: '#f4f4f5', fg: '#0a0a0b', border: clear },
   ...onFill,
   disabled: { bg: '#202023', fg: '#7f868c', border: clear },
+}
+
+/** The home page's product buttons under its box: picked takes the tonal fill, the rest are outlined. */
+export const HOME_TONAL: ButtonVariant = {
+  label: 'Home tonal',
+  rest: { bg: 'rgb(244 244 245 / 0.14)', fg: '#ededee', border: clear },
+  ...onFill,
+  disabled: { bg: '#202023', fg: '#7f868c', border: clear },
+}
+export const HOME_OUTLINED: ButtonVariant = {
+  label: 'Home outlined',
+  rest: { bg: clear, fg: '#f1f1f1', border: 'rgb(255 255 255 / 0.18)' },
+  ...onClear,
+  disabled: { bg: clear, fg: '#7f868c', border: 'rgb(255 255 255 / 0.1)' },
 }
 
 /** One accent for one demo: the switch's Secondary, the tab's Brand. */

@@ -2,19 +2,25 @@ import * as React from 'react'
 import {
   Activity,
   ArrowRight,
+  AudioLines,
+  BookOpen,
   ChevronDown,
   ChevronsUpDown,
   CircleCheck,
   CircleX,
+  Clapperboard,
   Check,
   Contrast,
+  Dices,
   FileText,
   Files,
   Layers,
   Pointer,
   Quote,
   Search,
+  Sparkles,
   SquareDashed,
+  Sun,
   TriangleAlert,
   Type,
   User,
@@ -46,6 +52,8 @@ import { defineDoc } from '../framework/types'
 import {
   BREAKPOINTS,
   HOME_FILL,
+  HOME_OUTLINED,
+  HOME_TONAL,
   PH,
   SPACING,
   TYPE_FLOOR,
@@ -110,7 +118,7 @@ function AmountChips() {
   )
 }
 
-/** The home page's product demo tabs: the current one glows in the brand. */
+/** The home page's product demo tabs: the open one takes the one light fill, as a primary button does. */
 function DemoTabs() {
   const [tab, setTab] = React.useState('narrava')
   return (
@@ -127,20 +135,79 @@ function DemoTabs() {
             role="tab"
             aria-selected={on}
             onClick={() => setTab(t.id)}
-            className={cn('rounded-full px-[1.15rem] py-[0.6rem] text-label-sm transition-colors', on ? 'text-white' : 'text-[#aeb6d4] hover:text-white')}
-            style={
-              on
-                ? {
-                    backgroundImage: `linear-gradient(135deg, #8b7bf7, ${P.brand})`,
-                    boxShadow: '0 8px 22px -8px rgb(139 123 247 / 0.8), inset 0 0 0 1px rgb(255 255 255 / 0.12)',
-                  }
-                : undefined
-            }
+            className={cn('rounded-full px-[1.15rem] py-[0.6rem] text-label-sm transition-colors', !on && 'text-[var(--ds-fg-secondary)] hover:text-white')}
+            style={on ? { backgroundColor: HOME_FILL.rest.bg, color: HOME_FILL.rest.fg } : undefined}
           >
             {t.label}
           </button>
         )
       })}
+    </div>
+  )
+}
+
+/** The home page's product buttons under its box: a radio group, the picked one tonal. */
+function ToolPicker() {
+  const [tool, setTool] = React.useState('video')
+  return (
+    <div role="radiogroup" aria-label="What to create" className="mt-5 flex flex-wrap justify-center gap-3">
+      {[
+        { id: 'video', label: 'Video', icon: <Clapperboard /> },
+        { id: 'book', label: 'Book', icon: <BookOpen /> },
+        { id: 'timeline', label: 'Timeline', icon: <Sun /> },
+      ].map((t) => (
+        <PhButton
+          key={t.id}
+          v={tool === t.id ? HOME_TONAL : HOME_OUTLINED}
+          role="radio"
+          aria-checked={tool === t.id}
+          startIcon={t.icon}
+          onClick={() => setTool(t.id)}
+        >
+          {t.label}
+        </PhButton>
+      ))}
+    </div>
+  )
+}
+
+const PLAY = 'M8 5v14l11-7z'
+const PAUSE = 'M6 5h4v14H6zM14 5h4v14h-4z'
+/** Charlotte's waveform, as the home page draws it from her name. */
+const WAVE = [38, 62, 30, 74, 52, 44, 80, 36, 58, 70, 28, 66, 48, 76, 34, 60, 42, 72, 32, 54]
+
+/**
+ * A card in the home page's demo row: art that plays where it stands, with a play glyph at
+ * its head and the running time at its foot, then a title and a credit.
+ */
+function MediaCard({ art, playing, time, title, by, icon }: { art: React.ReactNode; playing?: boolean; time: string; title: string; by: string; icon: React.ReactNode }) {
+  return (
+    <div className="w-[7.5rem] shrink-0">
+      <button type="button" aria-label={`${playing ? 'Pause' : 'Play'} ${title}`} className="relative block aspect-[3/4] w-full overflow-hidden rounded-xl text-white">
+        {art}
+        <svg aria-hidden viewBox="0 0 24 24" fill="currentColor" className="absolute left-3 top-3 h-5 w-5 drop-shadow-[0_1px_3px_rgb(0_0_0/0.55)]">
+          <path d={playing ? PAUSE : PLAY} />
+        </svg>
+        <span aria-hidden className="absolute bottom-3 left-3 inline-flex h-7 items-center gap-1.5 rounded-lg border border-[rgb(255_255_255/0.1)] bg-[rgb(0_0_0/0.42)] px-2 text-[0.8125rem] leading-none tabular-nums backdrop-blur-[8px]">
+          {playing ? (
+            <span className="flex h-3 items-end gap-[2px]">
+              {[6, 12, 9].map((h, i) => (
+                <span key={i} className="w-[2px] rounded-[1px] bg-current" style={{ height: h }} />
+              ))}
+            </span>
+          ) : (
+            <svg viewBox="0 0 24 24" fill="currentColor" className="h-3 w-3">
+              <path d={PLAY} />
+            </svg>
+          )}
+          {time}
+        </span>
+      </button>
+      <p className="mt-3 line-clamp-2 text-ui text-white">{title}</p>
+      <p className="mt-1.5 flex items-center gap-2 text-[0.8125rem] leading-[1.2308] text-[var(--ds-fg-secondary)]">
+        <span className="grid h-[1.375rem] w-[1.375rem] shrink-0 place-items-center rounded-full bg-[#28282c] text-[#f1f1f1] [&>svg]:h-[0.8125rem] [&>svg]:w-[0.8125rem]">{icon}</span>
+        {by}
+      </p>
     </div>
   )
 }
@@ -270,7 +337,7 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
     </BoardCard>
 
     {/* 03 ─ Buttons */}
-    <BoardCard id="buttons" n={3} title="Buttons" lede="Suno's pill, in the site's fills: hover lays a 4% wash over any of them. Gold is for signing in." span={4}>
+    <BoardCard id="buttons" n={3} title="Buttons" lede="Suno's pill, in the site's fills: hover lays a 4% wash over any of them. One primary per view." span={4}>
       <StateMatrix
         rows={Object.values(B).map((v) => ({
           label: v.label,
@@ -373,6 +440,31 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
           </SheetScope>
         </Group>
       </Groups>
+      <Group label="Prompt · on the home page">
+        {/* The box a visitor starts in, under the home page's typing headline, and the buttons
+            that pick the product it opens, with the text in that product's first field. */}
+        <SheetScope vars={homeScope}>
+          <Ground>
+            <form onSubmit={(e) => e.preventDefault()} className="w-full">
+              <div className="rounded-[1.25rem] border border-[rgb(255_255_255/0.1)] bg-[color-mix(in_srgb,var(--ds-surface)_80%,transparent)] p-3 shadow-[0_25px_50px_-12px_rgb(0_0_0/0.3)] transition-colors focus-within:border-[rgb(255_255_255/0.3)] sm:p-4">
+                <textarea
+                  rows={2}
+                  aria-label="Describe what you want to make"
+                  placeholder="What is the video about? People, places, events, the angle you want…"
+                  className="block w-full resize-none bg-transparent px-2 pt-1 text-body-lg text-[var(--ds-fg)] outline-none placeholder:text-[#7f868c]"
+                />
+                <div className="mt-2 flex items-center justify-end gap-2">
+                  <PhButton v={B.quiet} iconOnly aria-label="Fill in an example" startIcon={<Dices />} />
+                  <PhButton v={HOME_FILL} type="submit" startIcon={<Sparkles />}>
+                    Create
+                  </PhButton>
+                </div>
+              </div>
+              <ToolPicker />
+            </form>
+          </Ground>
+        </SheetScope>
+      </Group>
       <Group label="Contact · on the home page">
         {/* On the home page the fields are the surface, and the button is the one light fill. */}
         <SheetScope vars={homeScope}>
@@ -440,7 +532,10 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
                 ))}
               </ul>
             </div>
-            <PhButton v={B.gold}>Login</PhButton>
+            <div className="flex items-center gap-3">
+              <PhButton v={B.neutral}>Login</PhButton>
+              <PhButton v={B.light}>Sign up</PhButton>
+            </div>
           </nav>
         </div>
       </Group>
@@ -468,8 +563,11 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
                   </a>
                 ))}
               </nav>
-              <div className="mt-4 border-t border-[rgb(255_255_255/0.1)] pt-4">
-                <PhButton v={B.gold} size="lg" fullWidth>
+              <div className="mt-4 flex flex-col gap-3 border-t border-[rgb(255_255_255/0.1)] pt-4">
+                <PhButton v={B.light} size="lg" fullWidth>
+                  Sign up
+                </PhButton>
+                <PhButton v={B.neutral} size="lg" fullWidth>
                   Login
                 </PhButton>
               </div>
@@ -569,7 +667,7 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
               <p className="text-h4 text-white">Five focused tools</p>
               <p className="mt-1 text-body-sm text-[var(--ds-fg-muted)]">Blue and gold become one light fill.</p>
               <div className="mt-3 flex flex-wrap gap-2">
-                <PhButton v={HOME_FILL}>Login</PhButton>
+                <PhButton v={HOME_FILL}>Get started</PhButton>
                 <PhButton v={HOME_FILL}>Start free</PhButton>
               </div>
             </div>
@@ -594,6 +692,46 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
             </PhButton>
           </div>
         </Ground>
+      </Group>
+      <Group label="Media card · on the home page">
+        {/* The home page's demo row, one card playing and one at rest. */}
+        <SheetScope vars={homeScope}>
+          <Ground>
+            <div className="flex flex-wrap items-start justify-center gap-2.5">
+              <MediaCard
+                playing
+                time="0:12 / 0:27"
+                title="DNA"
+                by="Narrava Studio"
+                icon={<Clapperboard aria-hidden />}
+                art={
+                  <>
+                    <img src={`${ASSETS}/narrava-dna.webp`} alt="" className="absolute inset-0 h-full w-full object-cover" />
+                    <span className="absolute inset-x-0 top-0 h-[30%] bg-gradient-to-b from-[rgb(0_0_0/0.32)] to-transparent" />
+                  </>
+                }
+              />
+              <MediaCard
+                time="0:07"
+                title="Charlotte"
+                by="SpokenVerse"
+                icon={<AudioLines aria-hidden />}
+                art={
+                  <span
+                    className="absolute inset-0"
+                    style={{ background: 'radial-gradient(90% 70% at 28% 18%, hsl(252 42% 40%), transparent 70%), linear-gradient(160deg, hsl(252 34% 24%), hsl(292 30% 9%))' }}
+                  >
+                    <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute left-[16%] top-[34%] h-[30%] w-[68%] fill-[rgb(255_255_255/0.82)]">
+                      {WAVE.map((h, k) => (
+                        <rect key={k} x={2 + k * 4.9} y={50 - h / 2} width={2.6} height={h} rx={1.3} />
+                      ))}
+                    </svg>
+                  </span>
+                }
+              />
+            </div>
+          </Ground>
+        </SheetScope>
       </Group>
       <Group label="Modal">
         <Stage>
@@ -661,7 +799,7 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
             },
             { icon: <SquareDashed />, title: 'Focus states', text: 'A 2px ring at 2px offset on every button, from the keyboard only.' },
             { icon: <Pointer />, title: 'Touch targets', text: 'On a touch screen every button answers across 44px, whatever its size.' },
-            { icon: <Activity />, title: 'Reduced motion', text: "The hover wash stops fading in and sign-in's aurora stops moving." },
+            { icon: <Activity />, title: 'Reduced motion', text: "The hover wash stops fading in, the home headline swaps instead of typing, and sign-in's aurora stops moving." },
             { icon: <Type />, title: 'Type floor', text: `No text under ${TYPE_FLOOR}px — the caption, the scale's smallest step.` },
           ]}
         />
@@ -782,29 +920,6 @@ const WebsiteBoard = ({ onNavigate }: { onNavigate: (id: string) => void }) => (
       wide
     >
       <div className="grid gap-x-4 gap-y-[18px] [grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))]">
-        <Group label="Product · home">
-          <article className={homeCard}>
-            <div className="relative">
-              <img src={`${ASSETS}/chrono-origin.webp`} alt="" width={800} height={450} className="aspect-video w-full object-cover" />
-              <span className="absolute left-3 top-3 rounded-full bg-[rgb(5_11_26/0.8)] px-2.5 py-1 text-overline uppercase text-white ring-1 ring-[rgb(255_255_255/0.15)]">
-                New
-              </span>
-            </div>
-            <div className="flex flex-1 flex-col p-5">
-              <h3 className="text-h4 text-white">
-                <a href="#content" className="after:absolute after:inset-0">
-                  Chrono Origin
-                </a>
-              </h3>
-              <p className="mt-1.5 text-body-sm text-[var(--ds-fg-muted)]">Find where a story began</p>
-              <div className="mt-auto flex justify-end pt-5" aria-hidden>
-                <span className="inline-grid h-9 w-9 place-items-center rounded-full bg-[var(--ds-canvas)] text-white ring-1 ring-[rgb(255_255_255/0.1)] transition-colors group-hover:bg-white group-hover:text-[#050b1a]">
-                  <ArrowRight size={16} />
-                </span>
-              </div>
-            </div>
-          </article>
-        </Group>
         <Group label="Post · home">
           <article className={homeCard}>
             <img src={`${ASSETS}/post-cover.webp`} alt="" width={800} height={450} className="aspect-video w-full object-cover" />
