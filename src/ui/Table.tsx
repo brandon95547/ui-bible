@@ -120,8 +120,8 @@ export function DataTable<T>({
         className,
       )}
       {...inspect(`DataTable · ${density}`, {
-        tokens: ['--ds-surface', '--ds-surface-inset', '--ds-border-subtle', '--text-body-sm'],
-        why: 'Row height 44px at normal density: two 14px lines of metadata fit, and it clears the 44px touch minimum for a whole-row target. Horizontal rules only — vertical rules turn a scannable grid into a spreadsheet and add 20-odd lines of visual noise per screen.',
+        tokens: ['--ds-surface', '--ds-surface-raised', '--ds-border-subtle', '--ds-border', '--text-body-sm'],
+        why: 'Row height 44px at normal density: two 14px lines of metadata fit, and it clears the 44px touch minimum for a whole-row target. Horizontal rules only — vertical rules turn a scannable grid into a spreadsheet and add 20-odd lines of visual noise per screen. The header is level 2: a raised band one step above the rows, closed by a stronger rule underneath.',
         a11y: 'A real <table> with <th scope>. aria-sort on the sorted header. Numeric columns are right-aligned with tabular figures so digits line up by place value.',
       })}
     >
@@ -129,11 +129,11 @@ export function DataTable<T>({
         {caption && <caption className="sr-only-ds">{caption}</caption>}
         <thead
           className={cn(
-            'bg-[var(--ds-surface-inset)]',
+            'bg-[var(--ds-surface-raised)]',
             stickyHeader && 'sticky top-0 z-10 backdrop-blur-sm',
           )}
         >
-          <tr className="border-b border-[var(--ds-border-subtle)]">
+          <tr className="border-b border-[var(--ds-border)]">
             {selectable && (
               <th scope="col" className={cn('w-10', cellPad[density])}>
                 <Checkbox
@@ -161,7 +161,7 @@ export function DataTable<T>({
                     c.align === 'right' && 'text-right',
                     c.align === 'center' && 'text-center',
                     !c.align && 'text-left',
-                    c.sticky && 'sticky z-10 bg-[var(--ds-surface-inset)]',
+                    c.sticky && 'sticky z-10 bg-[var(--ds-surface-raised)]',
                     c.sticky && (c.sticky === 'end' ? 'right-0' : 'left-0'),
                     hideCls(c),
                   )}

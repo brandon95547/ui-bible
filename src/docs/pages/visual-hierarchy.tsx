@@ -398,7 +398,7 @@ export default defineDoc({
   tokens: [
     { category: 'color', token: '--ds-canvas', group: 'Surfaces', usedFor: 'The page. The floor of the ramp.' },
     { category: 'color', token: '--ds-surface', group: 'Surfaces', usedFor: 'A panel or region on the page' },
-    { category: 'color', token: '--ds-surface-raised', group: 'Surfaces', usedFor: 'A card — an object on a panel' },
+    { category: 'color', token: '--ds-surface-raised', group: 'Surfaces', usedFor: 'A card or a table header — an object on a panel' },
     { category: 'color', token: '--ds-surface-overlay', group: 'Surfaces', usedFor: 'Drawers, dialogs, menus — anything over a scrim' },
     { category: 'color', token: '--ds-surface-inset', group: 'Surfaces', usedFor: 'Non-interactive wells only. If it takes focus it is not a well.' },
     { category: 'color', token: '--ds-field', group: 'Controls', usedFor: 'Any control the user can act on' },
@@ -601,7 +601,7 @@ raisesCorrectly('#303030', '#101010', 0.3)   // false — inside a drawer, a hol
           { name: 'Card / object', type: '--ds-surface-raised', description: 'Something separable that the user thinks of as a unit.' },
           { name: 'Control', type: '--ds-field', description: 'Anything actionable. Goes above its container regardless of how deep that container is.' },
           { name: 'Overlay', type: '--ds-surface-overlay', description: 'Drawer, dialog, menu. Top of the ramp, plus a scrim.' },
-          { name: 'Well', type: '--ds-surface-inset', description: 'Non-interactive only: code blocks, table headers, meter tracks. Below the container it sits in, not below the page — on black the page has no room under it. If it takes focus, it is a control.' },
+          { name: 'Well', type: '--ds-surface-inset', description: 'Non-interactive only: code blocks, meter tracks, media areas. Below the container it sits in, not below the page — on black the page has no room under it. If it takes focus, it is a control.' },
           { name: 'Hover / selected', type: '--ds-layer-*', description: 'Alpha over whatever the row already is. Never an opaque value.' },
         ],
       },

@@ -385,7 +385,7 @@ export function TokenTable({ tokens }: { tokens: TokenUse[] }) {
           <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
             <table className="w-full table-fixed border-collapse text-body-sm [overflow-wrap:anywhere] sm:table-auto">
               <thead>
-                <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
+                <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)]">
                   <th scope="col" className="px-3 sm:w-[16rem] py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
                     Token
                   </th>
@@ -471,7 +471,7 @@ export function SizeTable({ rows }: { rows: SizeRow[] }) {
     >
       <table className="w-full border-collapse text-body-sm">
         <thead>
-          <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
+          <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)]">
             <th scope="col" className="whitespace-nowrap px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
               Size
             </th>
@@ -696,7 +696,7 @@ export function PropsTable({ name, props }: { name: string; props: ApiProp[] }) 
     >
         <table className="w-full border-collapse text-body-sm">
           <thead>
-            <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
+            <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)]">
               <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">
                 Prop
               </th>
@@ -840,7 +840,7 @@ export function DecisionTableView({ table }: { table: DecisionTable }) {
                 key={c}
                 scope="col"
                 role="columnheader"
-                className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)] px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]"
+                className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)] px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]"
               >
                 {c}
               </th>

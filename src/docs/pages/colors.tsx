@@ -111,7 +111,7 @@ function ContrastMatrix() {
     <div ref={ref} className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)]">
       <table className="w-full border-collapse text-body-sm">
         <thead>
-          <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
+          <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)]">
             <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Pair</th>
             <th scope="col" className="w-24 px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Sample</th>
             <th scope="col" className="w-24 px-3 py-2 text-right text-label-sm font-medium text-[var(--ds-fg-muted)]">Ratio</th>
@@ -451,9 +451,9 @@ export default defineDoc({
     { category: 'color', group: 'Surfaces', token: '--ds-canvas', usedFor: 'Page background — the furthest-back plane' },
     { category: 'color', group: 'Surfaces', token: '--ds-sunken', usedFor: 'Recessed regions that read as below the canvas' },
     { category: 'color', group: 'Surfaces', token: '--ds-surface', usedFor: 'Cards, panels, the default raised plane' },
-    { category: 'color', group: 'Surfaces', token: '--ds-surface-raised', usedFor: 'A surface on a surface' },
+    { category: 'color', group: 'Surfaces', token: '--ds-surface-raised', usedFor: 'A surface on a surface — cards, table header rows' },
     { category: 'color', group: 'Surfaces', token: '--ds-surface-overlay', usedFor: 'Dialogs, menus, popovers' },
-    { category: 'color', group: 'Surfaces', token: '--ds-surface-inset', usedFor: 'Wells — inputs, code, table headers' },
+    { category: 'color', group: 'Surfaces', token: '--ds-surface-inset', usedFor: 'Wells — code, meter tracks, media areas' },
 
     /* -- Interaction layers: always alpha, so they compose over anything --- */
     { category: 'color', group: 'Interaction layers', token: '--ds-layer-hover', usedFor: 'Hover wash over any surface' },
@@ -730,7 +730,7 @@ const SERIES = [1, 2, 3, 4, 5, 6, 7, 8].map(
         <div className="overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
           <table className="w-full border-collapse text-body-sm">
             <thead>
-              <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
+              <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)]">
                 <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Situation</th>
                 <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Role</th>
                 <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Why</th>

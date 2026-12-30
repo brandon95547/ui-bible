@@ -215,7 +215,7 @@ function MediaCard({ art, playing, time, title, by, icon }: { art: React.ReactNo
 const card = 'rounded-2xl border border-[var(--ds-border-interactive)] bg-[var(--ds-surface)]'
 const homeCard = 'group relative flex flex-col overflow-hidden rounded-2xl border border-[rgb(255_255_255/0.1)] bg-[var(--ds-surface)] transition-colors hover:border-[rgb(255_255_255/0.2)]'
 
-/** A post's comparison table, as its HTML is stored in the CMS: a row lifts when its box is checked. */
+/** A post's comparison table, as its HTML is stored in the CMS: the header band lifts one step above the rows (level 2), and a row lifts when its box is checked. */
 function CmsTable() {
   const [checked, setChecked] = React.useState<Record<string, boolean>>({ Gemini: true })
   const rows = [
@@ -226,7 +226,7 @@ function CmsTable() {
     <div className="overflow-hidden rounded-xl border border-[var(--ds-border)] bg-[var(--ds-surface)]">
       <table className="w-full border-collapse text-body-sm">
         <thead>
-          <tr className="text-left text-[var(--ds-fg)]">
+          <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)] text-left text-[var(--ds-fg)]">
             <th className="w-10 px-3 py-3">
               <span className="sr-only">Highlight</span>
             </th>
@@ -245,7 +245,7 @@ function CmsTable() {
               <tr
                 key={r.model}
                 className="border-t border-[var(--ds-border)] text-[var(--ds-fg-muted)] transition-colors"
-                style={on ? { backgroundColor: W.levels[2].value } : undefined}
+                style={on ? { backgroundColor: 'var(--ds-surface-raised)' } : undefined}
               >
                 <td className="px-3 py-3">
                   <input

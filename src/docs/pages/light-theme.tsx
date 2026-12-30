@@ -272,7 +272,7 @@ export default defineDoc({
     { category: 'color', token: '--ds-canvas', value: '#ffffff', usedFor: 'Page background' },
     { category: 'color', token: '--ds-sunken', value: '#f4f6f8', usedFor: 'Page behind cards — makes white read as elevated' },
     { category: 'color', token: '--ds-surface', value: '#ffffff', usedFor: 'Cards, panels, dialogs — all the same white' },
-    { category: 'color', token: '--ds-surface-inset', value: '#f7f8fa', usedFor: 'Inputs, code blocks, table headers' },
+    { category: 'color', token: '--ds-surface-inset', value: '#f7f8fa', usedFor: 'Wells — code blocks, meter tracks, media areas' },
     { category: 'color', token: '--ds-fg', value: '#171a20', usedFor: 'Primary text — 15.9:1' },
     { category: 'color', token: '--ds-fg-secondary', value: '#545c6b', usedFor: 'Body text — 7.4:1' },
     { category: 'color', token: '--ds-fg-muted', value: '#6e7686', usedFor: 'Captions — 4.9:1' },

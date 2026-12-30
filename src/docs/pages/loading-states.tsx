@@ -273,7 +273,7 @@ export default defineDoc({
             <div className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
               <table className="w-full border-collapse text-body-sm">
                 <thead>
-                  <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
+                  <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)]">
                     <th scope="col" className="w-32 px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Duration</th>
                     <th scope="col" className="w-44 px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Small region</th>
                     <th scope="col" className="px-3 py-2 text-left text-label-sm font-medium text-[var(--ds-fg-muted)]">Large region</th>

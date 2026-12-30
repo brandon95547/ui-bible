@@ -252,8 +252,8 @@ function AdminShell() {
     >
       <div className="overflow-hidden rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)]">
         <table className="w-full text-left">
-          <thead className="bg-[var(--ds-surface-inset)]">
-            <tr>
+          <thead className="bg-[var(--ds-surface-raised)]">
+            <tr className="border-b border-[var(--ds-border)]">
               {['ID', 'Email', 'Role', 'Status'].map((h) => (
                 <th
                   key={h}

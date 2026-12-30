@@ -290,9 +290,9 @@ export default defineDoc({
   tokens: [
     { category: 'color', group: 'Surfaces', token: '--ds-canvas', usedFor: 'Page background — the furthest-back surface' },
     { category: 'color', group: 'Surfaces', token: '--ds-surface', usedFor: 'Default card and panel background' },
-    { category: 'color', group: 'Surfaces', token: '--ds-surface-raised', usedFor: 'A surface sitting above another surface' },
+    { category: 'color', group: 'Surfaces', token: '--ds-surface-raised', usedFor: 'A surface sitting above another surface — cards, table header rows' },
     { category: 'color', group: 'Surfaces', token: '--ds-surface-overlay', usedFor: 'Dialogs, popovers, menus, toasts' },
-    { category: 'color', group: 'Surfaces', token: '--ds-surface-inset', usedFor: 'Wells: inputs, code blocks, table headers' },
+    { category: 'color', group: 'Surfaces', token: '--ds-surface-inset', usedFor: 'Wells: code blocks, meter tracks, media areas' },
     { category: 'color', group: 'Interaction layers', token: '--ds-layer-hover', usedFor: 'Alpha wash applied on hover, composes over anything' },
     { category: 'color', group: 'Interaction layers', token: '--ds-layer-selected', usedFor: 'Persistent selection tint' },
     { category: 'color', group: 'Foreground', token: '--ds-fg', usedFor: 'Primary text' },

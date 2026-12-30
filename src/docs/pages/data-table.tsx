@@ -309,7 +309,7 @@ export default defineDoc({
       { label: 'Loading', render: <span className="block h-0.5 w-20 overflow-hidden rounded-full bg-[var(--ds-layer-active)]"><span className="block h-full w-full origin-left animate-[indeterminate_1.4s_cubic-bezier(0.2,0,0,1)_infinite] bg-[var(--ds-accent)]" /></span> },
       { label: 'Empty', render: <span className="text-caption text-[var(--ds-fg-muted)]">No rows</span> },
       { label: 'Bulk bar', render: <span className="rounded-[var(--radius-sm)] bg-[var(--ds-accent-subtle)] px-2 py-1 text-caption text-[var(--ds-accent-text)]">3 selected</span> },
-      { label: 'Sticky header', render: <span className="rounded-[var(--radius-sm)] bg-[var(--ds-surface-inset)] px-2 py-1 text-label-sm text-[var(--ds-fg-muted)]">Header pinned</span> },
+      { label: 'Sticky header', render: <span className="rounded-[var(--radius-sm)] bg-[var(--ds-surface-raised)] px-2 py-1 text-label-sm text-[var(--ds-fg-muted)]">Header pinned</span> },
       { label: 'Numeric', note: 'Right, tabular', render: <span className="block w-20 text-right font-mono text-body-sm tabular-nums">1,240,331</span> },
     ],
   },
@@ -328,7 +328,7 @@ export default defineDoc({
         label: 'Header height',
         value: '36px',
         kind: 'size',
-        note: 'Shorter than a row, on an inset background. It is a label strip, not a row of data, and the height difference says so.',
+        note: 'Shorter than a row, on the raised surface (level 2): one step above the rows, closed by a stronger rule underneath. It is a label strip, not a row of data, and the height difference says so.',
       },
       {
         n: 2,
@@ -349,7 +349,7 @@ export default defineDoc({
         label: 'Ruling',
         value: '1px horizontal only',
         kind: 'color',
-        note: 'At 6% alpha. Vertical rules add roughly twenty lines per screen and turn a table into a spreadsheet.',
+        note: 'Row rules at 6–7% alpha, and a stronger 12–13% rule closing the header band. Vertical rules add roughly twenty lines per screen and turn a table into a spreadsheet.',
       },
       {
         n: 5,
@@ -370,8 +370,9 @@ export default defineDoc({
 
   tokens: [
     { category: 'color', token: '--ds-surface', usedFor: 'Table background' },
-    { category: 'color', token: '--ds-surface-inset', usedFor: 'Header row' },
+    { category: 'color', token: '--ds-surface-raised', usedFor: 'Header row — level 2, one step above the rows' },
     { category: 'color', token: '--ds-border-subtle', usedFor: 'Row rules and the outer edge' },
+    { category: 'color', token: '--ds-border', usedFor: 'Rule under the header band' },
     { category: 'color', token: '--ds-layer-hover', usedFor: 'Row hover' },
     { category: 'color', token: '--ds-layer-selected', usedFor: 'Selected row' },
     { category: 'color', token: '--ds-accent-subtle', usedFor: 'Bulk-action bar' },
@@ -411,7 +412,7 @@ export default defineDoc({
       why: 'Past about fifteen rows the user has forgotten which column is which. A sticky header at e2 costs nothing and removes constant scrolling back to the top.',
       render: (
         <div className="h-24 w-full overflow-y-auto rounded-[var(--radius-md)] border border-[var(--ds-border-subtle)]">
-          <div className="sticky top-0 bg-[var(--ds-surface-inset)] px-3 py-1.5 text-label-sm text-[var(--ds-fg-muted)]">
+          <div className="sticky top-0 border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)] px-3 py-1.5 text-label-sm text-[var(--ds-fg-muted)]">
             Service
           </div>
           {DATA.map((d) => (
@@ -537,7 +538,7 @@ export default defineDoc({
       { id: '4.1.2', name: 'Name, Role, Value', level: 'A' },
     ],
     contrast: [
-      'Header labels are muted but must still reach 4.5:1 — they are text, not decoration.',
+      'Header labels are muted but must still reach 4.5:1 on the raised header band — they are text, not decoration.',
       'Row hover and row selected must be distinguishable from each other and from the default row. Three states, three distinct values.',
       'Status badges inside cells follow the badge rules: color plus a word, never color alone.',
     ],
@@ -668,9 +669,10 @@ const columns: Column<Deploy>[] = [
   font-size: 0.875rem;
   font-weight: 500;
   color: var(--ds-fg-muted);
-  background: var(--ds-surface-inset);
+  background: var(--ds-surface-raised); /* level 2: lifted one step above the rows */
   white-space: nowrap;
 }
+.ds-table thead tr { border-block-end: 1px solid var(--ds-border); }
 
 .ds-table td { block-size: 44px; padding-inline: 14px; }
 

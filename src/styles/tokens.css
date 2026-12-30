@@ -151,7 +151,7 @@
      The old ground had room for two rungs below the page, so a well could be
      darker than the canvas. A black page has room for one. So --ds-surface-inset
      now sits just ABOVE the canvas and is defined against the container it sits
-     in — a table header inside a card, a code header on a code block — rather
+     in — a code header on a code block, a meter track inside a card — rather
      than against the page. Which is what it always was in practice; the old
      value only looked absolute because there was room underneath it.
 
@@ -180,7 +180,7 @@
   --ds-canvas: #101010;             /* the page */
   --ds-sunken: #050505;             /* the floor: one step under the page */
   --ds-surface: #1f1f1f;            /* panels and the nav column */
-  --ds-surface-raised: #282828;     /* cards — an object on a panel */
+  --ds-surface-raised: #282828;     /* cards and table header rows — an object on a panel */
   --ds-surface-overlay: #303030;    /* dialogs, drawers, menus — over a scrim */
   --ds-surface-inset: #181818;      /* wells only, see --ds-field */
 
@@ -191,8 +191,9 @@
      included: a field reads as raised whether it lands on the canvas, inside a
      card, or inside a dialog. That last case is the one systems get wrong.
      --ds-surface-inset stays, but only for the things it was always right for:
-     non-interactive wells (code blocks, table headers, meter tracks, media
-     areas), where nothing is asking to be clicked. */
+     non-interactive wells (code blocks, meter tracks, media areas), where
+     nothing is asking to be clicked. A table header row is level 2 and
+     takes --ds-surface-raised, closed by --ds-border underneath. */
   --ds-field: #383838;              /* above the whole ramp — a control, not a well */
   --ds-field-hover: #3d3d3d;        /* the ceiling: muted text still reads 4.7:1 here */
 

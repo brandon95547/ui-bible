@@ -7,7 +7,7 @@ The default theme. Depth comes from surfaces getting lighter, not from shadows g
 - **Canvas** (#1E1E39): Not #000. Pure black causes halation with light text and removes the ability to render anything darker than the page.
 - **Surface step** (≈4–6% lightness per level): Below 3% the levels are indistinguishable; above 8% the top surface starts reading as a different color rather than a higher one.
 - **Field** (#383838 — above every surface, the overlay included): Controls go UP, past every container including the overlay. Material 3 puts a filled field on the lightest container in the ramp: a thing you can act on is a surface standing on the page, not a hole cut into it. An input inside a dialog is where systems get this wrong.
-- **Inset** (#181818 — darker than surface): Only for wells nobody clicks: code blocks, table headers, meter tracks, media areas. It used to back inputs too, which is what made fields read as switched off.
+- **Inset** (#181818 — darker than surface): Only for wells nobody clicks: code blocks, meter tracks, media areas. It used to back inputs too, which is what made fields read as switched off, and table headers, which are level 2 elevation and belong on the raised surface.
 - **Border** (white at 6–19% alpha): Alpha, so it composes over any surface. A solid gray border only matches one background and looks wrong on the other three.
 - **Foreground ceiling** (#E5E4E3, not #FFFFFF): 14.8:1 rather than 21:1. Well past AAA, and specifically below the point where light text starts to bloom against a dark field.
 

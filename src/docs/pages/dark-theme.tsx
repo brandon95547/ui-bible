@@ -272,13 +272,13 @@ export default defineDoc({
         id: 'inset-exception',
         title: 'The one place darker is right',
         description:
-          'Inset survives for wells that hold content rather than accept input — a code block, a table header, the unfilled part of a meter. Nothing here invites a click, so reading as "behind the surface" is accurate rather than misleading. If it has a focus ring, it is not one of these.',
+          'Inset survives for wells that hold content rather than accept input — a code block, a media area, the unfilled part of a meter. Nothing here invites a click, so reading as "behind the surface" is accurate rather than misleading. If it has a focus ring, it is not one of these. A table header is not a well: it is level 2 elevation and sits on --ds-surface-raised, lighter than the rows it labels.',
         render: (
           <PreviewStage center={false} minHeight={0} allowResize={false}>
             <div className="grid w-full gap-4 sm:grid-cols-3">
               {[
                 ['Code block', 'holds content'],
-                ['Table header', 'labels a grid'],
+                ['Media area', 'holds a picture'],
                 ['Meter track', 'the unfilled part'],
               ].map(([label, note]) => (
                 <div
@@ -383,7 +383,7 @@ export default defineDoc({
         label: 'Inset',
         value: '#181818 — darker than surface',
         kind: 'color',
-        note: 'Only for wells nobody clicks: code blocks, table headers, meter tracks, media areas. It used to back inputs too, which is what made fields read as switched off.',
+        note: 'Only for wells nobody clicks: code blocks, meter tracks, media areas. It used to back inputs too, which is what made fields read as switched off, and table headers, which are level 2 elevation and belong on the raised surface.',
       },
       {
         n: 4,
@@ -405,11 +405,11 @@ export default defineDoc({
   tokens: [
     { category: 'color', token: '--ds-canvas', value: '#101010', usedFor: 'Page background' },
     { category: 'color', token: '--ds-surface', value: '#1f1f1f', usedFor: 'Cards, panels' },
-    { category: 'color', token: '--ds-surface-raised', value: '#282828', usedFor: 'Elevated cards, active segments' },
+    { category: 'color', token: '--ds-surface-raised', value: '#282828', usedFor: 'Elevated cards, active segments, table header rows' },
     { category: 'color', token: '--ds-surface-overlay', value: '#303030', usedFor: 'Dialogs, menus, toasts' },
     { category: 'color', token: '--ds-field', value: '#383838', usedFor: 'Inputs, selects, textareas — a control is a raised surface' },
     { category: 'color', token: '--ds-field-hover', value: '#3d3d3d', usedFor: 'The lift a field takes under the pointer' },
-    { category: 'color', token: '--ds-surface-inset', value: '#181818', usedFor: 'Non-interactive wells only: code blocks, table headers, meter tracks' },
+    { category: 'color', token: '--ds-surface-inset', value: '#181818', usedFor: 'Non-interactive wells only: code blocks, meter tracks, media areas' },
     { category: 'color', token: '--ds-fg', value: '#e5e4e3', usedFor: 'Primary text — 15.0:1 on canvas' },
     { category: 'color', token: '--ds-fg-secondary', value: '#b6b6b6', usedFor: 'Body text — 9.4:1' },
     { category: 'color', token: '--ds-fg-muted', value: '#aaaaaa', usedFor: 'Captions — 8.2:1 on canvas, 4.7:1 on a hovered field' },

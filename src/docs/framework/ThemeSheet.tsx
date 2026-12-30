@@ -721,7 +721,7 @@ export function ContrastSection({ theme }: { theme: SiteTheme }) {
     <div className="w-full overflow-x-auto rounded-[var(--radius-lg)] border border-[var(--ds-border-subtle)] bg-[var(--ds-surface)]">
       <table className="w-full border-collapse text-body-sm">
         <thead>
-          <tr className="border-b border-[var(--ds-border-subtle)] bg-[var(--ds-surface-inset)]">
+          <tr className="border-b border-[var(--ds-border)] bg-[var(--ds-surface-raised)]">
             <th scope="col" className={cellHead}>
               Text
             </th>

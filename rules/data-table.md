@@ -17,10 +17,10 @@ Also called: Table, Data Grid, Grid.
 
 ## Parts
 
-- **Header height** (36px): Shorter than a row, on an inset background. It is a label strip, not a row of data, and the height difference says so.
+- **Header height** (36px): Shorter than a row, on the raised surface (level 2): one step above the rows, closed by a stronger rule underneath. It is a label strip, not a row of data, and the height difference says so.
 - **Row height** (36 / 44 / 56px): Compact, normal, relaxed. 44px is the default because it holds two lines of metadata and clears the touch minimum.
 - **Cell padding** (14px horizontal): The same on both sides so a right-aligned number and a left-aligned label are optically equidistant from the column edge.
-- **Ruling** (1px horizontal only): At 6% alpha. Vertical rules add roughly twenty lines per screen and turn a table into a spreadsheet.
+- **Ruling** (1px horizontal only): Row rules at 6–7% alpha, and a stronger 12–13% rule closing the header band. Vertical rules add roughly twenty lines per screen and turn a table into a spreadsheet.
 - **Numeric alignment** (Right, tabular-nums): Units line up in a vertical strip, so magnitude is readable as shape. This is the highest-value formatting rule in any table.
 - **Sort affordance** (Hidden until hover): A permanent ⇅ on every sortable column is twelve pieces of chrome nobody is looking at. It appears on hover and stays once sorted.
 
@@ -47,7 +47,7 @@ Also called: Table, Data Grid, Grid.
 
 ## Accessibility
 
-- Header labels are muted but must still reach 4.5:1 — they are text, not decoration.
+- Header labels are muted but must still reach 4.5:1 on the raised header band — they are text, not decoration.
 - Row hover and row selected must be distinguishable from each other and from the default row. Three states, three distinct values.
 - Status badges inside cells follow the badge rules: color plus a word, never color alone.
 - Key Tab: Moves through interactive elements in the table: sort buttons, checkboxes, row actions.
